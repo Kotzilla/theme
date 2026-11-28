@@ -1,0 +1,183 @@
+{
+  "orders": [
+    {
+      "id": "#44389",
+      "customer": "Anthony Groß",
+      "initials": "AG",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "success",
+      "product": "Modern Cotton Shoes",
+      "date": "2026-11-03",
+      "amount": "$985",
+      "status": "Cancelled"
+    },
+    {
+      "id": "#83539",
+      "customer": "Regina Batz",
+      "initials": "RB",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "info",
+      "product": "Incredible Plastic Fish",
+      "date": "2026-11-20",
+      "amount": "$563",
+      "status": "Completed"
+    },
+    {
+      "id": "#44505",
+      "customer": "Zola Lang",
+      "initials": "ZL",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "info",
+      "product": "Soft Steel Towels",
+      "date": "2026-11-14",
+      "amount": "$1,180",
+      "status": "Pending"
+    },
+    {
+      "id": "#42074",
+      "customer": "Jalen Moen",
+      "initials": "JM",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "product": "Gorgeous Metal Table",
+      "date": "2026-11-27",
+      "amount": "$414",
+      "status": "Completed"
+    },
+    {
+      "id": "#27476",
+      "customer": "Marie Murazik",
+      "initials": "MM",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "primary",
+      "product": "Tasty Aluminum Car",
+      "date": "2026-11-17",
+      "amount": "$408",
+      "status": "Completed"
+    },
+    {
+      "id": "#56489",
+      "customer": "Nedra Roberts",
+      "initials": "NR",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "warning",
+      "product": "Handmade Metal Pizza",
+      "date": "2026-11-13",
+      "amount": "$1,491",
+      "status": "Cancelled"
+    },
+    {
+      "id": "#40379",
+      "customer": "Astrid Bradtke-Abernathy",
+      "initials": "AB",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "primary",
+      "product": "Elegant Cotton Gloves",
+      "date": "2026-11-07",
+      "amount": "$1,198",
+      "status": "Processing"
+    },
+    {
+      "id": "#18427",
+      "customer": "Kevon Nienow",
+      "initials": "KN",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "product": "Oriental Cotton Bike",
+      "date": "2026-11-18",
+      "amount": "$1,163",
+      "status": "Completed"
+    },
+    {
+      "id": "#26178",
+      "customer": "Todd Purdy",
+      "initials": "TP",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "product": "Frozen Bamboo Shirt",
+      "date": "2026-11-01",
+      "amount": "$341",
+      "status": "Cancelled"
+    },
+    {
+      "id": "#88392",
+      "customer": "Karla Howe",
+      "initials": "KH",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "product": "Gorgeous Marble Keyboard",
+      "date": "2026-11-22",
+      "amount": "$915",
+      "status": "Completed"
+    },
+    {
+      "id": "#39017",
+      "customer": "Merritt O'Kon",
+      "initials": "MO",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "product": "Luxurious Gold Gloves",
+      "date": "2026-10-31",
+      "amount": "$365",
+      "status": "Processing"
+    },
+    {
+      "id": "#65313",
+      "customer": "Jalen Moen",
+      "initials": "JM",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "product": "Refined Granite Keyboard",
+      "date": "2026-11-09",
+      "amount": "$1,931",
+      "status": "Cancelled"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Recycled Ceramic Chips",
+      "owner": "Lee Lesch-Brekke",
+      "initials": "LL",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "progress": 61,
+      "due": "2027-01-12"
+    },
+    {
+      "name": "Modern Granite Mouse",
+      "owner": "Skylar Schaefer",
+      "initials": "SS",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "progress": 66,
+      "due": "2026-12-04"
+    },
+    {
+      "name": "Rustic Steel Towels",
+      "owner": "Jalen Moen",
+      "initials": "JM",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "danger",
+      "progress": 43,
+      "due": "2026-12-25"
+    },
+    {
+      "name": "Soft Steel Car",
+      "owner": "Damion Hahn",
+      "initials": "DH",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "neutral",
+      "progress": 30,
+      "due": "2026-12-02"
+    },
+    {
+      "name": "Unbranded Aluminum Towels",
+      "owner": "Eleanora Rogahn",
+      "initials": "ER",
+      "avatar": "assets/media/app/placeholder-user-512.jpeg",
+      "tone": "info",
+      "progress": 85,
+      "due": "2026-12-16"
+    }
+  ]
+}

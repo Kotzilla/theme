@@ -1,0 +1,74 @@
+[
+  {
+    "id": "n1",
+    "kind": "mention",
+    "author": "Merritt O'Kon",
+    "target": "Fantastic Wooden Gloves",
+    "excerpt": "Adimpleo coniuratio tutamen doloribus cuppedia dolorum.",
+    "time": "48 minutes ago",
+    "read": false
+  },
+  {
+    "id": "n2",
+    "kind": "reply",
+    "author": "Ali Nolan",
+    "target": "Refined Cotton Shirt",
+    "excerpt": "Velum speciosus brevis aureus valeo aliqua esse decens.",
+    "time": "5 hours ago",
+    "read": false
+  },
+  {
+    "id": "n3",
+    "kind": "order",
+    "author": "Marie Murazik",
+    "target": "#26178",
+    "excerpt": "",
+    "time": "8 hours ago",
+    "read": false
+  },
+  {
+    "id": "n4",
+    "kind": "stock",
+    "author": "Madge Pollich",
+    "target": "7",
+    "excerpt": "",
+    "time": "9 hours ago",
+    "read": true
+  },
+  {
+    "id": "n5",
+    "kind": "mention",
+    "author": "Glenna Walsh",
+    "target": "Modern Gold Soap",
+    "excerpt": "Aer admiratio bardus defessus spiritus cuius cogo.",
+    "time": "10 hours ago",
+    "read": true
+  },
+  {
+    "id": "n6",
+    "kind": "reply",
+    "author": "Zoey Olson",
+    "target": "Bespoke Rubber Pants",
+    "excerpt": "Demitto adstringo optio cimentarius vereor pax aer tricesimus deripio coruscus crinis.",
+    "time": "13 hours ago",
+    "read": true
+  },
+  {
+    "id": "n7",
+    "kind": "order",
+    "author": "Kevon Nienow",
+    "target": "#83539",
+    "excerpt": "",
+    "time": "15 hours ago",
+    "read": true
+  },
+  {
+    "id": "n8",
+    "kind": "stock",
+    "author": "Damion Hahn",
+    "target": "4",
+    "excerpt": "",
+    "time": "20 hours ago",
+    "read": true
+  }
+]

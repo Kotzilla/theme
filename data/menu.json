@@ -1,0 +1,647 @@
+[
+  {
+    "title": "Overview",
+    "items": [
+      {
+        "key": "dashboard",
+        "title": "Dashboard",
+        "url": "index.html",
+        "icon": "home"
+      },
+      {
+        "key": "analytics",
+        "title": "Analytics",
+        "url": "analytics.html",
+        "icon": "chart-pie"
+      },
+      {
+        "key": "reports",
+        "title": "Reports",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "file-text",
+        "pro": true
+      },
+      {
+        "key": "trading",
+        "title": "BTC Trading",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "currency-bitcoin",
+        "pro": true
+      }
+    ]
+  },
+  {
+    "title": "Frontend",
+    "items": [
+      {
+        "key": "demos",
+        "title": "All Demos",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "apps",
+        "pro": true
+      },
+      {
+        "key": "landing",
+        "title": "SaaS Landing",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "rocket",
+        "pro": true
+      },
+      {
+        "key": "pricing",
+        "title": "Pricing",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "discount-check",
+        "pro": true
+      },
+      {
+        "key": "portfolio",
+        "title": "Dev Portfolio",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "user-code",
+        "pro": true
+      },
+      {
+        "key": "storefront-group",
+        "title": "Storefront",
+        "icon": "building-store",
+        "children": [
+          {
+            "key": "shop",
+            "title": "Shop Home",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "shop-product",
+            "title": "Product Page",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "shop-cart",
+            "title": "Cart",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "shop-checkout",
+            "title": "Checkout",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "shop-builder",
+            "title": "Build a Board",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "shop-account",
+            "title": "Customer Account",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "newspaper-group",
+        "title": "Newspaper",
+        "icon": "news",
+        "children": [
+          {
+            "key": "news",
+            "title": "Front Page",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "news-article",
+            "title": "Article",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "news-category",
+            "title": "Section",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "restaurant-group",
+        "title": "Restaurant",
+        "icon": "tools-kitchen-2",
+        "children": [
+          {
+            "key": "resto",
+            "title": "Home",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "resto-menu",
+            "title": "Menu & Ordering",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "resto-checkout",
+            "title": "Checkout",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "resto-order",
+            "title": "Order Status",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "resto-reserve",
+            "title": "Book a Table",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      }
+    ]
+  },
+  {
+    "title": "Business Apps",
+    "items": [
+      {
+        "key": "commerce-group",
+        "title": "E-Commerce",
+        "icon": "shopping-cart",
+        "children": [
+          {
+            "key": "orders",
+            "title": "Orders",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "products",
+            "title": "Products Catalog",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "ra-group",
+        "title": "Restaurant Admin",
+        "icon": "tools-kitchen-2",
+        "children": [
+          {
+            "key": "ra-dashboard",
+            "title": "Overview",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-orders",
+            "title": "Live Orders",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-kitchen",
+            "title": "Kitchen Display",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-menu",
+            "title": "Menu & Dishes",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-modifiers",
+            "title": "Modifiers",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-bookings",
+            "title": "Reservations",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-hours",
+            "title": "Opening Hours",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-holidays",
+            "title": "Holidays",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "ra-promotions",
+            "title": "Promotions",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "projects-group",
+        "title": "Projects",
+        "icon": "briefcase",
+        "children": [
+          {
+            "key": "projects",
+            "title": "All Projects",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "project-detail",
+            "title": "Project Info",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "project-timeline",
+            "title": "Timeline",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "kanban",
+            "title": "Kanban Board",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "posts",
+        "title": "Posts",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "file-text",
+        "pro": true
+      }
+    ]
+  },
+  {
+    "title": "Workspace & Tools",
+    "items": [
+      {
+        "key": "users-group",
+        "title": "User Management",
+        "icon": "users",
+        "badge": "34",
+        "children": [
+          {
+            "key": "users",
+            "title": "Users List",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "user-detail",
+            "title": "User Details",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "roles",
+            "title": "Roles & RBAC",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "role-detail",
+            "title": "Role Details",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "permissions",
+            "title": "Permissions",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "chat",
+        "title": "Chat",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "messages",
+        "badge": "3",
+        "pro": true
+      },
+      {
+        "key": "calendar",
+        "title": "Calendar",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "calendar",
+        "pro": true
+      },
+      {
+        "key": "file-manager",
+        "title": "File Manager",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "folder",
+        "pro": true
+      },
+      {
+        "key": "maps-group",
+        "title": "Maps",
+        "icon": "map-pin",
+        "children": [
+          {
+            "key": "maps",
+            "title": "Property Map",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "route-map",
+            "title": "Trek Route",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "event-map",
+            "title": "Oktoberfest Zones",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "race-map",
+            "title": "24h Nordschleife Live",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "trail-live",
+            "title": "Trail Race Live",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      }
+    ]
+  },
+  {
+    "title": "Components",
+    "items": [
+      {
+        "key": "ui-kit",
+        "title": "UI Components",
+        "icon": "components",
+        "children": [
+          {
+            "key": "ui-elements",
+            "title": "UI Elements",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "colors",
+            "title": "Colors",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "headers",
+            "title": "Headers",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "cards",
+            "title": "Cards",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "containers",
+            "title": "Containers",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "symbols",
+            "title": "Symbols",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "animations",
+            "title": "Animations",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "timeline",
+            "title": "Timeline",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "tree-view",
+            "title": "Tree View",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "forms",
+        "title": "Forms",
+        "icon": "clipboard-list",
+        "children": [
+          {
+            "key": "forms-basic",
+            "title": "Basic",
+            "url": "forms-basic.html"
+          },
+          {
+            "key": "forms-advanced",
+            "title": "Advanced",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": false
+      },
+      {
+        "key": "plugins-group",
+        "title": "Media & Plugins",
+        "icon": "sparkles",
+        "children": [
+          {
+            "key": "media-sliders",
+            "title": "Media & Sliders",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "parallax",
+            "title": "Parallax Effects",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "cookie-consent",
+            "title": "Cookie Consent",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "datatables",
+        "title": "DataTable",
+        "url": "datatables.html",
+        "icon": "table"
+      },
+      {
+        "key": "typography",
+        "title": "Typography",
+        "url": "typography.html",
+        "icon": "article"
+      }
+    ]
+  },
+  {
+    "title": "System",
+    "items": [
+      {
+        "key": "account-group",
+        "title": "Account",
+        "icon": "settings",
+        "children": [
+          {
+            "key": "profile",
+            "title": "Profile Overview",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "settings",
+            "title": "Settings & API Keys",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "security",
+            "title": "Security & Sessions",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "billing",
+            "title": "Billing & Invoices",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
+      },
+      {
+        "key": "auth-group",
+        "title": "Authentication",
+        "icon": "lock",
+        "children": [
+          {
+            "key": "auth-signin",
+            "title": "Sign In",
+            "url": "auth-signin.html"
+          },
+          {
+            "key": "auth-signup",
+            "title": "Sign Up",
+            "url": "auth-signup.html"
+          },
+          {
+            "key": "auth-forgot-password",
+            "title": "Forgot Password",
+            "url": "auth-forgot-password.html"
+          },
+          {
+            "key": "auth-reset-password",
+            "title": "Reset Password",
+            "url": "auth-reset-password.html"
+          },
+          {
+            "key": "auth-verify-email",
+            "title": "Verify Email",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "auth-confirm-password",
+            "title": "Confirm Password",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          },
+          {
+            "key": "auth-two-factor",
+            "title": "Two-Factor (2FA)",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": false
+      },
+      {
+        "key": "error-group",
+        "title": "Error Pages",
+        "icon": "alert-triangle",
+        "children": [
+          {
+            "key": "error-404",
+            "title": "404 Not Found",
+            "url": "error-404.html"
+          },
+          {
+            "key": "error-403",
+            "title": "403 Forbidden",
+            "url": "error-403.html"
+          },
+          {
+            "key": "error-500",
+            "title": "500 Server Error",
+            "url": "error-500.html"
+          },
+          {
+            "key": "error-maintenance",
+            "title": "Maintenance",
+            "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+            "pro": true
+          }
+        ],
+        "pro": false
+      },
+      {
+        "key": "docs",
+        "title": "Documentation",
+        "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+        "icon": "book",
+        "pro": true
+      }
+    ]
+  }
+]

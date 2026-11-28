@@ -1,0 +1,10 @@
+# Cloudflare Pages / Netlify headers file. Copied to the published root by
+# `npm run theme:build`. Do NOT add X-Frame-Options: marketplace Live Preview
+# embeds this site in an iframe.
+
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

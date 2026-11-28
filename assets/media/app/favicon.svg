@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <!-- Favicon: a light-primary K on a light lavender tile. The dark-indigo
+       artwork in logo.svg disappears against dark browser tab bars, so this
+       variant uses only bright primary/primary-soft shades and a light tile. -->
+  <defs>
+    <linearGradient id="stemGrad" x1="132" y1="116" x2="206" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="55%" stop-color="#8C57FF" />
+      <stop offset="100%" stop-color="#A855F7" />
+    </linearGradient>
+
+    <linearGradient id="upperArmGrad" x1="132" y1="360" x2="380" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C57FF" />
+      <stop offset="40%" stop-color="#A855F7" />
+      <stop offset="78%" stop-color="#C6A7FE" />
+      <stop offset="100%" stop-color="#D8B4FE" />
+    </linearGradient>
+
+    <linearGradient id="lowerLegGrad" x1="210" y1="250" x2="380" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="48%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#C6A7FE" />
+    </linearGradient>
+
+    <linearGradient id="ribbonHighlight" x1="132" y1="275" x2="376" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.55" />
+    </linearGradient>
+
+    <linearGradient id="foldShadow" x1="230" y1="245" x2="265" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect x="40" y="40" width="432" height="432" rx="100" fill="#F0EBFF" />
+
+  <path d="M 144 116 L 170 116 C 192 116 206 132 206 156 L 206 356 C 206 380 192 396 170 396 L 144 396 C 136 396 132 391 132 384 L 132 128 C 132 121 136 116 144 116 Z" fill="url(#stemGrad)" />
+  <path d="M 258 238 L 378 374 C 386 383 382 396 369 396 L 326 396 C 300 396 282 384 266 364 L 202 288 Z" fill="url(#lowerLegGrad)" />
+  <path d="M 258 238 L 288 272 C 258 286 234 300 218 310 L 202 288 Z" fill="url(#foldShadow)" />
+  <path d="M 324 116 L 368 116 C 382 116 387 128 377 138 L 216 294 C 180 330 156 362 144 396 C 136 396 132 391 132 384 L 132 165 C 134 218 156 238 184 226 C 198 220 212 208 234 188 L 286 138 C 300 124 312 116 324 116 Z" fill="url(#upperArmGrad)" />
+  <path d="M 132 266 C 188 292 248 256 312 190 C 342 159 362 136 380 126 C 378 134 366 150 326 194 C 258 268 190 308 132 266 Z" fill="url(#ribbonHighlight)" />
+</svg>

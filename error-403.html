@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>403 Access Denied | Kotzilla</title>
+  <meta name="description" content="Access forbidden error page template.">
+<meta name="keywords" content="403 Access Denied, Kotzilla, admin dashboard, tailwind css 4, multipurpose theme, html template">  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Kotzilla">
+  <meta name="theme-color" content="#8C57FF">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kotzilla">
+  <meta property="og:title" content="403 Access Denied | Kotzilla">
+  <meta property="og:description" content="Access forbidden error page template.">
+<meta property="og:image" content="assets/media/app/logo.jpeg">  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="403 Access Denied | Kotzilla">
+  <meta name="twitter:description" content="Access forbidden error page template.">
+<meta name="twitter:image" content="assets/media/app/logo.jpeg">  
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx097mz5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx097mz5">
+  
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx097mz5">
+  <script src="js/site-config.js?v=mx097mz5"></script>
+  <script>
+    // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
+    window.ThemeStorage = {
+      get: function (k) {
+        var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)'));
+        if (m) return decodeURIComponent(m[1]);
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      },
+      set: function (k, v) {
+        if (v) {
+          document.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; SameSite=Lax';
+          try { localStorage.setItem(k, v); } catch (e) {}
+        } else {
+          document.cookie = k + '=; path=/; max-age=0; SameSite=Lax';
+          try { localStorage.removeItem(k); } catch (e) {}
+        }
+      }
+    };
+    // Cog options from theme/data/theme-options.js; theme-settings.js reads them too.
+    window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","barbie","noir-gold","tokyo-night","nord-frost","gruvbox","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"sidebar-style":["bordered","card","floating","rail"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
+    // Runs before paint so there is no light-mode flash.
+    // Reads visitor overrides from cookies (fallback localStorage), then js/site-config.js defaults.
+    (function () {
+      var S = window.ThemeStorage;
+      var A = window.ThemeOptions.allowed;
+      var cfg = window.SiteConfig || {};
+      var preset = S.get('theme-preset') || cfg.preset || '';
+      var isLightPreset = window.ThemeOptions.lightPresets.indexOf(preset) !== -1;
+      var mode = S.get('theme-mode') || (preset ? (isLightPreset ? 'light' : 'dark') : (cfg.mode || 'light'));
+      if (mode === 'system') {
+        mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.classList.add(mode);
+      // Appearance presets (header cog), applied before paint too.
+      // [attribute, storage key, cfg fallback]; allowed values from window.ThemeOptions.
+      [
+        ['theme-preset', 'theme-preset', cfg.preset],
+        ['theme-color', 'theme-color', preset ? '' : cfg.color],
+        ['sidebar', 'theme-sidebar', preset ? '' : cfg.sidebar],
+        ['sidebar-style', 'theme-sidebar-style', cfg.sidebarStyle],
+        ['menu-active', 'theme-menu-active', cfg.menuActive],
+        ['header-style', 'theme-header-style', cfg.headerStyle],
+        ['header-layout', 'theme-header-layout', cfg.headerLayout],
+        ['content-width', 'theme-content-width', cfg.contentWidth],
+        ['card-skin', 'theme-card-skin', cfg.cardSkin],
+        ['radius', 'theme-radius', cfg.radius],
+        ['density', 'theme-density', cfg.density]
+      ].forEach(function (s) {
+        var value = S.get(s[1]) || s[2] || '';
+        if (A[s[0]].indexOf(value) !== -1) document.documentElement.setAttribute('data-' + s[0], value);
+      });
+      var savedLang = S.get('theme-lang') || cfg.lang || 'en';
+      if (savedLang === 'auto') {
+        var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+        savedLang = nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-hant') === 0 ? 'zh-TW' : nav.split('-')[0];
+      }
+      if (A.lang.indexOf(savedLang) !== -1) {
+        document.documentElement.setAttribute('lang', savedLang);
+      } else {
+        savedLang = 'en';
+      }
+      var savedDir = S.get('theme-dir') || (savedLang === 'ar' ? 'rtl' : (cfg.dir || 'ltr'));
+      document.documentElement.setAttribute('dir', savedDir === 'rtl' ? 'rtl' : 'ltr');
+      // Keyboard hints (⌘K vs Ctrl K) follow the OS.
+      var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      if (/mac|iphone|ipad|ipod/i.test(platform)) document.documentElement.classList.add('os-mac');
+    })();
+  </script>
+</head>
+<body class="min-h-full bg-background antialiased ">
+<div class="min-h-screen flex flex-col justify-between bg-background relative overflow-hidden p-6 sm:p-10">
+  <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[520px] rounded-full opacity-15 blur-3xl"
+    style="background: radial-gradient(circle, var(--primary) 0%, transparent 70%);"></div>
+
+  <!-- Top Bar -->
+  <header class="relative z-10 max-w-[1200px] w-full mx-auto flex items-center justify-between">
+    <a href="index.html" class="inline-flex items-center gap-2.5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-8 shrink-0" role="img" aria-label="Kotzilla">
+  <defs>
+    <linearGradient id="k-stem-error" x1="132" y1="116" x2="206" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-dark)" />
+      <stop offset="55%" style="stop-color: var(--logo-deep)" />
+      <stop offset="100%" style="stop-color: var(--logo-deep)" />
+    </linearGradient>
+    <linearGradient id="k-arm-error" x1="132" y1="360" x2="380" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-deep)" />
+      <stop offset="40%" style="stop-color: var(--logo-dark)" />
+      <stop offset="78%" style="stop-color: var(--logo-mid)" />
+      <stop offset="100%" style="stop-color: var(--logo-bright)" />
+    </linearGradient>
+    <linearGradient id="k-leg-error" x1="210" y1="250" x2="380" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-deep)" />
+      <stop offset="48%" style="stop-color: var(--logo-mid)" />
+      <stop offset="100%" style="stop-color: var(--logo-bright)" />
+    </linearGradient>
+    <linearGradient id="k-hl-error" x1="132" y1="275" x2="376" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-highlight)" stop-opacity="0.18" />
+      <stop offset="55%" style="stop-color: var(--logo-highlight)" stop-opacity="0.32" />
+      <stop offset="100%" style="stop-color: var(--logo-highlight)" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="k-sh-error" x1="230" y1="245" x2="265" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-shadow)" stop-opacity="0.6" />
+      <stop offset="100%" style="stop-color: var(--logo-shadow)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M 144 116 L 170 116 C 192 116 206 132 206 156 L 206 356 C 206 380 192 396 170 396 L 144 396 C 136 396 132 391 132 384 L 132 128 C 132 121 136 116 144 116 Z" fill="url(#k-stem-error)" />
+  <path d="M 258 238 L 378 374 C 386 383 382 396 369 396 L 326 396 C 300 396 282 384 266 364 L 202 288 Z" fill="url(#k-leg-error)" />
+  <path d="M 258 238 L 288 272 C 258 286 234 300 218 310 L 202 288 Z" fill="url(#k-sh-error)" />
+  <path d="M 324 116 L 368 116 C 382 116 387 128 377 138 L 216 294 C 180 330 156 362 144 396 C 136 396 132 391 132 384 L 132 165 C 134 218 156 238 184 226 C 198 220 212 208 234 188 L 286 138 C 300 124 312 116 324 116 Z" fill="url(#k-arm-error)" />
+  <path d="M 132 266 C 188 292 248 256 312 190 C 342 159 362 136 380 126 C 378 134 366 150 326 194 C 258 268 190 308 132 266 Z" fill="url(#k-hl-error)" />
+</svg>
+
+      <span class="text-base font-bold text-heading">Kotzilla</span>
+    </a>
+    <div class="flex items-center gap-2">
+      <a href="index.html" class="kt-btn kt-btn-xs kt-btn-ghost">Dashboard</a>
+      <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-outline rounded-full" data-auth-theme-toggle aria-label="Toggle dark mode">
+        <i class="ti ti-moon text-base dark:hidden"></i>
+        <i class="ti ti-sun text-base hidden dark:inline"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Error Card -->
+  <main class="relative z-10 my-auto py-10 w-full max-w-[540px] mx-auto text-center">
+<div class="kt-card">
+  <div class="kt-card-content p-8 sm:p-10 flex flex-col items-center gap-5">
+    <span class="icon-box-warning size-16 rounded-2xl text-3xl"><i class="ti ti-shield-x"></i></span>
+
+    <div>
+      <div class="text-6xl sm:text-7xl font-extrabold tracking-tight text-warning leading-none">403</div>
+      <h1 class="mt-3 text-xl sm:text-2xl font-bold text-heading">Access denied</h1>
+      <p class="mt-2 text-sm text-muted-foreground max-w-md mx-auto">
+        You don’t have permission to view this resource. Contact your workspace administrator to request elevated role access.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+      <a href="index.html" class="kt-btn kt-btn-primary">
+        <i class="ti ti-home text-base"></i>Back to Dashboard
+      </a>
+      <button type="button" class="kt-btn kt-btn-outline" data-toast-demo data-toast-variant="info" data-toast-icon="mail" data-toast-message="Access request sent to workspace admins (demo).">
+        <i class="ti ti-lock-open text-base"></i>Request Access
+      </button>
+      <a href="auth-signin.html" class="kt-btn kt-btn-ghost">Switch Account</a>
+    </div>
+  </div>
+</div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 max-w-[1200px] w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+    <span>&copy; 2026 Kotzilla</span>
+    <div class="flex items-center gap-4">
+      <a href="error-404.html" class="hover:text-primary">404</a>
+      <a href="error-403.html" class="hover:text-primary">403</a>
+      <a href="error-500.html" class="hover:text-primary">500</a>
+      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="hover:text-primary">Maintenance</a>
+    </div>
+  </footer>
+</div>
+
+  <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
+  <script src="js/theme-data.js?v=mx097mz5"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx097mz5"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx097mz5"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx097mz5"></script>
+  <script src="assets/js/layouts/header.js?v=mx097mz5"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx097mz5"></script>
+  <script src="js/demo.js?v=mx097mz5"></script>
+  <script src="js/i18n.js?v=mx097mz5"></script>
+  <script src="js/theme-settings.js?v=mx097mz5"></script>
+  <script src="js/search.js?v=mx097mz5"></script>
+  <script src="js/notifications.js?v=mx097mz5"></script>
+  <script src="js/chat-dock.js?v=mx097mz5"></script>
+  <script src="js/ai-assistant.js?v=mx097mz5"></script>
+<script src="js/auth.js?v=mx097mz5"></script>
+</body>
+</html>

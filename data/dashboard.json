@@ -1,0 +1,200 @@
+{
+  "milestone": {
+    "revenue": "$142.7k",
+    "target": 86
+  },
+  "platform": {
+    "growth": "28.5%",
+    "items": [
+      {
+        "label": "Storefront",
+        "value": "$90k",
+        "icon": "building-store",
+        "tone": "primary"
+      },
+      {
+        "label": "Kitchen",
+        "value": "2,318",
+        "icon": "tools-kitchen-2",
+        "tone": "success"
+      },
+      {
+        "label": "Readers",
+        "value": "49.6k",
+        "icon": "news",
+        "tone": "warning"
+      },
+      {
+        "label": "Seats",
+        "value": "2.6k",
+        "icon": "users",
+        "tone": "info"
+      }
+    ]
+  },
+  "fulfillmentRate": "95.1%",
+  "fulfillmentFaster": 22,
+  "channels": {
+    "total": "$51,073",
+    "delta": 14,
+    "lastMonth": "$43,560",
+    "items": [
+      {
+        "name": "Hardware Store",
+        "sub": "Keyboards, Keycaps & Audio",
+        "icon": "building-store",
+        "tone": "primary",
+        "amount": "$13,987",
+        "progress": 57
+      },
+      {
+        "name": "Kotzilla Kitchen",
+        "sub": "Online Ordering & Dine-In",
+        "icon": "tools-kitchen-2",
+        "tone": "success",
+        "amount": "$23,983",
+        "progress": 82
+      },
+      {
+        "name": "Kotzilla Daily",
+        "sub": "Editorial Subscriptions",
+        "icon": "news",
+        "tone": "info",
+        "amount": "$15,651",
+        "progress": 70
+      }
+    ]
+  },
+  "velocity": {
+    "total": "$68.4k",
+    "delta": 28
+  },
+  "avgOrder": {
+    "value": "$175",
+    "delta": 17,
+    "target": "$210",
+    "pct": 86,
+    "sub": "Storefront Basket"
+  },
+  "tickets": {
+    "value": "24",
+    "delta": 15,
+    "sla": 89,
+    "sub": "Support Desk"
+  },
+  "sessions": {
+    "total": "3,195",
+    "delta": 9
+  },
+  "markets": [
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "tone": "primary",
+      "up": true,
+      "amount": "$18.4k",
+      "delta": "13.7%",
+      "orders": "767"
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "tone": "success",
+      "up": false,
+      "amount": "$33.8k",
+      "delta": "15.7%",
+      "orders": "746"
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "tone": "info",
+      "up": true,
+      "amount": "$37.6k",
+      "delta": "17.3%",
+      "orders": "791"
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "tone": "warning",
+      "up": true,
+      "amount": "$31.6k",
+      "delta": "13.5%",
+      "orders": "936"
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "tone": "neutral",
+      "up": true,
+      "amount": "$36.5k",
+      "delta": "19.7%",
+      "orders": "432"
+    }
+  ],
+  "payouts": [
+    {
+      "name": "Stripe Hardware",
+      "sub": "Mechanical keyboard batch",
+      "icon": "credit-card",
+      "amount": "+$5,499"
+    },
+    {
+      "name": "Kitchen POS Settlement",
+      "sub": "Daily dine-in & pickup",
+      "icon": "tools-kitchen-2",
+      "amount": "+$11,156"
+    },
+    {
+      "name": "Enterprise Licenses",
+      "sub": "Annual seat renewals",
+      "icon": "briefcase",
+      "amount": "+$1,856"
+    },
+    {
+      "name": "Editorial Memberships",
+      "sub": "Recurring reader plans",
+      "icon": "news",
+      "amount": "+$4,362"
+    },
+    {
+      "name": "B2B Wholesale",
+      "sub": "Studio desk accessories",
+      "icon": "building-bank",
+      "amount": "+$13,604"
+    }
+  ],
+  "expenses": [
+    {
+      "name": "Keycap Moulding #42",
+      "sub": "Factory production run",
+      "icon": "package",
+      "amount": "-$3,622"
+    },
+    {
+      "name": "Fresh Produce Supply",
+      "sub": "Weekly kitchen restock",
+      "icon": "leaf",
+      "amount": "-$2,485"
+    },
+    {
+      "name": "Express Courier Pool",
+      "sub": "DHL & domestic dispatch",
+      "icon": "truck-delivery",
+      "amount": "-$989"
+    },
+    {
+      "name": "Cloud & Edge CDN",
+      "sub": "Infrastructure & media",
+      "icon": "server",
+      "amount": "-$1,813"
+    },
+    {
+      "name": "Gateway Processing",
+      "sub": "Card & QR settlements",
+      "icon": "receipt-2",
+      "amount": "-$2,045"
+    }
+  ]
+}

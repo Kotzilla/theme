@@ -1,0 +1,42 @@
+{
+  "article": "assets/media/app/placeholder-image-512.jpeg",
+  "media": "assets/media/app/placeholder-image-512.jpeg",
+  "dashboard": "assets/media/app/placeholder-image-512.jpeg",
+  "analytics": "assets/media/app/placeholder-image-512.jpeg",
+  "workspace": "assets/media/app/placeholder-image-512.jpeg",
+  "demoAdmin": "assets/media/app/placeholder-image-512.jpeg",
+  "demoStore": "assets/media/app/placeholder-image-512.jpeg",
+  "demoNews": "assets/media/app/placeholder-image-512.jpeg",
+  "demoResto": "assets/media/app/placeholder-image-512.jpeg",
+  "designRelease": "assets/media/app/placeholder-image-512.jpeg",
+  "designBook": "assets/media/app/placeholder-image-512.jpeg",
+  "poolVilla": "assets/media/app/placeholder-image-512.jpeg",
+  "videoPoster": "assets/media/app/placeholder-image-512.jpeg",
+  "parallaxHero": "assets/media/app/placeholder-image-512.jpeg",
+  "parallaxSplit": "assets/media/app/placeholder-image-512.jpeg",
+  "products": {
+    "graphite65": "assets/media/app/placeholder-image-512.jpeg",
+    "retro75": "assets/media/app/placeholder-image-512.jpeg",
+    "ember68": "assets/media/app/placeholder-image-512.jpeg",
+    "nightfall": "assets/media/app/placeholder-image-512.jpeg",
+    "slate": "assets/media/app/placeholder-image-512.jpeg",
+    "aurora": "assets/media/app/placeholder-image-512.jpeg",
+    "pastel": "assets/media/app/placeholder-image-512.jpeg",
+    "mint": "assets/media/app/placeholder-image-512.jpeg",
+    "glow": "assets/media/app/placeholder-image-512.jpeg",
+    "linear": "assets/media/app/placeholder-image-512.jpeg",
+    "tactile": "assets/media/app/placeholder-image-512.jpeg",
+    "clicky": "assets/media/app/placeholder-image-512.jpeg",
+    "dacAmp": "assets/media/app/placeholder-image-512.jpeg",
+    "planar": "assets/media/app/placeholder-image-512.jpeg",
+    "trackball": "assets/media/app/placeholder-image-512.jpeg",
+    "macropad": "assets/media/app/placeholder-image-512.jpeg",
+    "ganCharger": "assets/media/app/placeholder-image-512.jpeg",
+    "miniPc": "assets/media/app/placeholder-image-512.jpeg"
+  },
+  "people": [
+    "assets/media/app/placeholder-user-512.jpeg",
+    "assets/media/app/placeholder-user-512.jpeg",
+    "assets/media/app/placeholder-user-512.jpeg"
+  ]
+}

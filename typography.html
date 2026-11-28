@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typography | Kotzilla</title>
+  <meta name="description" content="Typography scale, heading hierarchy, body styles, blockquotes, lists, and code block formatting.">
+<meta name="keywords" content="Typography, Kotzilla, admin dashboard, tailwind css 4, multipurpose theme, html template">  <meta name="robots" content="index, follow">
+  <meta name="author" content="Kotzilla">
+  <meta name="theme-color" content="#8C57FF">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kotzilla">
+  <meta property="og:title" content="Typography | Kotzilla">
+  <meta property="og:description" content="Typography scale, heading hierarchy, body styles, blockquotes, lists, and code block formatting.">
+<meta property="og:image" content="assets/media/app/logo.jpeg">  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Typography | Kotzilla">
+  <meta name="twitter:description" content="Typography scale, heading hierarchy, body styles, blockquotes, lists, and code block formatting.">
+<meta name="twitter:image" content="assets/media/app/logo.jpeg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Typography | Kotzilla","description":"Typography scale, heading hierarchy, body styles, blockquotes, lists, and code block formatting."}</script>  
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx097mz5">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
+  
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx097mz5">
+  
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx097mz5">
+  <script src="js/site-config.js?v=mx097mz5"></script>
+  <script>
+    // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
+    window.ThemeStorage = {
+      get: function (k) {
+        var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '=([^;]*)'));
+        if (m) return decodeURIComponent(m[1]);
+        try { return localStorage.getItem(k); } catch (e) { return null; }
+      },
+      set: function (k, v) {
+        if (v) {
+          document.cookie = k + '=' + encodeURIComponent(v) + '; path=/; max-age=31536000; SameSite=Lax';
+          try { localStorage.setItem(k, v); } catch (e) {}
+        } else {
+          document.cookie = k + '=; path=/; max-age=0; SameSite=Lax';
+          try { localStorage.removeItem(k); } catch (e) {}
+        }
+      }
+    };
+    // Cog options from theme/data/theme-options.js; theme-settings.js reads them too.
+    window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","barbie","noir-gold","tokyo-night","nord-frost","gruvbox","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"sidebar-style":["bordered","card","floating","rail"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
+    // Runs before paint so there is no light-mode flash.
+    // Reads visitor overrides from cookies (fallback localStorage), then js/site-config.js defaults.
+    (function () {
+      var S = window.ThemeStorage;
+      var A = window.ThemeOptions.allowed;
+      var cfg = window.SiteConfig || {};
+      var preset = S.get('theme-preset') || cfg.preset || '';
+      var isLightPreset = window.ThemeOptions.lightPresets.indexOf(preset) !== -1;
+      var mode = S.get('theme-mode') || (preset ? (isLightPreset ? 'light' : 'dark') : (cfg.mode || 'light'));
+      if (mode === 'system') {
+        mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.classList.add(mode);
+      // Appearance presets (header cog), applied before paint too.
+      // [attribute, storage key, cfg fallback]; allowed values from window.ThemeOptions.
+      [
+        ['theme-preset', 'theme-preset', cfg.preset],
+        ['theme-color', 'theme-color', preset ? '' : cfg.color],
+        ['sidebar', 'theme-sidebar', preset ? '' : cfg.sidebar],
+        ['sidebar-style', 'theme-sidebar-style', cfg.sidebarStyle],
+        ['menu-active', 'theme-menu-active', cfg.menuActive],
+        ['header-style', 'theme-header-style', cfg.headerStyle],
+        ['header-layout', 'theme-header-layout', cfg.headerLayout],
+        ['content-width', 'theme-content-width', cfg.contentWidth],
+        ['card-skin', 'theme-card-skin', cfg.cardSkin],
+        ['radius', 'theme-radius', cfg.radius],
+        ['density', 'theme-density', cfg.density]
+      ].forEach(function (s) {
+        var value = S.get(s[1]) || s[2] || '';
+        if (A[s[0]].indexOf(value) !== -1) document.documentElement.setAttribute('data-' + s[0], value);
+      });
+      var savedLang = S.get('theme-lang') || cfg.lang || 'en';
+      if (savedLang === 'auto') {
+        var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+        savedLang = nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-hant') === 0 ? 'zh-TW' : nav.split('-')[0];
+      }
+      if (A.lang.indexOf(savedLang) !== -1) {
+        document.documentElement.setAttribute('lang', savedLang);
+      } else {
+        savedLang = 'en';
+      }
+      var savedDir = S.get('theme-dir') || (savedLang === 'ar' ? 'rtl' : (cfg.dir || 'ltr'));
+      document.documentElement.setAttribute('dir', savedDir === 'rtl' ? 'rtl' : 'ltr');
+      // Keyboard hints (⌘K vs Ctrl K) follow the OS.
+      var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+      if (/mac|iphone|ipad|ipod/i.test(platform)) document.documentElement.classList.add('os-mac');
+    })();
+  </script>
+</head>
+<body class="min-h-full bg-background antialiased ">
+<aside id="sidebar" class="fixed inset-y-0 start-0 z-40 flex w-[260px] flex-col bg-background">
+  <a href="index.html" class="flex items-center gap-2.5 h-16 px-6 shrink-0">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-9 shrink-0" aria-hidden="true">
+  <defs>
+    <linearGradient id="k-stem-sidebar" x1="132" y1="116" x2="206" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-dark)" />
+      <stop offset="55%" style="stop-color: var(--logo-deep)" />
+      <stop offset="100%" style="stop-color: var(--logo-deep)" />
+    </linearGradient>
+    <linearGradient id="k-arm-sidebar" x1="132" y1="360" x2="380" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-deep)" />
+      <stop offset="40%" style="stop-color: var(--logo-dark)" />
+      <stop offset="78%" style="stop-color: var(--logo-mid)" />
+      <stop offset="100%" style="stop-color: var(--logo-bright)" />
+    </linearGradient>
+    <linearGradient id="k-leg-sidebar" x1="210" y1="250" x2="380" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-deep)" />
+      <stop offset="48%" style="stop-color: var(--logo-mid)" />
+      <stop offset="100%" style="stop-color: var(--logo-bright)" />
+    </linearGradient>
+    <linearGradient id="k-hl-sidebar" x1="132" y1="275" x2="376" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-highlight)" stop-opacity="0.18" />
+      <stop offset="55%" style="stop-color: var(--logo-highlight)" stop-opacity="0.32" />
+      <stop offset="100%" style="stop-color: var(--logo-highlight)" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="k-sh-sidebar" x1="230" y1="245" x2="265" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-shadow)" stop-opacity="0.6" />
+      <stop offset="100%" style="stop-color: var(--logo-shadow)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M 144 116 L 170 116 C 192 116 206 132 206 156 L 206 356 C 206 380 192 396 170 396 L 144 396 C 136 396 132 391 132 384 L 132 128 C 132 121 136 116 144 116 Z" fill="url(#k-stem-sidebar)" />
+  <path d="M 258 238 L 378 374 C 386 383 382 396 369 396 L 326 396 C 300 396 282 384 266 364 L 202 288 Z" fill="url(#k-leg-sidebar)" />
+  <path d="M 258 238 L 288 272 C 258 286 234 300 218 310 L 202 288 Z" fill="url(#k-sh-sidebar)" />
+  <path d="M 324 116 L 368 116 C 382 116 387 128 377 138 L 216 294 C 180 330 156 362 144 396 C 136 396 132 391 132 384 L 132 165 C 134 218 156 238 184 226 C 198 220 212 208 234 188 L 286 138 C 300 124 312 116 324 116 Z" fill="url(#k-arm-sidebar)" />
+  <path d="M 132 266 C 188 292 248 256 312 190 C 342 159 362 136 380 126 C 378 134 366 150 326 194 C 258 268 190 308 132 266 Z" fill="url(#k-hl-sidebar)" />
+</svg>
+
+    <span class="min-w-0">
+      <span class="block truncate text-[1.0625rem] font-bold tracking-tight leading-none text-foreground">Kotzilla</span>
+      <span class="mt-1 block truncate text-[10px] font-medium uppercase tracking-[0.08em] leading-none text-muted-foreground">Multipurpose Theme</span>
+    </span>
+  </a>
+
+  
+  <div class="px-5 pb-2 shrink-0" data-menu-search-wrap>
+    
+    <label class="flex h-[34px] items-center gap-2 rounded-full border border-border bg-card px-3 text-muted-foreground focus-within:border-primary">
+      <i class="ti ti-search shrink-0 text-sm"></i>
+      <input type="text" data-menu-search data-i18n-placeholder="nav.searchMenu" placeholder="Search menu" aria-label="Search menu" autocomplete="off"
+        class="min-w-0 grow bg-transparent text-[0.8125rem] text-foreground outline-none placeholder:text-muted-foreground">
+      <button type="button" data-menu-search-clear class="hidden shrink-0 hover:text-foreground" aria-label="Clear">
+        <i class="ti ti-x text-xs"></i>
+      </button>
+    </label>
+  </div>
+
+  <nav class="flex flex-col gap-1 pb-4 overflow-y-auto" aria-label="Main">
+    <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
+      <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Overview">Overview</span>
+    </div>
+    <a href="index.html" data-menu-item class="menu-link " >
+      <i class="ti ti-home text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.dashboard">Dashboard</span>
+    </a>
+    <a href="analytics.html" data-menu-item class="menu-link " >
+      <i class="ti ti-chart-pie text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.analytics">Analytics</span>
+    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-file-text text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.reports">Reports</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-currency-bitcoin text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.trading">BTC Trading</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
+      <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Frontend">Frontend</span>
+    </div>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-apps text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.demos">All Demos</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-rocket text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.landing">SaaS Landing</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-discount-check text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.pricing">Pricing</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-user-code text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.portfolio">Dev Portfolio</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-building-store text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.storefront-group">Storefront</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.shop">Shop Home</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.shop-product">Product Page</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.shop-cart">Cart</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.shop-checkout">Checkout</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.shop-builder">Build a Board</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.shop-account">Customer Account</span>
+        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-news text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.newspaper-group">Newspaper</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.news">Front Page</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.news-article">Article</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.news-category">Section</span>
+        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-tools-kitchen-2 text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.restaurant-group">Restaurant</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.resto">Home</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.resto-menu">Menu &amp; Ordering</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.resto-checkout">Checkout</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.resto-order">Order Status</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.resto-reserve">Book a Table</span>
+        </a>
+      </div>
+    </div>
+    <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
+      <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Business Apps">Business Apps</span>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-shopping-cart text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.commerce-group">E-Commerce</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.orders">Orders</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.products">Products Catalog</span>
+        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-tools-kitchen-2 text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.ra-group">Restaurant Admin</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-dashboard">Overview</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-orders">Live Orders</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-kitchen">Kitchen Display</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-menu">Menu &amp; Dishes</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-modifiers">Modifiers</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-bookings">Reservations</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-hours">Opening Hours</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-holidays">Holidays</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ra-promotions">Promotions</span>
+        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-briefcase text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.projects-group">Projects</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.projects">All Projects</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.project-detail">Project Info</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.project-timeline">Timeline</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.kanban">Kanban Board</span>
+        </a>
+      </div>
+    </div>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-file-text text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.posts">Posts</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
+      <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Workspace &amp; Tools">Workspace &amp; Tools</span>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-users text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.users-group">User Management</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.users">Users List</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.user-detail">User Details</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.roles">Roles &amp; RBAC</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.role-detail">Role Details</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.permissions">Permissions</span>
+        </a>
+      </div>
+    </div>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-messages text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.chat">Chat</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-calendar text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.calendar">Calendar</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-folder text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.file-manager">File Manager</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-map-pin text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.maps-group">Maps</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.maps">Property Map</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.route-map">Trek Route</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.event-map">Oktoberfest Zones</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.race-map">24h Nordschleife Live</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.trail-live">Trail Race Live</span>
+        </a>
+      </div>
+    </div>
+    <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
+      <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Components">Components</span>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-components text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.ui-kit">UI Components</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ui-elements">UI Elements</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.colors">Colors</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.headers">Headers</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.cards">Cards</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.containers">Containers</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.symbols">Symbols</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.animations">Animations</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.timeline">Timeline</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.tree-view">Tree View</span>
+        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-clipboard-list text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.forms">Forms</span>
+        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="forms-basic.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.forms-basic">Basic</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.forms-advanced">Advanced</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-sparkles text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.plugins-group">Media &amp; Plugins</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.media-sliders">Media &amp; Sliders</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.parallax">Parallax Effects</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.cookie-consent">Cookie Consent</span>
+        </a>
+      </div>
+    </div>
+    <a href="datatables.html" data-menu-item class="menu-link " >
+      <i class="ti ti-table text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.datatables">DataTable</span>
+    </a>
+    <a href="typography.html" data-menu-item class="menu-link active" aria-current="page">
+      <i class="ti ti-article ti-filled text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.typography">Typography</span>
+    </a>
+    <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
+      <span class="w-4 h-px bg-border"></span><span data-i18n="sec.System">System</span>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-settings text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.account-group">Account</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.profile">Profile Overview</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.settings">Settings &amp; API Keys</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.security">Security &amp; Sessions</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.billing">Billing &amp; Invoices</span>
+        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-lock text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.auth-group">Authentication</span>
+        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="auth-signin.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-signin">Sign In</span>
+        </a>
+        <a href="auth-signup.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-signup">Sign Up</span>
+        </a>
+        <a href="auth-forgot-password.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-forgot-password">Forgot Password</span>
+        </a>
+        <a href="auth-reset-password.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-reset-password">Reset Password</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-verify-email">Verify Email</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-confirm-password">Confirm Password</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.auth-two-factor">Two-Factor (2FA)</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-alert-triangle text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.error-group">Error Pages</span>
+        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="error-404.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.error-404">404 Not Found</span>
+        </a>
+        <a href="error-403.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.error-403">403 Forbidden</span>
+        </a>
+        <a href="error-500.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.error-500">500 Server Error</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.error-maintenance">Maintenance</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+      </div>
+    </div>
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-book text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.docs">Documentation</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <p data-menu-empty class="hidden px-6 py-4 text-sm text-muted-foreground" data-i18n="nav.noMenu">No menu items found.</p>
+  </nav>
+
+  <div class="sidebar-rail-footer shrink-0 items-center justify-center border-t border-border p-3">
+    <button type="button" data-sidebar-rail-toggle class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost size-9 rounded-lg" aria-label="Expand or collapse sidebar" title="Expand / Collapse sidebar">
+      <i class="ti ti-arrow-right sidebar-rail-icon text-lg transition-transform duration-200"></i>
+    </button>
+  </div>
+</aside>
+<script>try{var _s=sessionStorage.getItem('kz-sidebar-scroll');if(_s){var _n=document.querySelector('#sidebar nav');if(_n)_n.scrollTop=Number(_s)||0;}}catch(e){}</script>
+<div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-black/40" data-sidebar-toggle></div>
+
+<div class="app-shell flex min-h-screen flex-col lg:ps-[260px]">
+<header data-header class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-3 pb-4 bg-background/90 backdrop-blur transition-shadow">
+  <div class="header-bar flex items-center gap-2 h-14">
+    <button type="button" data-sidebar-toggle class="lg:hidden kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="Open menu">
+      <i class="ti ti-menu-2 text-2xl"></i>
+    </button>
+
+    
+    <a href="index.html" class="header-horiz-brand hidden items-center gap-2.5 shrink-0 me-2">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-8 shrink-0" aria-hidden="true">
+  <defs>
+    <linearGradient id="k-stem-header-horiz" x1="132" y1="116" x2="206" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-dark)" />
+      <stop offset="55%" style="stop-color: var(--logo-deep)" />
+      <stop offset="100%" style="stop-color: var(--logo-deep)" />
+    </linearGradient>
+    <linearGradient id="k-arm-header-horiz" x1="132" y1="360" x2="380" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-deep)" />
+      <stop offset="40%" style="stop-color: var(--logo-dark)" />
+      <stop offset="78%" style="stop-color: var(--logo-mid)" />
+      <stop offset="100%" style="stop-color: var(--logo-bright)" />
+    </linearGradient>
+    <linearGradient id="k-leg-header-horiz" x1="210" y1="250" x2="380" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-deep)" />
+      <stop offset="48%" style="stop-color: var(--logo-mid)" />
+      <stop offset="100%" style="stop-color: var(--logo-bright)" />
+    </linearGradient>
+    <linearGradient id="k-hl-header-horiz" x1="132" y1="275" x2="376" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-highlight)" stop-opacity="0.18" />
+      <stop offset="55%" style="stop-color: var(--logo-highlight)" stop-opacity="0.32" />
+      <stop offset="100%" style="stop-color: var(--logo-highlight)" stop-opacity="0.48" />
+    </linearGradient>
+    <linearGradient id="k-sh-header-horiz" x1="230" y1="245" x2="265" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" style="stop-color: var(--logo-shadow)" stop-opacity="0.6" />
+      <stop offset="100%" style="stop-color: var(--logo-shadow)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M 144 116 L 170 116 C 192 116 206 132 206 156 L 206 356 C 206 380 192 396 170 396 L 144 396 C 136 396 132 391 132 384 L 132 128 C 132 121 136 116 144 116 Z" fill="url(#k-stem-header-horiz)" />
+  <path d="M 258 238 L 378 374 C 386 383 382 396 369 396 L 326 396 C 300 396 282 384 266 364 L 202 288 Z" fill="url(#k-leg-header-horiz)" />
+  <path d="M 258 238 L 288 272 C 258 286 234 300 218 310 L 202 288 Z" fill="url(#k-sh-header-horiz)" />
+  <path d="M 324 116 L 368 116 C 382 116 387 128 377 138 L 216 294 C 180 330 156 362 144 396 C 136 396 132 391 132 384 L 132 165 C 134 218 156 238 184 226 C 198 220 212 208 234 188 L 286 138 C 300 124 312 116 324 116 Z" fill="url(#k-arm-header-horiz)" />
+  <path d="M 132 266 C 188 292 248 256 312 190 C 342 159 362 136 380 126 C 378 134 366 150 326 194 C 258 268 190 308 132 266 Z" fill="url(#k-hl-header-horiz)" />
+</svg>
+
+      <span class="text-base font-bold tracking-tight text-foreground">Kotzilla</span>
+    </a>
+
+    
+    <div class="relative hidden sm:block me-1" data-workspace-switcher data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="inline-flex items-center gap-2 rounded-full border border-border bg-card px-2.5 h-9 text-xs font-semibold text-foreground hover:border-primary/50 transition-colors" data-kt-dropdown-toggle="true" aria-label="Switch workspace">
+        <span class="grid size-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground" data-ws-letter>A</span>
+        <span class="max-w-[96px] truncate" data-ws-name>Acme Corp</span>
+        <span class="badge-primary text-[10px] px-1.5 py-0 hidden md:inline-flex" data-ws-plan>Pro</span>
+        <i class="ti ti-selector text-sm text-muted-foreground"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 p-1.5" data-kt-dropdown-menu="true">
+        <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">Switch Workspace</div>
+        <ul class="kt-dropdown-menu-sub">
+          <li>
+            <button type="button" class="kt-dropdown-menu-link w-full justify-between" data-kt-dropdown-dismiss="true" data-ws-option="Acme Corp" data-ws-opt-letter="A" data-ws-opt-plan="Pro">
+              <span class="flex items-center gap-2"><span class="grid size-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">A</span><span>Acme Corp</span></span>
+              <i class="ti ti-check text-primary" data-ws-check></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="kt-dropdown-menu-link w-full justify-between" data-kt-dropdown-dismiss="true" data-ws-option="Kotzilla Labs" data-ws-opt-letter="K" data-ws-opt-plan="Team">
+              <span class="flex items-center gap-2"><span class="grid size-5 place-items-center rounded-full tone-info tone-solid text-[10px] font-bold">K</span><span>Kotzilla Labs</span></span>
+              <i class="ti ti-check text-primary hidden" data-ws-check></i>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="kt-dropdown-menu-link w-full justify-between" data-kt-dropdown-dismiss="true" data-ws-option="Hardware Store" data-ws-opt-letter="H" data-ws-opt-plan="Retail">
+              <span class="flex items-center gap-2"><span class="grid size-5 place-items-center rounded-full tone-success tone-solid text-[10px] font-bold">H</span><span>Hardware Store</span></span>
+              <i class="ti ti-check text-primary hidden" data-ws-check></i>
+            </button>
+          </li>
+        </ul>
+        <div class="my-1.5 h-px bg-border"></div>
+        <ul class="kt-dropdown-menu-sub">
+          <li><button type="button" class="kt-dropdown-menu-link w-full" data-kt-dropdown-dismiss="true" data-toast-demo data-toast-variant="info" data-toast-icon="plus" data-toast-message="Create new workspace wizard (demo)."><i class="ti ti-plus text-primary"></i><span>Create Workspace</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <nav aria-label="Header navigation" class="header-classic-nav hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li>
+          <a href="index.html" class="header-nav-link " >
+            <i class="ti ti-home text-lg"></i>
+            <span data-i18n="nav.home">Home</span>
+          </a>
+        </li>
+        <li class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+          <button type="button" class="header-nav-link" data-kt-dropdown-toggle="true" aria-label="Frontpage demos">
+            <i class="ti ti-world text-lg"></i>
+            <span data-i18n="nav.frontpage">Frontpage</span>
+            <i class="ti ti-chevron-down header-nav-chevron text-sm"></i>
+          </button>
+          <div class="kt-dropdown-menu w-56 p-1.5" data-kt-dropdown-menu="true">
+            <ul class="kt-dropdown-menu-sub">
+              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store"></i><span data-i18n="menu.storefront-group">Hardware Store</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-news"></i><span data-i18n="menu.newspaper-group">Newspaper</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2"></i><span data-i18n="menu.restaurant-group">Restaurant</span></a></li>
+            </ul>
+            <div class="my-1.5 h-px bg-border"></div>
+            <ul class="kt-dropdown-menu-sub">
+              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-apps"></i><span data-i18n="nav.allDemos">All Demos</span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="relative" data-megamenu>
+          <button type="button" data-megamenu-toggle class="header-nav-link active" aria-expanded="false" aria-controls="docs_megamenu">
+            <i class="ti ti-book text-lg"></i>
+            <span data-i18n="nav.docs">Docs</span>
+            <i class="ti ti-chevron-down header-nav-chevron text-sm"></i>
+          </button>
+
+          <div id="docs_megamenu" data-megamenu-panel class="megamenu-panel hidden" role="region" aria-label="Documentation menu">
+            <div class="megamenu-search-wrap">
+              <label class="flex h-10 items-center gap-2.5 rounded-xl border border-border bg-background/70 px-3 text-muted-foreground focus-within:border-primary focus-within:bg-card">
+                <i class="ti ti-search shrink-0 text-base"></i>
+                <input type="text" data-megamenu-search placeholder="Search docs, typography, forms, code examples..." aria-label="Search documentation" autocomplete="off"
+                  class="min-w-0 grow bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground">
+                <button type="button" data-megamenu-clear class="hidden shrink-0 text-muted-foreground hover:text-foreground" aria-label="Clear search">
+                  <i class="ti ti-x text-sm"></i>
+                </button>
+                <kbd class="kt-kbd kt-kbd-xs hidden sm:inline-flex">Esc</kbd>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 p-5" data-megamenu-grid>
+              <div data-megamenu-col>
+                <div class="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">Documentation</div>
+                <ul class="flex flex-col gap-1">
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-book"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Getting Started &amp; Guide</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Install, build commands, tokens, macros &amp; deploy</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="typography.html#headings" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-heading"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Headings &amp; Scale</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>h1–h6 tags, .h1–.h6 classes &amp; display stats</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="typography.html#body-text" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-align-left"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Body &amp; Colours</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Lead, muted, font weights &amp; tone helpers</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="typography.html#inline-elements" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-quote"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Inline &amp; Blockquote</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>mark, kbd, inline code &amp; styled quotes</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="typography.html#code-blocks" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-code"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Code Block &amp; Rich Text</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Flatland Dark .tok-* tokens &amp; .rich-text</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div data-megamenu-col>
+                <div class="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">UI Components</div>
+                <ul class="flex flex-col gap-1">
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-layout-navbar"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Headers &amp; Navbars</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>8 market patterns: SaaS, floating pill, shop, editorial &amp; app</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-layout-cards"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Cards &amp; Patterns</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Basic, stretch toolbar tabs, stat, list &amp; patterns</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-binary-tree"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Tree View</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>File explorer, tri-state permissions, keyboard</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-box-margin"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Containers &amp; Layout</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Fluid, fixed 1440px, narrow, 12-col &amp; split grids</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-alert-circle"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Alerts &amp; Badges</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Soft, solid, dismissible alerts, pills &amp; icon boxes</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-app-window"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Modals, Drawers &amp; Toasts</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>KTUI dialogs, slide-over panels &amp; live KTToast triggers</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-stack-2"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Tabs, Accordions &amp; Progress</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Tabs, collapsible FAQs, tooltips, progress &amp; skeletons</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="datatables.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-table"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>DataTable</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Search, multi-filter, sort, columns, bulk select &amp; paging</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-timeline"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Timeline UI</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Vertical, icon, alternating center-rail &amp; horizontal tracks</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div data-megamenu-col class="sm:col-span-2">
+                <div class="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">Forms &amp; Pages</div>
+                <ul class="grid gap-1 sm:grid-cols-2 sm:gap-x-3">
+                  <li data-megamenu-item>
+                    <a href="forms-basic.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-forms"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Basic &amp; Advanced Forms</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Inputs, selects, Flatpickr, Pickr, Quill &amp; upload</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="index.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-home"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Backend Home</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Dashboard KPIs, ApexCharts &amp; recent activity</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="analytics.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-chart-pie"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Analytics Overview</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Period filters, area charts &amp; pill bar charts</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-currency-bitcoin"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>BTC Trading Desk</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Real-time TradingView candles, KPIs &amp; trade log</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-neutral size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-users"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Users Directory</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>DataTable, role badges &amp; status filters</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-briefcase"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Projects Hub</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Grid/table switch, filters, progress &amp; detail drawer</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-calendar-time"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Project Timeline</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Weekly Gantt schedule, month jump &amp; sticky task list</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-shopping-cart"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>E-Commerce Orders</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Fulfillment tabs, KTSelect filters, bulk bar &amp; order drawer</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-messages"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Team Chat</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>3-pane workspace: channels sidebar, wide chat &amp; users</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-calendar"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Event Calendar</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>FullCalendar v7, Loi Krathong schedule &amp; LG drawer</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-map-pin"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Maps &amp; Properties</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Mapbox GL Koh Phangan explorer, clusters, PNG pins &amp; popups</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-route"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Trek Route &amp; Elevation</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Doi Luang Chiang Dao GPX, 3D terrain map &amp; synced elevation</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-beer"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Oktoberfest Zone Map</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Vector festival polygons, beer tents, shops &amp; beer style filter</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="auth-signin.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-lock"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Authentication Suite</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Sign In, Sign Up with strength meter, Forgot Password &amp; 2FA OTP</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="error-404.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-danger size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-alert-triangle"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Error &amp; System Pages</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>404, 403, 500 Incident ID &amp; Maintenance live countdown</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-user-circle"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Account, Security &amp; Billing</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Profile, Settings, API Keys, 2FA Sessions, Plans &amp; Invoices</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-layout-kanban"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Kanban, Files &amp; RBAC</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Drag-and-drop board, File Manager &amp; permission matrix</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-package"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Products &amp; Reports</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>SKU catalog editor, Revenue vs Expenses &amp; CSV/PDF exports</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div data-megamenu-empty class="hidden px-5 py-8 text-center text-sm text-muted-foreground">
+              <i class="ti ti-search-off mb-1.5 block text-2xl opacity-60"></i>
+              No matching documentation items.
+            </div>
+
+            <div class="flex items-center justify-between gap-4 border-t border-border bg-muted/40 px-5 py-3 text-xs text-muted-foreground">
+              <span class="flex items-center gap-1.5">
+                <i class="ti ti-sparkles text-primary text-sm"></i>
+                Every Typography section includes live HTML code examples.
+              </span>
+              <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline" data-megamenu-link>
+                Open Full Docs <i class="ti ti-arrow-right text-sm"></i>
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="grow"></div>
+
+    
+    <button type="button" data-kt-modal-toggle="#search_modal" data-search-trigger
+      class="hidden md:inline-flex items-center gap-2.5 h-9 rounded-full border border-border bg-card px-3.5 text-sm text-muted-foreground hover:border-primary/50 hover:text-foreground transition-colors"
+      aria-label="Search">
+      <i class="ti ti-search text-base"></i>
+      <span class="pe-3" data-i18n="nav.search">Search…</span>
+      <span class="inline-flex items-center gap-0.5 text-[11px]" data-mod-mac><kbd class="kt-kbd kt-kbd-xs">⌘</kbd><kbd class="kt-kbd kt-kbd-xs">K</kbd></span>
+      <span class="inline-flex items-center gap-0.5 text-[11px]" data-mod-other><kbd class="kt-kbd kt-kbd-xs">Ctrl</kbd><kbd class="kt-kbd kt-kbd-xs">K</kbd></span>
+    </button>
+    <button type="button" data-kt-modal-toggle="#search_modal" data-search-trigger class="md:hidden kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="Search" title="Search">
+      <i class="ti ti-search text-2xl"></i>
+    </button>
+
+    
+    <div class="relative hidden sm:block" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-placement-rtl="bottom-start" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" data-kt-dropdown-toggle="true" aria-label="Quick create" title="Quick create">
+        <i class="ti ti-plus text-2xl"></i>
+      </button>
+      <div class="kt-dropdown-menu w-56 p-1.5" data-kt-dropdown-menu="true">
+        <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">Quick Create</div>
+        <ul class="kt-dropdown-menu-sub">
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-user-plus text-primary"></i><span>New User</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-package text-success"></i><span>New Product</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-shopping-cart-plus text-info"></i><span>New Order</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-folder-plus text-warning"></i><span>New Project</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-file-analytics text-destructive"></i><span>New Report</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <div class="relative hidden sm:block" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-placement-rtl="bottom-start" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" data-kt-dropdown-toggle="true" aria-label="App shortcuts" title="App shortcuts">
+        <i class="ti ti-layout-grid text-2xl"></i>
+      </button>
+      <div class="kt-dropdown-menu w-80 p-3" data-kt-dropdown-menu="true">
+        <div class="flex items-center justify-between px-1 pb-2.5">
+          <span class="text-sm font-semibold text-foreground">App Shortcuts</span>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="text-xs font-medium text-primary hover:underline">All Demos</a>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <a href="index.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-primary size-9 rounded-lg text-lg"><i class="ti ti-smart-home"></i></span>
+            <span class="text-xs font-medium text-foreground">Dashboard</span>
+          </a>
+          <a href="analytics.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-info size-9 rounded-lg text-lg"><i class="ti ti-chart-bar"></i></span>
+            <span class="text-xs font-medium text-foreground">Analytics</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-warning size-9 rounded-lg text-lg"><i class="ti ti-briefcase"></i></span>
+            <span class="text-xs font-medium text-foreground">Projects</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-success size-9 rounded-lg text-lg"><i class="ti ti-layout-kanban"></i></span>
+            <span class="text-xs font-medium text-foreground">Kanban</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-danger size-9 rounded-lg text-lg"><i class="ti ti-calendar"></i></span>
+            <span class="text-xs font-medium text-foreground">Calendar</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-primary size-9 rounded-lg text-lg"><i class="ti ti-folder"></i></span>
+            <span class="text-xs font-medium text-foreground">Files</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-info size-9 rounded-lg text-lg"><i class="ti ti-messages"></i></span>
+            <span class="text-xs font-medium text-foreground">Chat</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-success size-9 rounded-lg text-lg"><i class="ti ti-report-analytics"></i></span>
+            <span class="text-xs font-medium text-foreground">Reports</span>
+          </a>
+          <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+            <span class="icon-box-neutral size-9 rounded-lg text-lg"><i class="ti ti-adjustments"></i></span>
+            <span class="text-xs font-medium text-foreground">Settings</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    
+
+    
+    <button type="button" data-theme-toggle class="kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <i class="ti ti-moon text-2xl dark:hidden"></i>
+      <i class="ti ti-sun text-2xl hidden dark:inline"></i>
+    </button>
+
+    
+    <button type="button" data-kt-drawer-toggle="#ai_drawer" class="hidden md:inline-flex kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="AI assistant" title="AI assistant">
+      <span class="ai-orb anim-ai-hue size-8 text-[10px]"><span class="ai-orb-prompt">&gt;<span class="anim-caret">_</span></span></span>
+    </button>
+
+    <button type="button" data-kt-drawer-toggle="#activity_drawer" class="hidden sm:inline-flex kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="Activity log" title="Activity log">
+      <i class="ti ti-history text-2xl"></i>
+    </button>
+    <button type="button" data-kt-drawer-toggle="#theme_customizer" class="kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="Theme settings" title="Theme settings">
+      <i class="ti ti-settings text-2xl"></i>
+    </button>
+    <button type="button" data-kt-drawer-toggle="#notifications_drawer" class="kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full relative" aria-label="Notifications" title="Notifications">
+      <i class="ti ti-bell text-2xl"></i>
+      <span data-unread-dot class="absolute top-2 right-2 size-2 rounded-full bg-destructive ring-2 ring-background"></span>
+    </button>
+
+    
+    <div class="relative ms-1" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-placement-rtl="bottom-start" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="relative flex items-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-kt-dropdown-toggle="true" aria-label="Account menu" title="Anthony Groß">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Anthony Groß" class="size-10 rounded-full object-cover ring-2 ring-border/60">
+        <span class="absolute bottom-0 right-0 size-2.5 rounded-full bg-success ring-2 ring-background"></span>
+      </button>
+      <div class="kt-dropdown-menu w-60 p-1.5" data-kt-dropdown-menu="true">
+        <div class="flex items-center gap-2.5 px-2.5 py-2">
+          <img src="assets/media/app/placeholder-user-512.jpeg" alt="Anthony Groß" class="size-9 rounded-full object-cover shrink-0">
+          <div class="min-w-0">
+            <div class="truncate text-sm font-semibold text-foreground">Anthony Groß</div>
+            <div class="truncate text-xs text-muted-foreground">Editor · anthony_gross@gmail.com</div>
+          </div>
+        </div>
+        <div class="my-1.5 h-px bg-border"></div>
+        <ul class="kt-dropdown-menu-sub">
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-user"></i><span data-i18n="nav.profile">Team &amp; Profile</span></a></li>
+          <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-kt-drawer-toggle="#theme_customizer"><i class="ti ti-settings"></i><span data-i18n="nav.appearance">Appearance Settings</span></button></li>
+          <li><a class="kt-dropdown-menu-link" href="typography.html"><i class="ti ti-book"></i><span data-i18n="menu.docs">Documentation</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store"></i><span data-i18n="nav.viewStore">View Storefront</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-news"></i><span data-i18n="nav.viewNews">View Newspaper</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-apps"></i><span data-i18n="nav.allDemos">All Demos</span></a></li>
+        </ul>
+        <div class="my-1.5 h-px bg-border"></div>
+        <ul class="kt-dropdown-menu-sub">
+          <li><button type="button" class="kt-dropdown-menu-link text-destructive" data-kt-dropdown-dismiss="true" data-demo-action><i class="ti ti-logout"></i><span data-i18n="nav.signOut">Sign Out</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  
+  <nav aria-label="Horizontal main navigation" data-header-horiz-nav class="header-horiz-nav hidden mt-2 items-center gap-1 rounded-xl border border-border bg-card px-2 py-1.5 shadow-xs">
+    <div class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="header-nav-link h-8 px-3 text-[13px]" data-kt-dropdown-toggle="true">
+        <i class="ti ti-home text-base"></i>
+        <span>Overview</span>
+        <i class="ti ti-chevron-down text-xs opacity-70"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
+        <ul class="kt-dropdown-menu-sub">
+          <li><a class="kt-dropdown-menu-link " href="index.html"><i class="ti ti-home"></i><span>Dashboard</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="analytics.html"><i class="ti ti-chart-pie"></i><span>Analytics</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-file-text"></i><span>Reports</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-currency-bitcoin"></i><span>BTC Trading</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="header-nav-link h-8 px-3 text-[13px]" data-kt-dropdown-toggle="true">
+        <i class="ti ti-apps text-base"></i>
+        <span>Frontend</span>
+        <i class="ti ti-chevron-down text-xs opacity-70"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
+        <ul class="kt-dropdown-menu-sub">
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-apps"></i><span>All Demos</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-rocket"></i><span>SaaS Landing</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-discount-check"></i><span>Pricing</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-user-code"></i><span>Dev Portfolio</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Storefront</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store text-sm"></i><span>Shop Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store text-sm"></i><span>Product Page</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store text-sm"></i><span>Cart</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store text-sm"></i><span>Checkout</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store text-sm"></i><span>Build a Board</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-building-store text-sm"></i><span>Customer Account</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Newspaper</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-news text-sm"></i><span>Front Page</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-news text-sm"></i><span>Article</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-news text-sm"></i><span>Section</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Restaurant</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Menu &amp; Ordering</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Checkout</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Order Status</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Book a Table</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="header-nav-link h-8 px-3 text-[13px]" data-kt-dropdown-toggle="true">
+        <i class="ti ti-shopping-cart text-base"></i>
+        <span>Business Apps</span>
+        <i class="ti ti-chevron-down text-xs opacity-70"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
+        <ul class="kt-dropdown-menu-sub">
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">E-Commerce</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-shopping-cart text-sm"></i><span>Orders</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-shopping-cart text-sm"></i><span>Products Catalog</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Restaurant Admin</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Overview</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Live Orders</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Kitchen Display</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Menu &amp; Dishes</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Modifiers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Reservations</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Opening Hours</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Holidays</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Promotions</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Projects</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-briefcase text-sm"></i><span>All Projects</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-briefcase text-sm"></i><span>Project Info</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-briefcase text-sm"></i><span>Timeline</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-briefcase text-sm"></i><span>Kanban Board</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-file-text"></i><span>Posts</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="header-nav-link h-8 px-3 text-[13px]" data-kt-dropdown-toggle="true">
+        <i class="ti ti-users text-base"></i>
+        <span>Workspace &amp; Tools</span>
+        <i class="ti ti-chevron-down text-xs opacity-70"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
+        <ul class="kt-dropdown-menu-sub">
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">User Management</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-users text-sm"></i><span>Users List</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-users text-sm"></i><span>User Details</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-users text-sm"></i><span>Roles &amp; RBAC</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-users text-sm"></i><span>Role Details</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-users text-sm"></i><span>Permissions</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-messages"></i><span>Chat</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-calendar"></i><span>Calendar</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-folder"></i><span>File Manager</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Maps</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-map-pin text-sm"></i><span>Property Map</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-map-pin text-sm"></i><span>Trek Route</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-map-pin text-sm"></i><span>Oktoberfest Zones</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-map-pin text-sm"></i><span>24h Nordschleife Live</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-map-pin text-sm"></i><span>Trail Race Live</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="header-nav-link h-8 px-3 text-[13px]" data-kt-dropdown-toggle="true">
+        <i class="ti ti-components text-base"></i>
+        <span>Components</span>
+        <i class="ti ti-chevron-down text-xs opacity-70"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
+        <ul class="kt-dropdown-menu-sub">
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">UI Components</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>UI Elements</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Colors</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Headers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Cards</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Containers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Symbols</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Animations</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Timeline</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-components text-sm"></i><span>Tree View</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Forms</li>
+          <li><a class="kt-dropdown-menu-link " href="forms-basic.html"><i class="ti ti-clipboard-list text-sm"></i><span>Basic</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-clipboard-list text-sm"></i><span>Advanced</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Media &amp; Plugins</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-sparkles text-sm"></i><span>Media &amp; Sliders</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-sparkles text-sm"></i><span>Parallax Effects</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-sparkles text-sm"></i><span>Cookie Consent</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="datatables.html"><i class="ti ti-table"></i><span>DataTable</span></a></li>
+          <li><a class="kt-dropdown-menu-link text-primary font-semibold" href="typography.html"><i class="ti ti-article"></i><span>Typography</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="relative" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-start" data-kt-dropdown-placement-rtl="bottom-end" data-kt-dropdown-overflow="true" data-kt-dropdown-trigger="click">
+      <button type="button" class="header-nav-link h-8 px-3 text-[13px]" data-kt-dropdown-toggle="true">
+        <i class="ti ti-settings text-base"></i>
+        <span>System</span>
+        <i class="ti ti-chevron-down text-xs opacity-70"></i>
+      </button>
+      <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
+        <ul class="kt-dropdown-menu-sub">
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Account</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-settings text-sm"></i><span>Profile Overview</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-settings text-sm"></i><span>Settings &amp; API Keys</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-settings text-sm"></i><span>Security &amp; Sessions</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-settings text-sm"></i><span>Billing &amp; Invoices</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Authentication</li>
+          <li><a class="kt-dropdown-menu-link " href="auth-signin.html"><i class="ti ti-lock text-sm"></i><span>Sign In</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="auth-signup.html"><i class="ti ti-lock text-sm"></i><span>Sign Up</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="auth-forgot-password.html"><i class="ti ti-lock text-sm"></i><span>Forgot Password</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="auth-reset-password.html"><i class="ti ti-lock text-sm"></i><span>Reset Password</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-lock text-sm"></i><span>Verify Email</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-lock text-sm"></i><span>Confirm Password</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-lock text-sm"></i><span>Two-Factor (2FA)</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Error Pages</li>
+          <li><a class="kt-dropdown-menu-link " href="error-404.html"><i class="ti ti-alert-triangle text-sm"></i><span>404 Not Found</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="error-403.html"><i class="ti ti-alert-triangle text-sm"></i><span>403 Forbidden</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="error-500.html"><i class="ti ti-alert-triangle text-sm"></i><span>500 Server Error</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-alert-triangle text-sm"></i><span>Maintenance</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kotzilla-pro"><i class="ti ti-book"></i><span>Documentation</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div data-header-tworow-bar class="header-tworow-bar hidden mt-2 items-center justify-between gap-4 rounded-xl border border-border bg-card px-4 h-11 shadow-xs">
+    <div class="flex items-center gap-2 text-xs text-muted-foreground min-w-0">
+      <a href="index.html" class="hover:text-foreground transition-colors">Home</a>
+      <i class="ti ti-chevron-right text-xs opacity-60"></i>
+      <span class="truncate font-semibold text-foreground">Typography</span>
+    </div>
+    <nav aria-label="Quick module tabs" class="flex items-center gap-1 overflow-x-auto text-xs font-medium">
+      <a href="index.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Dashboard</a>
+      <a href="analytics.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Analytics</a>
+      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Projects</a>
+      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Orders</a>
+      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Users</a>
+      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Headers</a>
+      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Docs</a>
+    </nav>
+  </div>
+</header>
+  <main id="content" class="grow w-full max-w-[1440px] mx-auto px-4 sm:px-6 pb-6">
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div class="min-w-0">
+    <nav aria-label="Breadcrumb" class="mb-1.5">
+      <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+        <li><a href="index.html" class="hover:text-primary">Home</a></li>
+          <li aria-hidden="true"><i class="ti ti-chevron-right text-xs"></i></li>
+          <li>Components</li>
+          <li aria-hidden="true"><i class="ti ti-chevron-right text-xs"></i></li>
+          <li><span class="text-subheading" aria-current="page">Typography</span></li>
+      </ol>
+    </nav>
+    <h1 class="text-2xl font-semibold">Typography</h1>
+<p class="subtitle">Headings, text styles, rich content and copyable HTML examples. Font: Plus Jakarta Sans.</p>  </div>
+</div>
+
+
+<div class="grid grid-cols-12 gap-6">
+
+  <!-- Headings -->
+  <div id="headings" class="kt-card col-span-12 xl:col-span-7 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-heading"></i>Headings</h3>
+      <button type="button" data-code-toggle="#code-headings" aria-expanded="false" aria-controls="code-headings"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content flex flex-col gap-4">
+      <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
+        <h1 class="truncate">Heading H1</h1>
+        <code class="shrink-0 text-xs text-muted-foreground">&lt;h1&gt; · 46px</code>
+      </div>
+      <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
+        <h2 class="truncate">Heading H2</h2>
+        <code class="shrink-0 text-xs text-muted-foreground">&lt;h2&gt; · 38px</code>
+      </div>
+      <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
+        <h3 class="truncate">Heading H3</h3>
+        <code class="shrink-0 text-xs text-muted-foreground">&lt;h3&gt; · 28px</code>
+      </div>
+      <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
+        <h4 class="truncate">Heading H4</h4>
+        <code class="shrink-0 text-xs text-muted-foreground">&lt;h4&gt; · 24px</code>
+      </div>
+      <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
+        <h5 class="truncate">Heading H5</h5>
+        <code class="shrink-0 text-xs text-muted-foreground">&lt;h5&gt; · 18px</code>
+      </div>
+      <div class="flex items-baseline justify-between gap-4 border-b border-border pb-3 last:border-0 last:pb-0">
+        <h6 class="truncate">Heading H6</h6>
+        <code class="shrink-0 text-xs text-muted-foreground">&lt;h6&gt; · 15px</code>
+      </div>
+    </div>
+<div id="code-headings" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">headings.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-comment">&lt;!-- Base heading scale (46 / 38 / 28 / 24 / 18 / 15px) --&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">h1</span><span class="tok-punct">&gt;</span>Heading H1<span class="tok-punct">&lt;/</span><span class="tok-tag">h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">h2</span><span class="tok-punct">&gt;</span>Heading H2<span class="tok-punct">&lt;/</span><span class="tok-tag">h2</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">h3</span><span class="tok-punct">&gt;</span>Heading H3<span class="tok-punct">&lt;/</span><span class="tok-tag">h3</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">h4</span><span class="tok-punct">&gt;</span>Heading H4<span class="tok-punct">&lt;/</span><span class="tok-tag">h4</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">h5</span><span class="tok-punct">&gt;</span>Heading H5<span class="tok-punct">&lt;/</span><span class="tok-tag">h5</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">h6</span><span class="tok-punct">&gt;</span>Heading H6<span class="tok-punct">&lt;/</span><span class="tok-tag">h6</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Heading classes + display -->
+  <div id="heading-classes" class="kt-card col-span-12 xl:col-span-5 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-typography"></i>Heading Classes</h3>
+      <button type="button" data-code-toggle="#code-heading-classes" aria-expanded="false" aria-controls="code-heading-classes"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content flex flex-col gap-4">
+      <p class="text-sm">Make any element look like a heading with <code class="text-primary">.h1</code>–<code class="text-primary">.h6</code>, without changing its meaning for screen readers.</p>
+      <span class="h3">span.h3 looks like H3</span>
+      <span class="h5">span.h5 looks like H5</span>
+      <div class="pt-2 border-t border-border">
+        <div class="text-6xl font-semibold text-foreground tracking-tight">$42.8k</div>
+        <p class="text-sm mt-1">Display number: <code class="text-primary">text-6xl font-semibold tracking-tight</code></p>
+      </div>
+    </div>
+<div id="code-heading-classes" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">heading-classes.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h3"</span><span class="tok-punct">&gt;</span>span.h3 looks like H3<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h5"</span><span class="tok-punct">&gt;</span>span.h5 looks like H5<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span>
+
+<span class="tok-comment">&lt;!-- Display KPI figure --&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-6xl font-semibold text-foreground tracking-tight"</span><span class="tok-punct">&gt;</span>$42.8k<span class="tok-punct">&lt;/</span><span class="tok-tag">div</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Body text -->
+  <div id="body-text" class="kt-card col-span-12 xl:col-span-6 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-align-left"></i>Body Text</h3>
+      <button type="button" data-code-toggle="#code-body-text" aria-expanded="false" aria-controls="code-body-text"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content flex flex-col gap-4">
+      <p class="text-lg text-foreground">Lead text: a larger opening paragraph that introduces the section. <code class="text-xs text-muted-foreground">text-lg</code></p>
+      <p>Body text is the default paragraph style used across the theme, in the muted body colour so headings stand out. <code class="text-xs">default</code></p>
+      <p class="text-sm">Small text for secondary details, card subtitles and helper copy. <code class="text-xs">text-sm</code></p>
+      <p class="text-xs">Extra small text for captions, timestamps and footnotes. <code>text-xs</code></p>
+      <p class="text-foreground">Heading colour for emphasis without bold. <code class="text-xs text-muted-foreground">text-foreground</code></p>
+    </div>
+<div id="code-body-text" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">body-text.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-lg text-foreground"</span><span class="tok-punct">&gt;</span>Lead opening paragraph.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>Default muted body copy.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-sm"</span><span class="tok-punct">&gt;</span>Secondary details and helper text.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-xs"</span><span class="tok-punct">&gt;</span>Captions, timestamps and footnotes.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Colours & weights -->
+  <div id="colors-weights" class="kt-card col-span-12 xl:col-span-6 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-palette"></i>Colours &amp; Weights</h3>
+      <button type="button" data-code-toggle="#code-colors-weights" aria-expanded="false" aria-controls="code-colors-weights"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content grid sm:grid-cols-2 gap-6">
+      <div class="flex flex-col gap-2">
+        <span class="text-primary font-medium">text-primary</span>
+        <span class="text-success font-medium">text-success</span>
+        <span class="text-warning font-medium">text-warning</span>
+        <span class="text-info font-medium">text-info</span>
+        <span class="text-destructive font-medium">text-destructive</span>
+        <span class="text-neutral font-medium">text-neutral</span>
+        <span class="text-foreground font-medium">text-foreground</span>
+        <span class="text-muted-foreground font-medium">text-muted-foreground</span>
+      </div>
+      <div class="flex flex-col gap-2 text-foreground">
+        <span class="font-normal">Regular 400 <code class="text-xs text-muted-foreground">font-normal</code></span>
+        <span class="font-medium">Medium 500 <code class="text-xs text-muted-foreground">font-medium</code></span>
+        <span class="font-semibold">Semibold 600 <code class="text-xs text-muted-foreground">font-semibold</code></span>
+        <span class="font-bold">Bold 700 <code class="text-xs text-muted-foreground">font-bold</code></span>
+        <span class="italic">Italic <code class="text-xs text-muted-foreground not-italic">italic</code></span>
+        <span class="uppercase tracking-wider text-xs font-medium">Uppercase label <code class="normal-case tracking-normal text-muted-foreground">uppercase tracking-wider</code></span>
+      </div>
+    </div>
+<div id="code-colors-weights" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">colors-weights.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-primary font-medium"</span><span class="tok-punct">&gt;</span>Primary<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-success font-medium"</span><span class="tok-punct">&gt;</span>Success<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-warning font-medium"</span><span class="tok-punct">&gt;</span>Warning<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-destructive font-medium"</span><span class="tok-punct">&gt;</span>Destructive<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Inline elements -->
+  <div id="inline-elements" class="kt-card col-span-12 xl:col-span-6 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-text-size"></i>Inline Elements</h3>
+      <button type="button" data-code-toggle="#code-inline" aria-expanded="false" aria-controls="code-inline"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content rich-text">
+      <p>You can use <mark>mark</mark> to highlight text, <strong>strong</strong> for importance, <em>em</em> for emphasis, <u>u</u> for underline and <del>del</del> for removed text.</p>
+      <p>A <a href="#">link inside text</a>, inline <code>code</code>, <abbr title="Application Programming Interface" class="underline decoration-dotted cursor-help">API</abbr> abbreviation, H<sub>2</sub>O and E = mc<sup>2</sup>.</p>
+      <p>Keyboard: <kbd class="kt-kbd">⌘</kbd> <kbd class="kt-kbd">K</kbd> opens search, <kbd class="kt-kbd kt-kbd-outline">Esc</kbd> closes it. <small>Small print with &lt;small&gt;.</small></p>
+    </div>
+<div id="code-inline" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">inline-elements.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>Use <span class="tok-punct">&lt;</span><span class="tok-tag">mark</span><span class="tok-punct">&gt;</span>mark<span class="tok-punct">&lt;/</span><span class="tok-tag">mark</span><span class="tok-punct">&gt;</span>, <span class="tok-punct">&lt;</span><span class="tok-tag">strong</span><span class="tok-punct">&gt;</span>strong<span class="tok-punct">&lt;/</span><span class="tok-tag">strong</span><span class="tok-punct">&gt;</span> and <span class="tok-punct">&lt;</span><span class="tok-tag">code</span><span class="tok-punct">&gt;</span>code<span class="tok-punct">&lt;/</span><span class="tok-tag">code</span><span class="tok-punct">&gt;</span>.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">kbd</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"kt-kbd"</span><span class="tok-punct">&gt;</span>⌘<span class="tok-punct">&lt;/</span><span class="tok-tag">kbd</span><span class="tok-punct">&gt;</span> <span class="tok-punct">&lt;</span><span class="tok-tag">kbd</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"kt-kbd"</span><span class="tok-punct">&gt;</span>K<span class="tok-punct">&lt;/</span><span class="tok-tag">kbd</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Blockquote -->
+  <div id="blockquote" class="kt-card col-span-12 xl:col-span-6 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-quote"></i>Blockquote</h3>
+      <button type="button" data-code-toggle="#code-blockquote" aria-expanded="false" aria-controls="code-blockquote"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content rich-text">
+      <blockquote>
+        <p>Good design is as little design as possible. Less, but better, because it concentrates on the essential aspects.</p>
+      </blockquote>
+      <p class="text-sm">— Design principle, <cite>Ten Principles</cite></p>
+    </div>
+<div id="code-blockquote" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">blockquote.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"rich-text"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">blockquote</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>Good design is as little design as possible.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;/</span><span class="tok-tag">blockquote</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-sm"</span><span class="tok-punct">&gt;</span>— Design principle, <span class="tok-punct">&lt;</span><span class="tok-tag">cite</span><span class="tok-punct">&gt;</span>Ten Principles<span class="tok-punct">&lt;/</span><span class="tok-tag">cite</span><span class="tok-punct">&gt;&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">div</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Lists -->
+  <div id="lists" class="kt-card col-span-12 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-list"></i>Lists</h3>
+      <button type="button" data-code-toggle="#code-lists" aria-expanded="false" aria-controls="code-lists"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      <div class="rich-text">
+        <h6>Unordered</h6>
+        <ul>
+          <li>Dashboard widgets</li>
+          <li>Form elements
+            <ul><li>Inputs</li><li>Selects</li></ul>
+          </li>
+          <li>Typography</li>
+        </ul>
+      </div>
+      <div class="rich-text">
+        <h6>Ordered</h6>
+        <ol>
+          <li>Install dependencies</li>
+          <li>Run the build</li>
+          <li>Deploy the demo</li>
+        </ol>
+      </div>
+      <div class="rich-text">
+        <h6>Description</h6>
+        <dl>
+          <dt>Primary</dt><dd>Brand actions and highlights.</dd>
+          <dt>Neutral</dt><dd>Inactive and secondary states.</dd>
+        </dl>
+      </div>
+      <div>
+        <h6 class="mb-2">Icon list</h6>
+        <ul class="flex flex-col gap-2 text-sm">
+          <li class="flex items-center gap-2"><i class="ti ti-circle-check text-lg text-success"></i>Unlimited projects</li>
+          <li class="flex items-center gap-2"><i class="ti ti-circle-check text-lg text-success"></i>Priority support</li>
+          <li class="flex items-center gap-2"><i class="ti ti-circle-check text-lg text-success"></i>Custom domain</li>
+          
+          <li class="flex items-center gap-2 text-muted-foreground/60"><i class="ti ti-circle-x text-lg"></i><span class="line-through">White label</span></li>
+        </ul>
+      </div>
+    </div>
+<div id="code-lists" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">icon-list.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">ul</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-col gap-2 text-sm"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-center gap-2"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">i</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ti ti-circle-check text-lg text-success"</span><span class="tok-punct">&gt;&lt;/</span><span class="tok-tag">i</span><span class="tok-punct">&gt;</span>Unlimited projects
+  <span class="tok-punct">&lt;/</span><span class="tok-tag">li</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">li</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-center gap-2 text-muted-foreground/60"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">i</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ti ti-circle-x text-lg"</span><span class="tok-punct">&gt;&lt;/</span><span class="tok-tag">i</span><span class="tok-punct">&gt;&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"line-through"</span><span class="tok-punct">&gt;</span>White label<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;/</span><span class="tok-tag">li</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">ul</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Text utilities -->
+  <div id="text-utilities" class="kt-card col-span-12 xl:col-span-6 scroll-mt-24">
+    <div class="kt-card-header">
+      <h3 class="kt-card-title"><i class="ti ti-adjustments-horizontal"></i>Text Utilities</h3>
+      <button type="button" data-code-toggle="#code-text-utilities" aria-expanded="false" aria-controls="code-text-utilities"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <div class="kt-card-content flex flex-col gap-4 text-sm">
+      <div>
+        <code class="text-xs text-primary">truncate</code>
+        <p class="truncate text-foreground">This sentence is deliberately long so it gets cut off with an ellipsis when it reaches the edge of the card.</p>
+      </div>
+      <div>
+        <code class="text-xs text-primary">line-clamp-2</code>
+        <p class="line-clamp-2 text-foreground">Line clamping keeps previews tidy: the text wraps normally but stops after two lines, adding an ellipsis at the end. It is handy for card descriptions, comments and notification excerpts that vary in length.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-foreground">
+        <p class="text-start rounded-md bg-muted p-2">text-start</p>
+        <p class="text-center rounded-md bg-muted p-2">text-center</p>
+        <p class="text-end rounded-md bg-muted p-2">text-end</p>
+      </div>
+    </div>
+<div id="code-text-utilities" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">text-utilities.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"truncate"</span><span class="tok-punct">&gt;</span>Single-line ellipsis…<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"line-clamp-2"</span><span class="tok-punct">&gt;</span>Two-line clamped preview…<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+  <!-- Code block: Flatland-inspired dark editor theme (src/css/theme.css) -->
+  <div id="code-blocks" class="kt-card col-span-12 xl:col-span-6 scroll-mt-24">
+    <div class="kt-card-header">
+      <div>
+        <h3 class="kt-card-title"><i class="ti ti-code"></i>Code Block</h3>
+        <p class="subtitle">Flatland-inspired dark editor theme. Tokens are marked with <code class="text-primary">.tok-*</code> spans, no highlighter library.</p>
+      </div>
+    </div>
+    <div class="kt-card-content">
+      <div class="code-block">
+        <div class="code-block-head">
+          <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-block-lang">HTML</span>
+          <span class="code-block-name">rich-text.html</span>
+          <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+            <i class="ti ti-copy text-xs"></i><span>Copy</span>
+          </button>
+        </div>
+<pre><code><span class="tok-comment">&lt;!-- .rich-text styles plain HTML --&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"rich-text"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">h2</span><span class="tok-punct">&gt;</span>Release notes<span class="tok-punct">&lt;/</span><span class="tok-tag">h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>Plain HTML is styled automatically.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">ul</span><span class="tok-punct">&gt;&lt;</span><span class="tok-tag">li</span><span class="tok-punct">&gt;</span>No classes needed<span class="tok-punct">&lt;/</span><span class="tok-tag">li</span><span class="tok-punct">&gt;&lt;/</span><span class="tok-tag">ul</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">div</span><span class="tok-punct">&gt;</span></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rich text article -->
+  <div id="rich-text" class="kt-card col-span-12 scroll-mt-24">
+    <div class="kt-card-header">
+      <div>
+        <h3 class="kt-card-title"><i class="ti ti-article"></i>Rich Text</h3>
+        <p class="subtitle">Wrap plain HTML (articles, CMS output) in <code class="text-primary">.rich-text</code>, no per-element classes needed.</p>
+      </div>
+      <button type="button" data-code-toggle="#code-rich-text" aria-expanded="false" aria-controls="code-rich-text"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span>Code</span>
+</button>
+
+    </div>
+    <article class="kt-card-content rich-text max-w-3xl">
+      <h2>Getting started with the theme</h2>
+      <p>This theme is a <strong>static HTML admin template</strong> built on Tailwind CSS 4 and KTUI. Every page is generated from Nunjucks views and <a href="#">seeded demo data</a>, so it works without a backend.</p>
+      <h4>What's included</h4>
+      <ul>
+        <li>A dashboard with charts, lists and tables</li>
+        <li>Form elements and typography reference pages</li>
+        <li>Shortcut classes like <code>badge-success</code> and <code>icon-box-info</code></li>
+      </ul>
+      <blockquote><p>Everything is read-only in the demo. Forms show a notice instead of saving.</p></blockquote>
+      <h4>Build it locally</h4>
+      <ol>
+        <li>Install dependencies with <code>npm install</code></li>
+        <li>Run <code>npm run theme:deploy</code></li>
+        <li>Open <mark>demo/index.html</mark></li>
+      </ol>
+      <hr>
+      <p class="text-sm">Last updated November 2026.</p>
+    </article>
+<div id="code-rich-text" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">article.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span>Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">article</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"rich-text max-w-3xl"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">h2</span><span class="tok-punct">&gt;</span>Getting started<span class="tok-punct">&lt;/</span><span class="tok-tag">h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>Plain HTML with <span class="tok-punct">&lt;</span><span class="tok-tag">strong</span><span class="tok-punct">&gt;</span>bold<span class="tok-punct">&lt;/</span><span class="tok-tag">strong</span><span class="tok-punct">&gt;</span> and <span class="tok-punct">&lt;</span><span class="tok-tag">code</span><span class="tok-punct">&gt;</span>inline code<span class="tok-punct">&lt;/</span><span class="tok-tag">code</span><span class="tok-punct">&gt;</span>.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">blockquote</span><span class="tok-punct">&gt;&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>Styled automatically.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;&lt;/</span><span class="tok-tag">blockquote</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">article</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
+  </div>
+
+</div>
+  </main>
+<footer class="w-full max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 text-sm text-muted-foreground">
+  <span>© Kotzilla v1.0.0 — demo data seed 2026</span>
+  <span>Built with Tailwind CSS &amp; KTUI</span>
+</footer>
+</div>
+
+
+<div class="kt-modal" data-kt-modal="true" data-kt-modal-backdrop-static="true" id="search_modal">
+  <div class="kt-modal-content top-[15%] max-w-[600px]">
+    <div class="kt-modal-header flex items-center gap-2 px-5 py-4">
+      <i class="ti ti-search shrink-0 text-xl text-muted-foreground"></i>
+      <input class="kt-input kt-input-ghost grow" type="text" id="search_keyword" autocomplete="off" data-kt-modal-input-focus
+        data-i18n-placeholder="nav.searchModal" placeholder="Search users, orders, projects…" aria-label="Search users, orders, projects">
+      <button type="button" class="hidden kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost shrink-0" data-search-clear aria-label="Clear">
+        <i class="ti ti-x"></i>
+      </button>
+      <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-dim shrink-0" data-kt-modal-dismiss="true" aria-label="Close">
+        <i class="ti ti-circle-x"></i>
+      </button>
+    </div>
+    <div class="kt-modal-body kt-scrollable px-5 pb-5 pt-3" data-kt-scrollable="true" id="search_results" aria-live="polite">
+      <p class="py-9 text-center text-sm text-secondary-foreground">Type at least 2 characters.</p>
+    </div>
+  </div>
+</div>
+
+<div class="hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[450px] rounded-[15px] bg-card shadow-2xl z-50"
+  data-kt-drawer="true" id="notifications_drawer" role="dialog" aria-label="Notifications">
+  <div class="flex items-center justify-between gap-2.5 border-b border-border px-5 py-3 text-sm font-semibold text-foreground">
+    <span class="flex min-w-0 items-center gap-2">
+      <i class="ti ti-bell-ringing text-base text-primary"></i>
+      <span class="truncate" data-i18n="nav.notifications">Notifications</span>
+    </span>
+    <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-dim shrink-0" data-kt-drawer-dismiss="true" aria-label="Close">
+      <i class="ti ti-x"></i>
+    </button>
+  </div>
+
+  <div class="grow overflow-y-auto kt-scrollable divide-y divide-border" data-kt-scrollable="true">
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors bg-primary/5 hover:bg-primary/10" data-notification="n1" data-unread>
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-message text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Merritt O&#39;Kon</span> mentioned you on <span class="font-semibold">Fantastic Wooden Gloves</span>
+        </span>
+<span class="mt-0.5 block truncate text-xs text-muted-foreground">Adimpleo coniuratio tutamen doloribus cuppedia dolorum.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">48 minutes ago</span>
+      </div>
+      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost kt-btn-xs shrink-0 text-muted-foreground hover:text-primary" title="Mark as read" data-mark-read>
+        <i class="ti ti-check text-sm"></i>
+      </button>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors bg-primary/5 hover:bg-primary/10" data-notification="n2" data-unread>
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-messages text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Ali Nolan</span> replied to your comment on <span class="font-semibold">Refined Cotton Shirt</span>
+        </span>
+<span class="mt-0.5 block truncate text-xs text-muted-foreground">Velum speciosus brevis aureus valeo aliqua esse decens.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">5 hours ago</span>
+      </div>
+      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost kt-btn-xs shrink-0 text-muted-foreground hover:text-primary" title="Mark as read" data-mark-read>
+        <i class="ti ti-check text-sm"></i>
+      </button>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors bg-primary/5 hover:bg-primary/10" data-notification="n3" data-unread>
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-truck text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Marie Murazik</span> placed order <span class="font-semibold">#26178</span>
+        </span>
+        <span class="mt-1 block text-2xs text-secondary-foreground">8 hours ago</span>
+      </div>
+      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost kt-btn-xs shrink-0 text-muted-foreground hover:text-primary" title="Mark as read" data-mark-read>
+        <i class="ti ti-check text-sm"></i>
+      </button>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n4" >
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-package text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Madge Pollich</span>: <span class="font-semibold">7</span> stock lines need attention        </span>
+        <span class="mt-1 block text-2xs text-secondary-foreground">9 hours ago</span>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n5" >
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-message text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Glenna Walsh</span> mentioned you on <span class="font-semibold">Modern Gold Soap</span>
+        </span>
+<span class="mt-0.5 block truncate text-xs text-muted-foreground">Aer admiratio bardus defessus spiritus cuius cogo.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">10 hours ago</span>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n6" >
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-messages text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Zoey Olson</span> replied to your comment on <span class="font-semibold">Bespoke Rubber Pants</span>
+        </span>
+<span class="mt-0.5 block truncate text-xs text-muted-foreground">Demitto adstringo optio cimentarius vereor pax aer tricesimus deripio coruscus crinis.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">13 hours ago</span>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n7" >
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-truck text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Kevon Nienow</span> placed order <span class="font-semibold">#83539</span>
+        </span>
+        <span class="mt-1 block text-2xs text-secondary-foreground">15 hours ago</span>
+      </div>
+    </div>
+    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n8" >
+      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <i class="ti ti-package text-base"></i>
+      </div>
+      <div class="min-w-0 grow">
+        <span class="block text-sm leading-snug text-foreground">
+<span class="font-semibold">Damion Hahn</span>: <span class="font-semibold">4</span> stock lines need attention        </span>
+        <span class="mt-1 block text-2xs text-secondary-foreground">20 hours ago</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-border px-5 py-3" data-mark-all-wrap>
+    <button type="button" class="kt-btn kt-btn-sm kt-btn-ghost w-full justify-center gap-1.5" data-mark-all-read>
+      <i class="ti ti-checks text-sm"></i><span>Mark all read</span>
+    </button>
+  </div>
+</div>
+
+<div class="hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[420px] max-w-[calc(100vw-2rem)] rounded-[15px] bg-card shadow-2xl z-50"
+  data-kt-drawer="true" id="activity_drawer" role="dialog" aria-label="Activity log">
+  <div class="flex items-center justify-between gap-2.5 border-b border-border px-5 py-3.5 shrink-0">
+    <span class="flex min-w-0 items-center gap-2 text-sm font-semibold text-heading">
+      <i class="ti ti-history text-lg text-primary"></i>
+      <span class="truncate">Activity Log</span>
+      <span class="badge-primary text-[10px]">Live</span>
+    </span>
+    <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost shrink-0" data-kt-drawer-dismiss="true" aria-label="Close">
+      <i class="ti ti-x text-lg"></i>
+    </button>
+  </div>
+
+  <div class="border-b border-border px-5 py-2.5 flex items-center gap-1.5 shrink-0" data-activity-filters>
+    <button type="button" class="kt-btn kt-btn-xs kt-btn-primary rounded-full" data-activity-cat="all">All</button>
+    <button type="button" class="kt-btn kt-btn-xs kt-btn-outline rounded-full" data-activity-cat="deploy">Deploy</button>
+    <button type="button" class="kt-btn kt-btn-xs kt-btn-outline rounded-full" data-activity-cat="security">Security</button>
+    <button type="button" class="kt-btn kt-btn-xs kt-btn-outline rounded-full" data-activity-cat="billing">Billing</button>
+  </div>
+
+  <div class="grow overflow-y-auto kt-scrollable p-5" data-kt-scrollable="true">
+    <ol class="relative border-s border-border ms-3 flex flex-col gap-5" data-activity-list>
+      <li class="ms-5" data-activity-item="deploy">
+        <span class="absolute -start-3.5 icon-box-primary size-7 rounded-full text-sm ring-4 ring-card">
+          <i class="ti ti-rocket"></i>
+        </span>
+        <div class="text-sm font-semibold text-heading leading-snug">Deployed production build v2.4.1</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">2 mins ago · CI Pipeline</div>
+        <p class="text-xs text-muted-foreground mt-1">Zero-downtime rollout to APAC &amp; EU edge nodes.</p>
+      </li>
+      <li class="ms-5" data-activity-item="security">
+        <span class="absolute -start-3.5 icon-box-success size-7 rounded-full text-sm ring-4 ring-card">
+          <i class="ti ti-shield-check"></i>
+        </span>
+        <div class="text-sm font-semibold text-heading leading-snug">API key rotated for R2 bucket</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">18 mins ago · Anthony Groß</div>
+        <p class="text-xs text-muted-foreground mt-1">Scoped read/write token regenerated for kotzilla-prod-assets.</p>
+      </li>
+      <li class="ms-5" data-activity-item="billing">
+        <span class="absolute -start-3.5 icon-box-info size-7 rounded-full text-sm ring-4 ring-card">
+          <i class="ti ti-receipt"></i>
+        </span>
+        <div class="text-sm font-semibold text-heading leading-snug">Invoice #INV-2026-1101 paid</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">1 hour ago · Stripe Webhook</div>
+        <p class="text-xs text-muted-foreground mt-1">$1,480.00 settled via Visa ending in 4242.</p>
+      </li>
+      <li class="ms-5" data-activity-item="security">
+        <span class="absolute -start-3.5 icon-box-warning size-7 rounded-full text-sm ring-4 ring-card">
+          <i class="ti ti-lock"></i>
+        </span>
+        <div class="text-sm font-semibold text-heading leading-snug">2FA enforced for Workspace Editors</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">3 hours ago · Ali Nolan</div>
+        <p class="text-xs text-muted-foreground mt-1">12 editor accounts notified to verify authenticator app.</p>
+      </li>
+      <li class="ms-5" data-activity-item="deploy">
+        <span class="absolute -start-3.5 icon-box-neutral size-7 rounded-full text-sm ring-4 ring-card">
+          <i class="ti ti-database"></i>
+        </span>
+        <div class="text-sm font-semibold text-heading leading-snug">Automated backup snapshot saved</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">5 hours ago · Cron Worker</div>
+        <p class="text-xs text-muted-foreground mt-1">db-snapshot-2026-11.sql.gz (412.6 MB) archived to R2.</p>
+      </li>
+      <li class="ms-5" data-activity-item="billing">
+        <span class="absolute -start-3.5 icon-box-success size-7 rounded-full text-sm ring-4 ring-card">
+          <i class="ti ti-credit-card"></i>
+        </span>
+        <div class="text-sm font-semibold text-heading leading-snug">Pro Workspace plan renewed</div>
+        <div class="text-[11px] text-muted-foreground mt-0.5">Yesterday · Billing System</div>
+        <p class="text-xs text-muted-foreground mt-1">Next renewal scheduled for Dec 28, 2026.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="flex items-center justify-between gap-2 border-t border-border px-5 py-3 shrink-0">
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="text-xs font-medium text-primary hover:underline">Full audit log &rarr;</a>
+    <button type="button" class="kt-btn kt-btn-xs kt-btn-outline" data-toast-demo data-toast-variant="info" data-toast-icon="download" data-toast-message="Exported activity-log.csv (demo).">
+      <i class="ti ti-download text-xs"></i>Export CSV
+    </button>
+  </div>
+</div>
+
+<div class="hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[420px] max-w-[calc(100vw-2rem)] rounded-[15px] bg-card shadow-2xl z-50 flex-col overflow-hidden"
+  data-kt-drawer="true" id="ai_drawer" role="dialog" aria-label="AI assistant" data-ai data-ai-name="Kotzilla">
+
+  <!-- Sticky profile: avatar + name + live status -->
+  <div class="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-card/95 px-5 py-3.5 backdrop-blur shrink-0">
+    <span class="relative">
+      <span class="ai-orb anim-ai-hue size-11 text-sm"><span class="ai-orb-prompt">&gt;<span class="anim-caret">_</span></span></span>
+      <span class="absolute -bottom-0.5 -end-0.5 size-3 rounded-full bg-[var(--color-success)] ring-2 ring-[var(--card)]" aria-hidden="true"></span>
+    </span>
+    <div class="min-w-0 grow">
+      <div class="flex items-center gap-1.5 text-sm font-semibold text-heading">Kotzilla AI <span class="badge-primary text-[10px]">Beta</span></div>
+      <div class="flex items-center gap-1.5 text-xs text-muted-foreground" aria-live="polite">
+        <span class="anim-typing scale-75" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="truncate" data-ai-status>Online</span>
+      </div>
+    </div>
+    <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost shrink-0" data-ai-clear aria-label="New chat" title="New chat"><i class="ti ti-refresh text-lg"></i></button>
+    <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost shrink-0" data-kt-drawer-dismiss="true" aria-label="Close"><i class="ti ti-x text-lg"></i></button>
+  </div>
+
+  <!-- Conversation -->
+  <div class="grow overflow-y-auto custom-scroll px-5 py-4" data-ai-scroll>
+    <ol class="flex flex-col gap-3" data-ai-log aria-live="polite"></ol>
+    <div class="mt-4 flex flex-wrap gap-2" data-ai-suggest></div>
+  </div>
+
+  <!-- Composer -->
+  <form class="shrink-0 border-t border-border p-3" data-ai-form>
+    <div class="flex items-end gap-2 rounded-xl border border-border bg-background/60 p-1.5 focus-within:border-primary">
+      <label for="ai-input" class="sr-only">Ask Kotzilla AI</label>
+      <textarea id="ai-input" rows="1" maxlength="500" class="max-h-32 grow resize-none bg-transparent px-2 py-1.5 text-sm outline-none" placeholder="Ask anything… (Enter to send)" data-ai-input></textarea>
+      <button type="submit" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-primary shrink-0" aria-label="Send"><i class="ti ti-arrow-up"></i></button>
+    </div>
+    <p class="mt-1.5 px-1 text-[10px] text-muted-foreground">Demo assistant: canned answers, may confidently hallucinate.</p>
+  </form>
+</div>
+
+<div class="hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[520px] max-w-[calc(100vw-2rem)] rounded-[15px] bg-card shadow-2xl z-50"
+  data-kt-drawer="true" id="theme_customizer" role="dialog" aria-label="Theme settings">
+  <div class="flex items-center justify-between gap-2.5 border-b border-border px-5 py-3 text-sm font-semibold text-foreground">
+    <span class="flex min-w-0 items-center gap-2">
+      <i class="ti ti-settings text-base text-primary"></i>
+      <span class="truncate" data-i18n="cfg.title">Theme settings</span>
+    </span>
+    <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-dim shrink-0" data-kt-drawer-dismiss="true" aria-label="Close">
+      <i class="ti ti-x"></i>
+    </button>
+  </div>
+
+  <div class="grow overflow-y-auto kt-scrollable px-5 py-5" data-kt-scrollable="true">
+    <div data-preset-hide>
+    <div class="h6" data-i18n="cfg.mode">Appearance</div>
+    <p class="mt-1 text-2sm text-muted-foreground" data-i18n="cfg.modeDesc">Switch between Light, Dark, or follow your OS theme.</p>
+    <div class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Appearance mode">
+      <button type="button" class="sidebar-option flex-row justify-center" data-setting="mode" data-value="" data-active="true" aria-pressed="true">
+        <i class="ti ti-sun text-base"></i><span data-i18n="cfg.light">Light</span>
+      </button>
+      <button type="button" class="sidebar-option flex-row justify-center" data-setting="mode" data-value="dark" data-active="false" aria-pressed="false">
+        <i class="ti ti-moon-stars text-base"></i><span data-i18n="cfg.dark">Dark</span>
+      </button>
+      <button type="button" class="sidebar-option flex-row justify-center" data-setting="mode" data-value="system" data-active="false" aria-pressed="false">
+        <i class="ti ti-device-desktop text-base"></i><span data-i18n="cfg.system">System</span>
+      </button>
+    </div>
+    </div>
+
+    <div class="mt-6 border-t border-border pt-5" data-preset-hide>
+    <div class="h6" data-i18n="cfg.primary">Primary colour</div>
+    <p class="mt-1 text-2sm text-muted-foreground" data-i18n="cfg.primaryDesc">The accent used for buttons, links, charts and the active menu item.</p>
+
+    <div class="mt-4 grid grid-cols-4 gap-2" role="group" aria-label="Primary colour">
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="" data-active="true" aria-pressed="true" title="Default">
+        <span class="theme-swatch-dot" style="--swatch: #8C57FF"><i class="ti ti-check"></i></span>
+        <span>Default</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="indigo" data-active="false" aria-pressed="false" title="Indigo">
+        <span class="theme-swatch-dot" style="--swatch: #4F46E5"><i class="ti ti-check"></i></span>
+        <span>Indigo</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="blue" data-active="false" aria-pressed="false" title="Blue">
+        <span class="theme-swatch-dot" style="--swatch: #2563EB"><i class="ti ti-check"></i></span>
+        <span>Blue</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="sky" data-active="false" aria-pressed="false" title="Sky">
+        <span class="theme-swatch-dot" style="--swatch: #0369A1"><i class="ti ti-check"></i></span>
+        <span>Sky</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="teal" data-active="false" aria-pressed="false" title="Teal">
+        <span class="theme-swatch-dot" style="--swatch: #0F766E"><i class="ti ti-check"></i></span>
+        <span>Teal</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="green" data-active="false" aria-pressed="false" title="Green">
+        <span class="theme-swatch-dot" style="--swatch: #15803D"><i class="ti ti-check"></i></span>
+        <span>Green</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="gold" data-active="false" aria-pressed="false" title="Gold">
+        <span class="theme-swatch-dot" style="--swatch: #A16207"><i class="ti ti-check"></i></span>
+        <span>Gold</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="orange" data-active="false" aria-pressed="false" title="Orange">
+        <span class="theme-swatch-dot" style="--swatch: #C2410C"><i class="ti ti-check"></i></span>
+        <span>Orange</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="red" data-active="false" aria-pressed="false" title="Red">
+        <span class="theme-swatch-dot" style="--swatch: #DC2626"><i class="ti ti-check"></i></span>
+        <span>Red</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="rose" data-active="false" aria-pressed="false" title="Rose">
+        <span class="theme-swatch-dot" style="--swatch: #E11D48"><i class="ti ti-check"></i></span>
+        <span>Rose</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="brown" data-active="false" aria-pressed="false" title="Brown">
+        <span class="theme-swatch-dot" style="--swatch: #9C6644"><i class="ti ti-check"></i></span>
+        <span>Brown</span>
+      </button>
+      <button type="button" class="theme-swatch w-full" data-setting="theme-color" data-value="mono" data-active="false" aria-pressed="false" title="Mono">
+        <span class="theme-swatch-dot" style="--swatch: #18181B"><i class="ti ti-check"></i></span>
+        <span>Mono</span>
+      </button>
+    </div>
+    </div>
+
+    <div class="mt-6 border-t border-border pt-5" data-preset-hide>
+      <div class="h6" data-i18n="cfg.sidebar">Sidebar</div>
+      <p class="mt-1 text-2sm text-muted-foreground" data-i18n="cfg.sidebarDesc">Light follows the page background; Dark uses a fixed navy panel.</p>
+      <div class="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Sidebar style">
+        <button type="button" class="sidebar-option" data-setting="sidebar" data-value="" data-active="true" aria-pressed="true" title="Light sidebar">
+          <span class="sidebar-option-art art-light" aria-hidden="true"><span></span></span>
+          <span class="flex items-center gap-1.5"><i class="ti ti-sun text-base"></i><span data-i18n="cfg.light">Light</span></span>
+        </button>
+        <button type="button" class="sidebar-option" data-setting="sidebar" data-value="dark" data-active="false" aria-pressed="false" title="Dark sidebar">
+          <span class="sidebar-option-art art-dark" aria-hidden="true"><span></span></span>
+          <span class="flex items-center gap-1.5"><i class="ti ti-moon-stars text-base"></i><span data-i18n="cfg.dark">Dark</span></span>
+        </button>
+      </div>
+    </div>
+
+
+    <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="mt-6 flex items-center gap-3 rounded-[10px] border border-dashed border-primary/40 p-4 text-sm hover:bg-primary/5">
+      <span class="icon-box-primary size-9 shrink-0"><i class="ti ti-sparkles"></i></span>
+      <span><b class="text-heading">More in Pro</b><span class="block text-xs text-muted-foreground">13 presets, sidebar and header layouts, RTL and 10 languages.</span></span>
+    </a>
+    <div class="mt-6 rounded-[10px] bg-secondary p-4">
+      <div class="flex items-center gap-2 text-2sm font-medium text-foreground">
+        <i class="ti ti-palette text-base text-primary"></i><span data-i18n="cfg.preview">Preview</span>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-2">
+        <button type="button" class="kt-btn kt-btn-sm kt-btn-primary" data-demo-action>Primary</button>
+        <button type="button" class="kt-btn kt-btn-sm kt-btn-outline kt-btn-primary" data-demo-action>Outline</button>
+        <span class="badge-primary">Badge</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="border-t border-border px-5 py-3 text-2xs text-muted-foreground">
+    <div class="flex items-center justify-between gap-2">
+      <span><i class="ti ti-info-circle text-sm"></i> Saved in this browser.</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="kt-btn kt-btn-xs kt-btn-outline shrink-0" data-settings-copy><i class="ti ti-copy"></i><span>Copy SiteConfig</span></button>
+        <button type="button" class="kt-btn kt-btn-xs kt-btn-ghost shrink-0 text-primary" data-settings-reset><i class="ti ti-restore"></i><span data-i18n="cfg.reset">Reset</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Global Facebook-style Bottom Chat Dock (Single DMs + Group Chats + Chat Head Overflow) -->
+<div id="chat_dock" class="fixed bottom-0 end-4 z-40 flex items-end gap-3 pointer-events-none" data-chat-dock>
+  <!-- Active Open Chat Windows (max 3 on xl, 2 on lg, 1 on sm/md; FIFO overflows to bubbles) -->
+  <div class="flex items-end gap-3 pointer-events-auto" data-dock-windows></div>
+
+  <!-- Right Control Rail: Overflow + Minimized Chat Heads + Launcher Popover + FAB -->
+  <div class="relative flex flex-col items-end gap-2.5 pb-4 pointer-events-auto">
+    <!-- Launcher Contacts & Groups Popover -->
+    <div class="hidden absolute bottom-16 end-0 w-[320px] max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card shadow-2xl overflow-hidden" data-dock-panel>
+      <div class="flex flex-col max-h-[440px]">
+        <div class="flex items-center justify-between gap-2 border-b border-border px-4 py-3 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="icon-box-primary size-7 rounded-lg text-sm"><i class="ti ti-messages"></i></span>
+            <div>
+              <div class="text-sm font-semibold text-heading leading-none">Quick Chat</div>
+              <div class="text-[11px] text-muted-foreground mt-0.5">Single DMs &amp; Group Channels</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost" title="Open full 3-pane chat">
+              <i class="ti ti-arrows-maximize text-sm"></i>
+            </a>
+            <button type="button" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost" data-dock-panel-close aria-label="Close">
+              <i class="ti ti-x text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 border-b border-border flex flex-col gap-2 shrink-0">
+          <div class="kt-input kt-input-sm">
+            <i class="ti ti-search text-muted-foreground"></i>
+            <input type="text" placeholder="Search people or groups…" data-dock-search>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" class="kt-btn kt-btn-xs kt-btn-primary rounded-full" data-dock-tab="all" aria-pressed="true">All</button>
+            <button type="button" class="kt-btn kt-btn-xs kt-btn-outline rounded-full" data-dock-tab="dm" aria-pressed="false">Single</button>
+            <button type="button" class="kt-btn kt-btn-xs kt-btn-outline rounded-full" data-dock-tab="channel" aria-pressed="false">Groups</button>
+          </div>
+        </div>
+
+        <div class="grow overflow-y-auto custom-scroll divide-y divide-border" data-dock-directory></div>
+      </div>
+    </div>
+
+    <!-- Overflow +N Minimized List Popover -->
+    <div class="hidden absolute bottom-16 end-14 w-56 rounded-xl border border-border bg-card shadow-xl overflow-hidden" data-dock-overflow-panel>
+      <div class="px-3 py-2 border-b border-border text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+        More Minimized Chats
+      </div>
+      <div class="max-h-56 overflow-y-auto custom-scroll divide-y divide-border" data-dock-overflow-list></div>
+    </div>
+
+    <!-- Minimized Chat Head Bubbles Stack (up to 4 visible + overflow +N button) -->
+    <div class="flex flex-col items-center gap-2" data-dock-bubbles></div>
+
+    <!-- Floating Messenger Launcher FAB -->
+    <button type="button"
+      class="relative size-12 rounded-full bg-primary text-primary-foreground shadow-xl hover:opacity-95 active:scale-95 transition-all inline-flex items-center justify-center cursor-pointer"
+      data-dock-launcher
+      aria-label="Open quick chat"
+      title="Quick Chat (Single &amp; Group)">
+      <i class="ti ti-message-circle text-xl"></i>
+      <span class="hidden absolute -top-1 -end-1 min-w-[20px] h-5 px-1 rounded-full bg-destructive text-white text-[10px] font-bold items-center justify-center ring-2 ring-background" data-dock-total-unread>0</span>
+    </button>
+  </div>
+</div>
+
+
+<button type="button" class="scroll-top-btn kt-btn kt-btn-icon kt-btn-primary rounded-full shadow-lg no-print" data-scroll-top aria-label="Scroll to top" title="Scroll to top">
+  <i class="ti ti-arrow-up text-lg"></i>
+</button>
+
+
+<div class="kt-modal" data-kt-modal="true" id="kz_confirm_dialog" role="alertdialog" aria-modal="true" aria-labelledby="kz_dialog_title">
+  <div class="kt-modal-content max-w-[420px] top-[18%] p-6 text-center">
+    <div class="mx-auto mb-4 size-14 rounded-full icon-box-primary text-3xl flex items-center justify-center" data-kzd-icon>
+      <i class="ti ti-help"></i>
+    </div>
+    <h3 id="kz_dialog_title" class="text-lg font-semibold text-heading" data-kzd-title>Are you sure?</h3>
+    <p class="mt-1.5 text-sm text-muted-foreground" data-kzd-text>This action cannot be undone.</p>
+    <div class="mt-6 flex items-center justify-center gap-2.5">
+      <button type="button" class="kt-btn kt-btn-outline" data-kt-modal-dismiss="true" data-kzd-cancel>Cancel</button>
+      <button type="button" class="kt-btn kt-btn-primary" data-kzd-confirm>Confirm</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
+  <script src="js/theme-data.js?v=mx097mz5"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx097mz5"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx097mz5"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx097mz5"></script>
+  <script src="assets/js/layouts/header.js?v=mx097mz5"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx097mz5"></script>
+  <script src="js/demo.js?v=mx097mz5"></script>
+  <script src="js/i18n.js?v=mx097mz5"></script>
+  <script src="js/theme-settings.js?v=mx097mz5"></script>
+  <script src="js/search.js?v=mx097mz5"></script>
+  <script src="js/notifications.js?v=mx097mz5"></script>
+  <script src="js/chat-dock.js?v=mx097mz5"></script>
+  <script src="js/ai-assistant.js?v=mx097mz5"></script>
+</body>
+</html>

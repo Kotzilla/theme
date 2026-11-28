@@ -1,0 +1,1021 @@
+/**
+ * Data-agnostic demo runtime.
+ *
+ * Knows nothing about Faker, Nunjucks or the build step — it only reads
+ * window.ThemeData. Swap that object and reload to change every chart.
+ */
+(function () {
+  'use strict';
+
+  var data = window.ThemeData || {};
+  var instances = [];
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function isDark() {
+    return document.documentElement.classList.contains('dark');
+  }
+
+  // Colours come from the theme tokens in src/css/config.ktui.css,
+  // so charts follow the palette and switch with dark mode.
+  function token(name, fallback) {
+    var value = window.getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+    return value || fallback;
+  }
+
+  function baseChart(type, height) {
+    return {
+      chart: {
+        type: type,
+        height: height,
+        fontFamily: 'inherit',
+        background: 'transparent',
+        foreColor: token('muted-foreground', '#6D6777'),
+        toolbar: { show: false },
+        zoom: { enabled: false },
+        animations: { enabled: false },
+        parentHeightOffset: 0,
+      },
+      dataLabels: { enabled: false },
+      legend: { show: false },
+      grid: { show: false, padding: { top: -10, left: 0, right: 0, bottom: -10 } },
+      xaxis: { labels: { show: false }, axisBorder: { show: false }, axisTicks: { show: false } },
+      yaxis: { show: false },
+      tooltip: { theme: isDark() ? 'dark' : 'light' },
+    };
+  }
+
+  function render(id, options, cfg) {
+    var target = byId(id);
+    if (!target || !cfg || !window.ApexCharts) return null;
+    options.series = cfg.series;
+    options.xaxis.categories = cfg.categories || [];
+    var chart = new window.ApexCharts(target, options);
+    chart.render();
+    return chart;
+  }
+
+  // Columns in a muted tone with the latest one highlighted in primary.
+  function weeklyChart(cfg) {
+    var options = baseChart('bar', 200);
+    var data = (cfg && cfg.series[0].data) || [];
+    options.colors = data.map(function (_, i) {
+      return i === data.length - 3 ? token('primary', '#8C57FF') : token('muted', '#F1F0F2');
+    });
+    options.plotOptions = { bar: { distributed: true, columnWidth: '40%', borderRadius: 7, borderRadiusApplication: 'end' } };
+    options.grid = { borderColor: token('border', '#E6E5E8'), strokeDashArray: 6, padding: { top: -10, left: 0, right: 0 } };
+    options.xaxis.labels = { show: true, style: { fontSize: '13px' } };
+    options.yaxis = { show: true, tickAmount: 4, labels: { formatter: function (v) { return Math.round(v) + 'k'; } } };
+    options.states = { hover: { filter: { type: 'none' } } };
+    return render('chart-weekly', options, cfg);
+  }
+
+  function profitChart(cfg) {
+    var options = baseChart('line', 90);
+    options.colors = [token('primary', '#8C57FF')];
+    options.stroke = { width: 3, curve: 'smooth' };
+    options.markers = { size: 0, discrete: [{ seriesIndex: 0, dataPointIndex: 5, size: 5, fillColor: token('card', '#fff'), strokeColor: token('primary', '#8C57FF') }] };
+    return render('chart-profit', options, cfg);
+  }
+
+  function sessionsChart(cfg) {
+    var options = baseChart('bar', 90);
+    options.colors = [token('success', '#56CA00')];
+    options.plotOptions = { bar: { columnWidth: '35%', borderRadius: 4 } };
+    return render('chart-sessions', options, cfg);
+  }
+
+  // Smooth area line with hollow markers on a light square grid (analytics page).
+  function categoryChart(cfg) {
+    var options = baseChart('area', 290);
+    var primary = token('primary', '#8C57FF');
+    options.colors = [primary];
+    options.stroke = { width: 3, curve: 'smooth' };
+    options.fill = { type: 'gradient', gradient: { shadeIntensity: 0, opacityFrom: 0.22, opacityTo: 0, stops: [0, 95] } };
+    var points = cfg ? cfg.series[0].data.length : 0;
+    var dense = points > 16; // weekly/daily: no point markers, fewer x labels
+    var discrete = [];
+    for (var i = 1; !dense && i < points - 1; i += 2) {
+      discrete.push({ seriesIndex: 0, dataPointIndex: i, size: 5, fillColor: token('card', '#fff'), strokeColor: primary });
+    }
+    options.markers = {
+      size: 0,
+      discrete: discrete,
+      hover: { size: 6 },
+    };
+    options.grid = {
+      borderColor: token('border', '#E6E5E8'),
+      xaxis: { lines: { show: true } },
+      yaxis: { lines: { show: true } },
+      padding: { top: 0, left: 8, right: 8 },
+    };
+    options.stroke.width = dense ? 2 : 3;
+    options.xaxis.labels = { show: true, rotate: 0, hideOverlappingLabels: true, style: { fontSize: '12px' } };
+    if (dense) options.xaxis.tickAmount = 8;
+    options.yaxis = { show: true, tickAmount: 5, labels: { formatter: function (v) { return v >= 1000 ? Math.round(v / 1000) + 'K' : Math.round(v); } } };
+    options.tooltip.y = { formatter: function (v) { return '$' + Number(v).toLocaleString('en-US'); } };
+    return render('chart-category', options, cfg);
+  }
+
+  // Segmented buttons ([data-segmented] > [data-segment]): one active at a time. Demo only, data stays.
+  document.addEventListener('click', function (event) {
+    var seg = event.target.closest('[data-segment]');
+    if (!seg) return;
+    var group = seg.closest('[data-segmented]');
+    Array.prototype.forEach.call(group.querySelectorAll('[data-segment]'), function (b) {
+      var on = b === seg;
+      b.classList.toggle('kt-btn-primary', on);
+      b.classList.toggle('kt-btn-outline', !on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+
+  // Analytics line: analytics.js computes it from the period, group-by and category filters.
+  function analyticsChart() {
+    return data.analytics && data.analytics.currentChart;
+  }
+
+  // Blend a hex colour toward black (amount < 0) or white (amount > 0) for monochrome shades.
+  function shadeHex(hex, amount) {
+    var clean = String(hex || '#8C57FF').replace('#', '').trim();
+    if (clean.length === 3) clean = clean[0] + clean[0] + clean[1] + clean[1] + clean[2] + clean[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '#8C57FF';
+    var num = parseInt(clean, 16);
+    var mix = function (ch) {
+      var target = amount >= 0 ? 255 : 0;
+      return Math.round(ch + (target - ch) * Math.abs(amount));
+    };
+    var r = mix((num >> 16) & 255);
+    var g = mix((num >> 8) & 255);
+    var b = mix(num & 255);
+    return '#' + [r, g, b].map(function (v) { return v.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  // Hexagon radar chart (pages/analytics.njk): borderless layered polygons with bottom legend
+  function performanceRadarChart(cfg) {
+    var target = byId('chart-performance-radar');
+    if (!target || !cfg || !window.ApexCharts) return null;
+    var primary = token('primary', '#8C57FF');
+    var primaryLight = shadeHex(primary, 0.45);
+    var border = token('border', '#E6E5E8');
+    var muted = token('muted-foreground', '#6D6777');
+    var chart = new window.ApexCharts(target, {
+      chart: {
+        type: 'radar',
+        height: 320,
+        fontFamily: 'inherit',
+        background: 'transparent',
+        toolbar: { show: false },
+        animations: { enabled: false },
+      },
+      series: cfg.series,
+      colors: [primary, primaryLight],
+      stroke: { show: false, width: 0 },
+      fill: { opacity: [0.95, 0.72] },
+      markers: { size: 0, hover: { size: 5 } },
+      legend: {
+        show: true,
+        position: 'bottom',
+        horizontalAlign: 'center',
+        fontSize: '13px',
+        fontWeight: 500,
+        labels: { colors: muted },
+        markers: { size: 5, shape: 'circle', offsetX: -3 },
+        itemMargin: { horizontal: 14, vertical: 6 },
+      },
+      grid: { show: false, padding: { top: -16, bottom: -4 } },
+      yaxis: { show: false, min: 0, max: 100, tickAmount: 4 },
+      xaxis: {
+        categories: cfg.categories,
+        labels: {
+          show: true,
+          style: { colors: [muted, muted, muted, muted, muted, muted], fontSize: '13px', fontWeight: 500 },
+        },
+      },
+      plotOptions: {
+        radar: {
+          size: 112,
+          polygons: {
+            strokeColors: border,
+            connectorColors: border,
+            fill: { colors: ['transparent'] },
+          },
+        },
+      },
+      tooltip: { theme: isDark() ? 'dark' : 'light' },
+    });
+    chart.render();
+    return chart;
+  }
+
+  // Sales performance donut ring (pages/analytics.njk): monochrome shades of --primary
+  function salesDonutChart(cfg) {
+    var target = byId('chart-sales-donut');
+    if (!target || !cfg || !window.ApexCharts) return null;
+    var primary = token('primary', '#8C57FF');
+    var shades = [
+      shadeHex(primary, -0.26), // dark primary
+      primary,                  // base primary
+      shadeHex(primary, 0.32),  // light primary
+      shadeHex(primary, 0.62),  // pale primary
+    ];
+    var chart = new window.ApexCharts(target, {
+      chart: {
+        type: 'donut',
+        height: 260,
+        fontFamily: 'inherit',
+        background: 'transparent',
+        animations: { enabled: false },
+      },
+      series: cfg.series,
+      labels: cfg.labels,
+      colors: shades,
+      stroke: { width: 3, colors: [token('card', '#FFFFFF')] },
+      dataLabels: { enabled: false },
+      legend: { show: false },
+      plotOptions: {
+        pie: {
+          donut: {
+            size: '72%',
+            labels: {
+              show: true,
+              name: { show: true, fontSize: '12px', color: token('muted-foreground', '#6D6777') },
+              value: {
+                show: true,
+                fontSize: '20px',
+                fontWeight: 700,
+                color: token('heading', '#2E263D'),
+                formatter: function (v) { return v + '%'; },
+              },
+              total: {
+                show: true,
+                label: 'Total Sales',
+                fontSize: '12px',
+                color: token('muted-foreground', '#6D6777'),
+                formatter: function () { return cfg.value; },
+              },
+            },
+          },
+        },
+      },
+      tooltip: {
+        theme: isDark() ? 'dark' : 'light',
+        y: { formatter: function (v) { return v + '% share'; } },
+      },
+    });
+    chart.render();
+    return chart;
+  }
+
+  // Target completion semi-circle radial gauge (pages/analytics.njk)
+  function targetGaugeChart(cfg) {
+    var target = byId('chart-target-gauge');
+    if (!target || !cfg || !window.ApexCharts) return null;
+    var primary = token('primary', '#8C57FF');
+    var chart = new window.ApexCharts(target, {
+      chart: {
+        type: 'radialBar',
+        height: 250,
+        fontFamily: 'inherit',
+        background: 'transparent',
+        animations: { enabled: false },
+        sparkline: { enabled: true },
+      },
+      series: [cfg.percent],
+      labels: ['Goal Achieved'],
+      colors: [primary],
+      fill: {
+        type: 'gradient',
+        gradient: {
+          shade: 'light',
+          type: 'horizontal',
+          gradientToColors: [shadeHex(primary, 0.35)],
+          stops: [0, 100],
+        },
+      },
+      stroke: { lineCap: 'round' },
+      plotOptions: {
+        radialBar: {
+          startAngle: -100,
+          endAngle: 100,
+          hollow: { size: '66%' },
+          track: { background: token('muted', '#F1F0F2'), strokeWidth: '100%' },
+          dataLabels: {
+            name: { offsetY: 22, fontSize: '12px', color: token('muted-foreground', '#6D6777') },
+            value: { offsetY: -14, fontSize: '30px', fontWeight: 700, color: token('heading', '#2E263D') },
+          },
+        },
+      },
+    });
+    chart.render();
+    return chart;
+  }
+
+  // Dashboard primary combo chart: Revenue ($k) smooth area + Orders column bars.
+  function dashRevenueChart(cfg) {
+    var target = byId('chart-dash-revenue');
+    if (!target || !cfg || !window.ApexCharts) return null;
+    var primary = token('primary', '#8C57FF');
+    var info = token('info', '#0077B6');
+    var border = token('border', '#E6E5E8');
+    var muted = token('muted-foreground', '#6D6777');
+    var chart = new window.ApexCharts(target, {
+      chart: {
+        type: 'line',
+        height: 280,
+        fontFamily: 'inherit',
+        background: 'transparent',
+        foreColor: muted,
+        toolbar: { show: false },
+        zoom: { enabled: false },
+        animations: { enabled: false },
+      },
+      series: cfg.series,
+      colors: [primary, shadeHex(info, isDark() ? 0.15 : 0.35)],
+      stroke: { width: [3, 0], curve: 'smooth' },
+      plotOptions: { bar: { columnWidth: '38%', borderRadius: 5, borderRadiusApplication: 'end' } },
+      fill: {
+        type: ['gradient', 'solid'],
+        opacity: [1, 0.28],
+        gradient: { shadeIntensity: 0, opacityFrom: 0.24, opacityTo: 0.02, stops: [0, 95] },
+      },
+      dataLabels: { enabled: false },
+      legend: { show: false },
+      grid: { borderColor: border, strokeDashArray: 4, padding: { top: 4, left: 6, right: 6, bottom: 0 } },
+      xaxis: {
+        categories: cfg.categories || [],
+        axisBorder: { show: false },
+        axisTicks: { show: false },
+        labels: { style: { fontSize: '12px' } },
+      },
+      yaxis: [
+        {
+          tickAmount: 4,
+          labels: { formatter: function (v) { return '$' + Math.round(v) + 'k'; }, style: { fontSize: '11px' } },
+        },
+        {
+          opposite: true,
+          tickAmount: 4,
+          labels: { formatter: function (v) { return Math.round(v); }, style: { fontSize: '11px' } },
+        },
+      ],
+      tooltip: { theme: isDark() ? 'dark' : 'light', shared: true, intersect: false },
+    });
+    chart.render();
+    return chart;
+  }
+
+  // Dashboard channel mix donut chart: monochrome shades of --primary.
+  function dashChannelsChart(cfg) {
+    var target = byId('chart-dash-channels');
+    if (!target || !cfg || !window.ApexCharts) return null;
+    var primary = token('primary', '#8C57FF');
+    var shades = [
+      primary,
+      shadeHex(primary, 0.28),
+      shadeHex(primary, 0.52),
+      shadeHex(primary, -0.24),
+    ];
+    var chart = new window.ApexCharts(target, {
+      chart: {
+        type: 'donut',
+        height: 205,
+        fontFamily: 'inherit',
+        background: 'transparent',
+        animations: { enabled: false },
+      },
+      series: cfg.series,
+      labels: cfg.labels,
+      colors: shades,
+      stroke: { width: 3, colors: [token('card', '#FFFFFF')] },
+      dataLabels: { enabled: false },
+      legend: { show: false },
+      plotOptions: {
+        pie: {
+          donut: {
+            size: '74%',
+            labels: {
+              show: true,
+              name: { show: true, fontSize: '11px', color: token('muted-foreground', '#6D6777') },
+              value: {
+                show: true,
+                fontSize: '18px',
+                fontWeight: 700,
+                color: token('heading', '#2E263D'),
+                formatter: function (v) { return v + '%'; },
+              },
+              total: {
+                show: true,
+                label: 'Annual Mix',
+                fontSize: '11px',
+                color: token('muted-foreground', '#6D6777'),
+                formatter: function () { return cfg.total; },
+              },
+            },
+          },
+        },
+      },
+      tooltip: {
+        theme: isDark() ? 'dark' : 'light',
+        y: { formatter: function (v) { return v + '% of revenue'; } },
+      },
+    });
+    chart.render();
+    return chart;
+  }
+
+  function renderAll() {
+    instances.forEach(function (chart) {
+      if (chart && chart.destroy) chart.destroy();
+    });
+    var charts = data.charts || {};
+    var dash = data.dashboard || {};
+    var an = data.analytics || {};
+    instances = [
+      dashRevenueChart(dash.revenueChart),
+      dashChannelsChart(dash.channels),
+      weeklyChart(charts.weekly),
+      profitChart(charts.profit),
+      sessionsChart(charts.sessions),
+      categoryChart(analyticsChart()),
+      performanceRadarChart(an.currentPerformance),
+      salesDonutChart(an.currentSalesDonut),
+      targetGaugeChart(an.currentTargetGauge),
+    ];
+  }
+
+  // Public seam: buyers can call ThemeRender.all() after swapping data.
+  window.ThemeRender = { all: renderAll, toRows: toRows, csvCell: csvCell };
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('[data-theme-toggle]');
+    if (!button) return;
+
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(next);
+    if (window.ThemeStorage) {
+      window.ThemeStorage.set('theme-mode', next);
+    } else {
+      try { localStorage.setItem('theme-mode', next); } catch (error) {}
+    }
+    renderAll();
+  });
+
+  // Read-only demo: forms never submit, actions just say so.
+  function demoToast() {
+    if (window.KTToast) {
+      window.KTToast.show({ message: 'Demo mode, nothing was saved.', variant: 'primary', position: 'top-end' });
+    }
+  }
+
+  document.addEventListener('submit', function (event) {
+    if (!event.target.matches('[data-demo-form]')) return;
+    event.preventDefault();
+    demoToast();
+  });
+
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('[data-demo-action]')) demoToast();
+
+    var toggle = event.target.closest('[data-password-toggle]');
+    if (!toggle) return;
+    var field = document.querySelector(toggle.getAttribute('data-password-toggle'));
+    if (!field) return;
+    var show = field.type === 'password';
+    field.type = show ? 'text' : 'password';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    var icon = toggle.querySelector('i');
+    if (icon) icon.className = 'ti ' + (show ? 'ti-eye-off' : 'ti-eye');
+  });
+
+  // Card ⋮ menu actions (cardMenu macro in theme/views/macros/ui.njk).
+  function getPath(obj, path) {
+    return path.split('.').reduce(function (o, key) { return o == null ? o : o[key]; }, obj);
+  }
+
+  // Rows from an array of objects (primitive fields only) or an ApexCharts { categories, series }.
+  function toRows(value) {
+    if (value && value.categories && value.series) {
+      var header = ['label'].concat(value.series.map(function (s) { return s.name; }));
+      return [header].concat(value.categories.map(function (label, i) {
+        return [label].concat(value.series.map(function (s) { return s.data[i]; }));
+      }));
+    }
+    if (!Array.isArray(value) || !value.length) return [];
+    var UI_ONLY = ['icon', 'tone']; // styling fields, meaningless in a spreadsheet
+    var keys = Object.keys(value[0]).filter(function (k) {
+      return UI_ONLY.indexOf(k) === -1 && ['string', 'number', 'boolean'].indexOf(typeof value[0][k]) !== -1;
+    });
+    return [keys].concat(value.map(function (row) { return keys.map(function (k) { return row[k]; }); }));
+  }
+
+  function csvCell(v) {
+    var text = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(text)) text = "'" + text; // stop spreadsheets running it as a formula
+    return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function downloadCsv(name, rows) {
+    var csv = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+    var url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = (name || 'export') + '.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function toast(message, variant, icon) {
+    if (!window.KTToast) return;
+    var opts = { message: message, variant: variant || 'primary', position: 'top-end' };
+    if (icon) opts.icon = '<i class="ti ti-' + icon + ' text-lg"></i>';
+    window.KTToast.show(opts);
+  }
+
+  document.addEventListener('click', function (event) {
+    var action = event.target.closest('[data-card-action]');
+    if (!action) return;
+    var kind = action.getAttribute('data-card-action');
+
+    if (kind === 'refresh') {
+      var card = action.closest('.kt-card');
+      if (card) {
+        card.classList.add('animate-pulse');
+        setTimeout(function () {
+          card.classList.remove('animate-pulse');
+          renderAll();
+          toast('Up to date.', 'success');
+        }, 700);
+      }
+    }
+
+    if (kind === 'csv') {
+      var rows = toRows(getPath(window.ThemeData || {}, action.getAttribute('data-csv')));
+      if (rows.length) downloadCsv(action.getAttribute('data-csv-name'), rows);
+      else toast('Nothing to export.', 'warning');
+    }
+  });
+
+  // Live character counter: <textarea data-char-count id="x"> + <span data-char-count-for="x">
+  document.addEventListener('input', function (event) {
+    if (!event.target.matches('[data-char-count]')) return;
+    var counter = document.querySelector('[data-char-count-for="' + event.target.id + '"]');
+    if (counter) counter.textContent = event.target.value.length;
+  });
+
+  // Auto-size textarea + characters-left ring (ported from ~/Sites/store limitedTextarea, no Alpine):
+  // <textarea id="x" class="kt-textarea auto-size" data-autosize maxlength="300"> grows with its text;
+  // <span class="char-ring" data-char-ring-for="x"> fills up, then turns red and shows what is left (last 50).
+  var RING_C = 50.27; // 2πr, r = 8
+  function syncTextarea(ta) {
+    if (ta.hasAttribute('data-autosize')) {
+      ta.style.height = 'auto';
+      ta.style.height = (ta.scrollHeight + 2) + 'px';
+    }
+    var ring = ta.id && document.querySelector('[data-char-ring-for="' + ta.id + '"]');
+    var max = Number(ta.getAttribute('maxlength')) || 0;
+    if (!ring || !max) return;
+    var left = max - ta.value.length;
+    var near = left <= Math.min(50, Math.round(max * 0.2));
+    ring.classList.toggle('is-near', near);
+    ring.title = left + ' characters left';
+    var bar = ring.querySelector('[data-char-ring-bar]');
+    if (bar) bar.setAttribute('stroke-dasharray', (Math.min(ta.value.length / max, 1) * RING_C).toFixed(2) + ' ' + RING_C);
+    var text = ring.querySelector('[data-char-ring-left]');
+    if (text) text.textContent = near ? left : '';
+  }
+  function syncAllTextareas() {
+    document.querySelectorAll('textarea[data-autosize], textarea[id]').forEach(function (ta) {
+      if (ta.hasAttribute('data-autosize') || document.querySelector('[data-char-ring-for="' + ta.id + '"]')) syncTextarea(ta);
+    });
+  }
+  document.addEventListener('input', function (event) {
+    if (event.target.matches && event.target.matches('textarea')) syncTextarea(event.target);
+  });
+  // form.reset() doesn't fire input: measure again once the values are back.
+  document.addEventListener('reset', function () { setTimeout(syncAllTextareas, 0); });
+  var resizeFrame;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(syncAllTextareas); // narrower box = more lines
+  });
+  syncAllTextareas();
+
+  // Docs code example toggle + copy button (pages/typography.njk).
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+    ta.remove();
+    return Promise.resolve();
+  }
+
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest('[data-code-toggle]');
+    if (toggle) {
+      var panel = document.querySelector(toggle.getAttribute('data-code-toggle'));
+      if (!panel) return;
+      var open = panel.classList.toggle('hidden') === false;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.classList.toggle('text-primary', open);
+      return;
+    }
+
+    var copyBtn = event.target.closest('[data-code-copy]');
+    if (!copyBtn) return;
+    var block = copyBtn.closest('.code-block');
+    var codeEl = block && block.querySelector('pre code');
+    if (!codeEl) return;
+    copyText(codeEl.textContent).then(function () {
+      var label = copyBtn.querySelector('span');
+      var icon = copyBtn.querySelector('i');
+      copyBtn.classList.add('is-copied');
+      if (label) label.textContent = 'Copied';
+      if (icon) icon.className = 'ti ti-check text-xs';
+      toast('Code copied to clipboard.', 'success');
+      setTimeout(function () {
+        copyBtn.classList.remove('is-copied');
+        if (label) label.textContent = 'Copy';
+        if (icon) icon.className = 'ti ti-copy text-xs';
+      }, 1600);
+    });
+  });
+
+  // UI Elements page: live KTToast demo triggers & dismissible alerts.
+  document.addEventListener('click', function (event) {
+    var toastBtn = event.target.closest('[data-toast-demo]');
+    if (toastBtn) {
+      toast(
+        toastBtn.getAttribute('data-toast-message') || 'Notification triggered.',
+        toastBtn.getAttribute('data-toast-variant') || 'primary',
+        toastBtn.getAttribute('data-toast-icon') || ''
+      );
+      return;
+    }
+
+    var dismissBtn = event.target.closest('[data-dismiss-alert]');
+    if (dismissBtn) {
+      var alertEl = dismissBtn.closest('[data-alert-item]');
+      if (alertEl) alertEl.classList.add('hidden');
+      var resetBtn = document.querySelector('[data-reset-alerts]');
+      if (resetBtn) resetBtn.classList.remove('hidden');
+      return;
+    }
+
+    var reset = event.target.closest('[data-reset-alerts]');
+    if (reset) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-alert-item]'), function (el) {
+        el.classList.remove('hidden');
+      });
+      reset.classList.add('hidden');
+      return;
+    }
+
+    // Containers page: live width switcher for #content and [data-header]
+    var modeBtn = event.target.closest('[data-container-mode]');
+    if (modeBtn) {
+      var mode = modeBtn.getAttribute('data-container-mode');
+      var widths = {
+        fixed: '1440px',
+        compact: '1140px',
+        narrow: '960px',
+        fluid: '100%',
+      };
+      var maxW = widths[mode] || '1440px';
+      var targets = [document.getElementById('content'), document.querySelector('[data-header]')];
+      targets.forEach(function (el) {
+        if (el) el.style.maxWidth = maxW;
+      });
+      var label = document.querySelector('[data-container-current]');
+      if (label) label.textContent = mode === 'fluid' ? '100% (Fluid)' : maxW;
+      return;
+    }
+
+    // Cards page: toggle between skeleton placeholders and loaded cards
+    var skelBtn = event.target.closest('[data-skeleton-toggle]');
+    if (skelBtn) {
+      var scope = document.querySelector(skelBtn.getAttribute('data-skeleton-toggle'));
+      if (!scope) return;
+      var showingLoaded = skelBtn.getAttribute('data-loaded') === 'true';
+      var nextLoaded = !showingLoaded;
+      skelBtn.setAttribute('data-loaded', nextLoaded ? 'true' : 'false');
+      Array.prototype.forEach.call(scope.querySelectorAll('[data-skeleton-state="loading"]'), function (el) {
+        el.classList.toggle('hidden', nextLoaded);
+      });
+      Array.prototype.forEach.call(scope.querySelectorAll('[data-skeleton-state="loaded"]'), function (el) {
+        el.classList.toggle('hidden', !nextLoaded);
+      });
+      var text = skelBtn.querySelector('span');
+      if (text) text.textContent = nextLoaded ? 'Show Skeletons' : 'Preview Loaded';
+      return;
+    }
+
+    // Interactive click-to-load spinning button: <button data-btn-loading="Saving…">
+    var loadBtn = event.target.closest('[data-btn-loading]');
+    if (loadBtn && !loadBtn.disabled) {
+      var origHtml = loadBtn.innerHTML;
+      var msg = loadBtn.getAttribute('data-btn-loading') || 'Loading…';
+      loadBtn.disabled = true;
+      loadBtn.innerHTML = '<i class="ti ti-loader-2 text-base animate-spin"></i><span>' + msg + '</span>';
+      setTimeout(function () {
+        loadBtn.innerHTML = origHtml;
+        loadBtn.disabled = false;
+        toast('Saved successfully (demo).', 'success', 'circle-check');
+      }, 1200);
+      return;
+    }
+
+    // Clipboard copy input: <button data-copy-target="#input-id">
+    var copyTargetBtn = event.target.closest('[data-copy-target]');
+    if (copyTargetBtn) {
+      var src = document.querySelector(copyTargetBtn.getAttribute('data-copy-target'));
+      if (!src) return;
+      copyText(src.value || src.textContent).then(function () {
+        var label = copyTargetBtn.querySelector('span');
+        var icon = copyTargetBtn.querySelector('i');
+        if (label) label.textContent = 'Copied';
+        if (icon) icon.className = 'ti ti-check text-base text-success';
+        toast('Copied to clipboard.', 'success', 'check');
+        setTimeout(function () {
+          if (label) label.textContent = 'Copy';
+          if (icon) icon.className = 'ti ti-copy text-base';
+        }, 1500);
+      });
+      return;
+    }
+
+    // Interactive stepper demo: [data-stepper-demo]
+    var stepNext = event.target.closest('[data-step-next]');
+    var stepPrev = event.target.closest('[data-step-prev]');
+    if (stepNext || stepPrev) {
+      var root = (stepNext || stepPrev).closest('[data-stepper-demo]');
+      if (!root) return;
+      var cur = parseInt(root.getAttribute('data-stepper-demo'), 10) || 1;
+      var next = Math.max(1, Math.min(4, cur + (stepNext ? 1 : -1)));
+      root.setAttribute('data-stepper-demo', String(next));
+      var numEl = root.querySelector('[data-step-num]');
+      if (numEl) numEl.textContent = String(next);
+      Array.prototype.forEach.call(root.querySelectorAll('[data-step-item]'), function (item) {
+        var n = parseInt(item.getAttribute('data-step-item'), 10);
+        var dot = item.querySelector('[data-step-dot]');
+        if (!dot) return;
+        if (n < next) {
+          dot.className = 'flex size-8 items-center justify-center rounded-full text-xs font-semibold transition-colors bg-success text-white';
+          dot.innerHTML = '<i class="ti ti-check text-sm"></i>';
+        } else if (n === next) {
+          dot.className = 'flex size-8 items-center justify-center rounded-full text-xs font-semibold transition-colors bg-primary text-white ring-4 ring-primary/20';
+          dot.textContent = String(n);
+        } else {
+          dot.className = 'flex size-8 items-center justify-center rounded-full text-xs font-semibold transition-colors bg-muted text-muted-foreground';
+          dot.textContent = String(n);
+        }
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-step-pane]'), function (pane) {
+        pane.classList.toggle('hidden', parseInt(pane.getAttribute('data-step-pane'), 10) !== next);
+      });
+    }
+  });
+
+  // --- Global Shell Extras: Workspace Switcher, Activity Log, Scroll-to-Top, BlockUI, KZDialog, Wizards ---
+  document.addEventListener('click', function (event) {
+    // 1. Workspace / Tenant Switcher
+    var wsOpt = event.target.closest('[data-ws-option]');
+    if (wsOpt) {
+      var wrap = wsOpt.closest('[data-workspace-switcher]');
+      if (wrap) {
+        var name = wsOpt.getAttribute('data-ws-option');
+        var letter = wsOpt.getAttribute('data-ws-opt-letter') || name.charAt(0);
+        var plan = wsOpt.getAttribute('data-ws-opt-plan') || 'Pro';
+        var elN = wrap.querySelector('[data-ws-name]');
+        var elL = wrap.querySelector('[data-ws-letter]');
+        var elP = wrap.querySelector('[data-ws-plan]');
+        if (elN) elN.textContent = name;
+        if (elL) elL.textContent = letter;
+        if (elP) elP.textContent = plan;
+        wrap.querySelectorAll('[data-ws-option]').forEach(function (btn) {
+          var ck = btn.querySelector('[data-ws-check]');
+          if (ck) ck.classList.toggle('hidden', btn !== wsOpt);
+        });
+        if (window.KTToast && window.KTToast.show) {
+          window.KTToast.show({ message: 'Switched workspace to ' + name + '.', variant: 'primary', icon: '<i class="ti ti-building"></i>' });
+        }
+      }
+      return;
+    }
+
+    // 2. Activity Log filter pills
+    var actBtn = event.target.closest('[data-activity-cat]');
+    if (actBtn) {
+      var cat = actBtn.getAttribute('data-activity-cat');
+      var drawer = actBtn.closest('#activity_drawer');
+      if (drawer) {
+        drawer.querySelectorAll('[data-activity-cat]').forEach(function (b) {
+          var on = b === actBtn;
+          b.classList.toggle('kt-btn-primary', on);
+          b.classList.toggle('kt-btn-outline', !on);
+        });
+        drawer.querySelectorAll('[data-activity-item]').forEach(function (li) {
+          li.classList.toggle('hidden', cat !== 'all' && li.getAttribute('data-activity-item') !== cat);
+        });
+      }
+      return;
+    }
+
+    // 3. Scroll-to-top
+    if (event.target.closest('[data-scroll-top]')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 4. Print page helper
+    if (event.target.closest('[data-print-page]')) {
+      window.print();
+      return;
+    }
+
+    // 5. BlockUI container overlay
+    var blockBtn = event.target.closest('[data-block-target]');
+    if (blockBtn) {
+      var host = document.querySelector(blockBtn.getAttribute('data-block-target'));
+      if (host && !host.querySelector('.block-ui-overlay')) {
+        host.classList.add('block-ui-host');
+        var overlay = document.createElement('div');
+        overlay.className = 'block-ui-overlay';
+        overlay.innerHTML = '<span class="kz-spinner text-primary" style="width:1.75rem;height:1.75rem;border-width:3px"></span><span class="text-xs font-semibold text-heading">' + (blockBtn.getAttribute('data-block-message') || 'Loading data…') + '</span>';
+        host.appendChild(overlay);
+        setTimeout(function () {
+          overlay.remove();
+          if (window.KTToast && window.KTToast.show) {
+            window.KTToast.show({ message: 'Container refreshed.', variant: 'success', icon: '<i class="ti ti-check"></i>' });
+          }
+        }, 1600);
+      }
+      return;
+    }
+
+    // 6. Button loading spinner
+    var loadBtn = event.target.closest('[data-btn-loading]');
+    if (loadBtn && !loadBtn.disabled) {
+      var orig = loadBtn.innerHTML;
+      var msg = loadBtn.getAttribute('data-btn-loading') || 'Working…';
+      loadBtn.disabled = true;
+      loadBtn.innerHTML = '<span class="kz-spinner"></span><span>' + msg + '</span>';
+      setTimeout(function () {
+        loadBtn.disabled = false;
+        loadBtn.innerHTML = orig;
+        if (window.KTToast && window.KTToast.show) {
+          window.KTToast.show({ message: loadBtn.getAttribute('data-btn-done') || 'Action completed.', variant: 'success', icon: '<i class="ti ti-check"></i>' });
+        }
+      }, 1500);
+      return;
+    }
+
+    // 7. Declarative Rich Confirm Dialog trigger
+    var dlgBtn = event.target.closest('[data-kz-dialog]');
+    if (dlgBtn && window.KZDialog) {
+      window.KZDialog.fire({
+        title: dlgBtn.getAttribute('data-dialog-title') || 'Confirm action',
+        text: dlgBtn.getAttribute('data-dialog-text') || 'Are you sure you want to proceed?',
+        tone: dlgBtn.getAttribute('data-dialog-tone') || 'primary',
+        icon: dlgBtn.getAttribute('data-dialog-icon') || 'help',
+        confirmText: dlgBtn.getAttribute('data-dialog-confirm') || 'Confirm',
+        showCancel: dlgBtn.getAttribute('data-dialog-cancel') !== 'false',
+        doneMessage: dlgBtn.getAttribute('data-dialog-done') || 'Action confirmed.',
+      });
+      return;
+    }
+
+    // 8. Multi-step Wizard modal navigation
+    var wizBtn = event.target.closest('[data-wizard-next], [data-wizard-prev], [data-wizard-finish]');
+    if (wizBtn) {
+      var wiz = wizBtn.closest('[data-wizard]');
+      if (!wiz) return;
+      var panes = Array.prototype.slice.call(wiz.querySelectorAll('[data-wizard-pane]'));
+      var total = panes.length;
+      var cur = parseInt(wiz.getAttribute('data-wizard-step') || '1', 10);
+      if (wizBtn.hasAttribute('data-wizard-finish')) {
+        var modal = wiz.closest('.kt-modal');
+        if (modal && window.KTModal) {
+          var inst = window.KTModal.getInstance(modal);
+          if (inst && inst.hide) inst.hide();
+        }
+        cur = 1;
+        if (window.KTToast && window.KTToast.show) {
+          window.KTToast.show({ message: 'Project created successfully (demo).', variant: 'success', icon: '<i class="ti ti-rocket"></i>' });
+        }
+      } else {
+        cur = wizBtn.hasAttribute('data-wizard-next') ? Math.min(total, cur + 1) : Math.max(1, cur - 1);
+      }
+      wiz.setAttribute('data-wizard-step', String(cur));
+      panes.forEach(function (p) { p.classList.toggle('hidden', parseInt(p.getAttribute('data-wizard-pane'), 10) !== cur); });
+      wiz.querySelectorAll('[data-wizard-dot]').forEach(function (dot) {
+        var n = parseInt(dot.getAttribute('data-wizard-dot'), 10);
+        if (n < cur) {
+          dot.className = 'size-7 rounded-full flex items-center justify-center text-xs font-semibold tone-success tone-solid';
+          dot.innerHTML = '<i class="ti ti-check text-xs"></i>';
+        } else if (n === cur) {
+          dot.className = 'size-7 rounded-full flex items-center justify-center text-xs font-semibold bg-primary text-primary-foreground ring-4 ring-primary/20';
+          dot.textContent = String(n);
+        } else {
+          dot.className = 'size-7 rounded-full flex items-center justify-center text-xs font-semibold bg-muted text-muted-foreground';
+          dot.textContent = String(n);
+        }
+      });
+      var prevB = wiz.querySelector('[data-wizard-prev]');
+      var nextB = wiz.querySelector('[data-wizard-next]');
+      var finB = wiz.querySelector('[data-wizard-finish]');
+      if (prevB) prevB.classList.toggle('hidden', cur === 1);
+      if (nextB) nextB.classList.toggle('hidden', cur === total);
+      if (finB) finB.classList.toggle('hidden', cur !== total);
+      return;
+    }
+  });
+
+  // Users Picker modal live search
+  document.addEventListener('input', function (event) {
+    var upInput = event.target.closest('[data-users-picker-search]');
+    if (!upInput) return;
+    var modal = upInput.closest('[data-users-picker]');
+    if (!modal) return;
+    var q = upInput.value.trim().toLowerCase();
+    modal.querySelectorAll('[data-picker-user]').forEach(function (row) {
+      var hay = (row.getAttribute('data-picker-user') || '').toLowerCase();
+      row.classList.toggle('hidden', !!q && hay.indexOf(q) === -1);
+    });
+  });
+
+  // Scroll-to-top visibility listener
+  window.addEventListener('scroll', function () {
+    var btn = document.querySelector('[data-scroll-top]');
+    if (btn) btn.classList.toggle('is-visible', window.scrollY > 260);
+  }, { passive: true });
+
+  // Global SweetAlert2-style Dialog API
+  window.KZDialog = {
+    fire: function (opts) {
+      var modal = document.getElementById('kz_confirm_dialog');
+      if (!modal) return;
+      opts = opts || {};
+      var tone = opts.tone || 'primary';
+      var icon = opts.icon || 'help';
+      var iconWrap = modal.querySelector('[data-kzd-icon]');
+      var titleEl = modal.querySelector('[data-kzd-title]');
+      var textEl = modal.querySelector('[data-kzd-text]');
+      var cancelBtn = modal.querySelector('[data-kzd-cancel]');
+      var confirmBtn = modal.querySelector('[data-kzd-confirm]');
+      if (iconWrap) {
+        iconWrap.className = 'mx-auto mb-4 size-14 rounded-full icon-box-' + tone + ' text-3xl flex items-center justify-center';
+        iconWrap.innerHTML = '<i class="ti ti-' + icon + '"></i>';
+      }
+      if (titleEl) titleEl.textContent = opts.title || 'Are you sure?';
+      if (textEl) textEl.textContent = opts.text || '';
+      if (cancelBtn) {
+        cancelBtn.textContent = opts.cancelText || 'Cancel';
+        cancelBtn.classList.toggle('hidden', opts.showCancel === false);
+      }
+      if (confirmBtn) {
+        confirmBtn.textContent = opts.confirmText || 'Confirm';
+        confirmBtn.className = 'kt-btn ' + (tone === 'danger' ? 'kt-btn-destructive' : 'kt-btn-primary');
+        confirmBtn.onclick = function () {
+          if (window.KTModal) {
+            var inst = window.KTModal.getInstance(modal);
+            if (inst && inst.hide) inst.hide();
+          }
+          if (typeof opts.onConfirm === 'function') opts.onConfirm();
+          else if (opts.doneMessage && window.KTToast && window.KTToast.show) {
+            window.KTToast.show({ message: opts.doneMessage, variant: tone === 'danger' ? 'warning' : 'success', icon: '<i class="ti ti-check"></i>' });
+          }
+        };
+      }
+      if (window.KTModal) {
+        var inst = window.KTModal.getInstance(modal) || (window.KTModal.getOrCreateInstance && window.KTModal.getOrCreateInstance(modal));
+        if (inst && inst.show) inst.show();
+      }
+    },
+  };
+
+  function init() {
+    if (!window.ThemeData) {
+      console.warn('[theme] window.ThemeData is missing — did js/theme-data.js load?');
+    }
+    renderAll();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
