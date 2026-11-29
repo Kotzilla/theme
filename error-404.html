@@ -3,33 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 Not Found | Kotzilla</title>
+  <title>404 Not Found | Kova</title>
   <meta name="description" content="The page you are looking for could not be found.">
-<meta name="keywords" content="404 Not Found, Kotzilla, admin dashboard, tailwind css 4, multipurpose theme, html template">  <meta name="robots" content="noindex, nofollow">
-  <meta name="author" content="Kotzilla">
+<meta name="keywords" content="404 Not Found, Kova, tailwind css 4 template, admin dashboard, html theme, no jquery">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Kova">
   <meta name="theme-color" content="#8C57FF">
-  
+<link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt">
+
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Kotzilla">
-  <meta property="og:title" content="404 Not Found | Kotzilla">
+  <meta property="og:site_name" content="Kova">
+  <meta property="og:title" content="404 Not Found | Kova">
   <meta property="og:description" content="The page you are looking for could not be found.">
-<meta property="og:image" content="assets/media/app/logo.jpeg">  
+<meta property="og:image" content="assets/media/app/logo.jpeg">
+
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="404 Not Found | Kotzilla">
+  <meta name="twitter:title" content="404 Not Found | Kova">
   <meta name="twitter:description" content="The page you are looking for could not be found.">
-<meta name="twitter:image" content="assets/media/app/logo.jpeg">  
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx097mz5">
+<meta name="twitter:image" content="assets/media/app/logo.jpeg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx1ihd6o">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx097mz5">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx097mz5">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx097mz5">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx1ihd6o">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx097mz5">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx097mz5">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx097mz5">
-  <script src="js/site-config.js?v=mx097mz5"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx1ihd6o">
+  <script src="js/site-config.js?v=mx1ihd6o"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -45,6 +49,12 @@
         } else {
           document.cookie = k + '=; path=/; max-age=0; SameSite=Lax';
           try { localStorage.removeItem(k); } catch (e) {}
+        }
+        if (k === 'theme-mode') {
+          var kt = v === 'system'
+            ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+            : (v || 'light');
+          try { localStorage.setItem('kt-theme', kt); } catch (e) {}
         }
       }
     };
@@ -63,6 +73,8 @@
         mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       document.documentElement.classList.add(mode);
+      // Keep KTUI's built-in KTThemeSwitch in sync so it never resets dark/preset mode on page load.
+      try { localStorage.setItem('kt-theme', mode); } catch (e) {}
       // Appearance presets (header cog), applied before paint too.
       // [attribute, storage key, cfg fallback]; allowed values from window.ThemeOptions.
       [
@@ -107,7 +119,7 @@
   <!-- Top Bar -->
   <header class="relative z-10 max-w-[1200px] w-full mx-auto flex items-center justify-between">
     <a href="index.html" class="inline-flex items-center gap-2.5">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-8 shrink-0" role="img" aria-label="Kotzilla">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-8 shrink-0" role="img" aria-label="Kova">
   <defs>
     <linearGradient id="k-stem-error" x1="132" y1="116" x2="206" y2="396" gradientUnits="userSpaceOnUse">
       <stop offset="0%" style="stop-color: var(--logo-dark)" />
@@ -142,7 +154,7 @@
   <path d="M 132 266 C 188 292 248 256 312 190 C 342 159 362 136 380 126 C 378 134 366 150 326 194 C 258 268 190 308 132 266 Z" fill="url(#k-hl-error)" />
 </svg>
 
-      <span class="text-base font-bold text-heading">Kotzilla</span>
+      <span class="text-base font-bold text-heading">Kova</span>
     </a>
     <div class="flex items-center gap-2">
       <a href="index.html" class="kt-btn kt-btn-xs kt-btn-ghost">Dashboard</a>
@@ -180,9 +192,9 @@
       <div class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2.5" data-i18n="err.popular">Popular Destinations</div>
       <div class="flex flex-wrap items-center justify-center gap-2">
         <a href="analytics.html" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-chart-pie text-sm text-primary"></i>Analytics</a>
-        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-briefcase text-sm text-primary"></i>Projects</a>
-        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-map-pin text-sm text-primary"></i>Maps</a>
-        <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-book text-sm text-primary"></i>Docs</a>
+        <a href="https://github.com/Kova/theme#kova-pro" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-briefcase text-sm text-primary"></i>Projects</a>
+        <a href="https://github.com/Kova/theme#kova-pro" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-map-pin text-sm text-primary"></i>Maps</a>
+        <a href="https://github.com/Kova/theme#kova-pro" class="kt-btn kt-btn-xs kt-btn-ghost"><i class="ti ti-book text-sm text-primary"></i>Docs</a>
       </div>
     </div>
   </div>
@@ -191,30 +203,30 @@
 
   <!-- Footer -->
   <footer class="relative z-10 max-w-[1200px] w-full mx-auto flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-    <span>&copy; 2026 Kotzilla</span>
+    <span>&copy; 2026 Kova</span>
     <div class="flex items-center gap-4">
       <a href="error-404.html" class="hover:text-primary">404</a>
       <a href="error-403.html" class="hover:text-primary">403</a>
       <a href="error-500.html" class="hover:text-primary">500</a>
-      <a href="https://github.com/Kotzilla/theme#kotzilla-pro" class="hover:text-primary">Maintenance</a>
+      <a href="https://github.com/Kova/theme#kova-pro" class="hover:text-primary">Maintenance</a>
     </div>
   </footer>
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx097mz5"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx097mz5"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx097mz5"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx097mz5"></script>
-  <script src="assets/js/layouts/header.js?v=mx097mz5"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx097mz5"></script>
-  <script src="js/demo.js?v=mx097mz5"></script>
-  <script src="js/i18n.js?v=mx097mz5"></script>
-  <script src="js/theme-settings.js?v=mx097mz5"></script>
-  <script src="js/search.js?v=mx097mz5"></script>
-  <script src="js/notifications.js?v=mx097mz5"></script>
-  <script src="js/chat-dock.js?v=mx097mz5"></script>
-  <script src="js/ai-assistant.js?v=mx097mz5"></script>
-<script src="js/auth.js?v=mx097mz5"></script>
+  <script src="js/theme-data.js?v=mx1ihd6o"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx1ihd6o"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx1ihd6o"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx1ihd6o"></script>
+  <script src="assets/js/layouts/header.js?v=mx1ihd6o"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx1ihd6o"></script>
+  <script src="js/demo.js?v=mx1ihd6o"></script>
+  <script src="js/i18n.js?v=mx1ihd6o"></script>
+  <script src="js/theme-settings.js?v=mx1ihd6o"></script>
+  <script src="js/search.js?v=mx1ihd6o"></script>
+  <script src="js/notifications.js?v=mx1ihd6o"></script>
+  <script src="js/chat-dock.js?v=mx1ihd6o"></script>
+  <script src="js/ai-assistant.js?v=mx1ihd6o"></script>
+<script src="js/auth.js?v=mx1ihd6o"></script>
 </body>
 </html>

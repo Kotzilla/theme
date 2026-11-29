@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'kotzilla-chat-dock-v1';
+  var STORAGE_KEY = 'kova-chat-dock-v1';
   var MAX_VISIBLE_BUBBLES = 4;
 
   function escapeHtml(str) {

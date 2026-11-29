@@ -16,7 +16,7 @@
     var input = root.querySelector('[data-ai-input]');
     var form = root.querySelector('[data-ai-form]');
     var suggestBox = root.querySelector('[data-ai-suggest]');
-    var name = root.getAttribute('data-ai-name') || 'Kotzilla';
+    var name = root.getAttribute('data-ai-name') || 'Kova';
 
     var IDLE = ['Online', 'Hallucinating…', 'Thinking…', 'Consulting the rubber duck…', 'Reticulating splines…',
       'Reading your dashboard…', 'Counting tokens…', 'Pretending to be busy…'];

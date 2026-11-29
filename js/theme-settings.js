@@ -52,6 +52,7 @@
         : (value || 'light');
       root.classList.remove('light', 'dark');
       root.classList.add(resolved);
+      try { localStorage.setItem('kt-theme', resolved); } catch (e) {}
     } else if (name === 'dir') {
       root.setAttribute('dir', value || 'ltr');
     } else if (name === 'lang') {

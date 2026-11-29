@@ -31,7 +31,7 @@
       "kind": "channel",
       "name": "design-system",
       "topic": "Tokens, KTUI skins, dark mode & component QA",
-      "lastMsg": "Shared 3 UI preview shots",
+      "lastMsg": "Oktoberfest team outing photos",
       "lastTime": "14:24",
       "unread": 2,
       "messages": [
@@ -61,19 +61,19 @@
           "initials": "DH",
           "tone": "neutral",
           "time": "14:24",
-          "text": "Shared 3 UI preview shots — click any photo to open the Lightbox:",
+          "text": "Photos from our Oktoberfest team outing — click any photo to open the Lightbox:",
           "images": [
             {
               "url": "assets/media/app/placeholder-image-512.jpeg",
-              "title": "Dashboard Light Mode Preview"
-            },
-            {
-              "url": "assets/media/app/placeholder-user-512.jpeg",
-              "title": "Profile Avatar Crop"
+              "title": "A round of Maß at the beer hall"
             },
             {
               "url": "assets/media/app/placeholder-image-512.jpeg",
-              "title": "Analytics 3-Col Row"
+              "title": "Craft beer in the old town"
+            },
+            {
+              "url": "assets/media/app/placeholder-image-512.jpeg",
+              "title": "The Wiesn fairground towers"
             }
           ]
         }

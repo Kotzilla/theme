@@ -48,7 +48,7 @@
         "progress": 57
       },
       {
-        "name": "Kotzilla Kitchen",
+        "name": "Kova Kitchen",
         "sub": "Online Ordering & Dine-In",
         "icon": "tools-kitchen-2",
         "tone": "success",
@@ -56,7 +56,7 @@
         "progress": 82
       },
       {
-        "name": "Kotzilla Daily",
+        "name": "Kova Daily",
         "sub": "Editorial Subscriptions",
         "icon": "news",
         "tone": "info",

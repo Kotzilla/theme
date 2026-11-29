@@ -1,0 +1,90 @@
+# Kova
+
+> Kova is a commercial multipurpose Tailwind CSS 4 & KTUI web theme (9 static HTML pages, zero jQuery) with 6 complete frontends (Admin Dashboard, E-Commerce Storefront, Online Newspaper, Restaurant & Kitchen Suite, Personal Blog, and Developer Portfolio), 10 languages with automatic RTL, 13 full-palette theme presets, and Laravel, Livewire, React, Vue, and Next.js starter kits.
+
+## Key Pages
+- [Admin Dashboard](index.html): Analytics, KPIs, CRM, Invoices, Helpdesk, Inbox, Kanban, Maps, Calendar, and UI kit.
+- [All Live Demos](demos.html): Overview of every frontend included in the bundle.
+- [SaaS Landing](landing.html): Product showcase, features, and live demo previews.
+- [Pricing & Licences](pricing.html): One-time licences from $0 (MIT Lite) to $399 (Enterprise).
+- [Hardware Storefront](shop.html): Full e-commerce storefront with filters, cart, checkout, and custom keyboard builder.
+- [Online Newspaper](news.html): Editorial magazine with categories, long-form articles, and CMS posts table.
+- [Restaurant & Online Ordering](resto.html): Bistro site, dish modifiers, checkout, table booking, and Kitchen Display System (KDS).
+- [Personal Blog](blog.html): Quiet ink-and-paper personal blog with topic filters, reading progress, bookmarks, archive, and About/Now page.
+- [Developer Portfolio](portfolio.html): Terminal-style developer portfolio with theme-switcher support, contribution heatmap, and writing feed.
+- [Documentation](docs.html): Setup guide for Tailwind CSS 4, theme presets, i18n, and starter kits.
+
+## Pricing (One-Time Payment, No Subscription)
+- **Lite** ($0, free forever): The admin shell and core pages to start a project today.
+- **Solo** ($49, one-time · 1 developer): Everything in the theme for a freelancer or a single product.
+- **Team** ($149, one-time · up to 5 developers): For agencies and product teams sharing one codebase.
+- **Enterprise** ($399, one-time · unlimited developers): For SaaS products and items you sell to your own customers.
+
+## Why Developers & Agencies Choose Kova
+- **100+ ready pages**: Dashboards, apps, forms, tables, auth, maps and more: static HTML you can open straight from the folder.
+- **One cog, many looks**: 11 primary colours, 13 full presets, dark mode, 5 sidebar styles and 3 header layouts, saved per visitor.
+- **10 languages + RTL**: Thai, Japanese, Korean, Chinese, Hindi, Arabic and more, with per-script fonts loaded only when needed.
+- **Tailwind CSS 4 + KTUI**: Utility-first styling with MIT components. No jQuery, no framework lock-in.
+- **5 demos in one**: Admin, hardware storefront, newspaper, restaurant with ordering, and live race trackers.
+- **Readable by design**: Every status colour passes 4.5:1 contrast, keyboard-friendly menus, reduced-motion support.
+
+## Recent Blog Essays
+- [Building a Personal Site That Still Works in Ten Years](blog-post-small-web-that-lasts.html) (November 24, 2026): Why I moved my writing back to plain HTML, CSS custom properties, and a single folder of text files I actually own.
+- [Typography Choices That Make Long Essays Effortless to Read](blog-post-typography-for-quiet-reading.html) (November 11, 2026): Measure, line-height, and why a calm 68-character column beats clever visual flourishes every single time.
+- [Early Fog on the Chiang Dao Ridge](blog-post-ridge-lines-chiang-dao.html) (October 28, 2026): Notes from a 28 km cool-season loop through limestone clouds, cedar scent, and a thermos of black coffee at dawn.
+- [The Quiet Habit of a Five-Line Daily Work Log](blog-post-notes-on-keeping-a-work-log.html) (October 9, 2026): How writing five plain sentences at the end of every workday replaced half my productivity apps.
+- [Designing a Dark Mode That Feels Like Evening Paper](blog-post-designing-dark-mode-with-restraint.html) (September 19, 2026): Moving away from pitch-black surfaces and neon borders toward calm slate tones and balanced accent ink.
+
+## Full Context
+- [Extended AI reference (llms-full.txt)](llms-full.txt)
+
+## Frequently Asked Questions
+### Is it a subscription?
+No. Every plan is a one-time payment. Solo and Team include a year of updates; you keep using your version after that.
+
+### What can I build with Solo?
+Your own projects and projects for clients, by one developer. Products you sell to end users (SaaS, templates) need Enterprise.
+
+### What is in Lite?
+The admin shell, dashboard, analytics, tables, basic forms, typography, auth and error pages under the MIT licence. Pro pages show a Pro badge with a link to the live demo.
+
+### Do I need Node.js?
+No. Each kit is plain HTML you can drag into a folder. Node is only needed if you want to rebuild from the Tailwind and Nunjucks source.
+
+### Do maps work out of the box?
+Yes — all map pages use open-source MapLibre GL JS (BSD-3-Clause) with free OpenFreeMap vector tiles and no API key required.
+
+### Can I upgrade later?
+Yes. Pay the difference between your plan and the next one.
+
+## Plan Feature Details
+### Lite — $0 (free forever)
+- Admin shell, light / dark
+- Dashboard + analytics
+- Tables, basic forms, typography
+- Auth + error pages
+- Community support (GitHub)
+
+### Solo — $49 (one-time · 1 developer)
+- All 100+ pages and 5 demos
+- Header cog: 11 colours, 13 presets, layouts
+- 10 languages + RTL
+- Tailwind + Nunjucks source
+- Own and client projects
+- 1 year of updates
+- Email support
+
+### Team — $149 (one-time · up to 5 developers)
+- Everything in Solo
+- Up to 5 developers
+- Shared licence for your team
+- 1 year of updates
+- Priority support
+
+### Enterprise — $399 (one-time · unlimited developers)
+- Everything in Team
+- Unlimited developers
+- SaaS / products sold to end users
+- Lifetime updates
+- Priority support + extras
+

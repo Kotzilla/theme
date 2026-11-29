@@ -8,10 +8,41 @@
       "title": "Overview",
       "items": [
         {
-          "key": "dashboard",
+          "key": "dashboard-group",
           "title": "Dashboard",
-          "url": "index.html",
-          "icon": "home"
+          "icon": "home",
+          "children": [
+            {
+              "key": "dashboard",
+              "title": "Overview",
+              "url": "index.html"
+            },
+            {
+              "key": "dashboard-ecommerce",
+              "title": "E-Commerce",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "dashboard-saas",
+              "title": "SaaS & MRR",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "dashboard-crm",
+              "title": "CRM & Sales",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "dashboard-ops",
+              "title": "Operations",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": false
         },
         {
           "key": "analytics",
@@ -22,14 +53,14 @@
         {
           "key": "reports",
           "title": "Reports",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "file-text",
           "pro": true
         },
         {
           "key": "trading",
           "title": "BTC Trading",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "currency-bitcoin",
           "pro": true
         }
@@ -41,28 +72,28 @@
         {
           "key": "demos",
           "title": "All Demos",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "apps",
           "pro": true
         },
         {
           "key": "landing",
           "title": "SaaS Landing",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "rocket",
           "pro": true
         },
         {
           "key": "pricing",
           "title": "Pricing",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "discount-check",
           "pro": true
         },
         {
           "key": "portfolio",
           "title": "Dev Portfolio",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "user-code",
           "pro": true
         },
@@ -74,37 +105,37 @@
             {
               "key": "shop",
               "title": "Shop Home",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-product",
               "title": "Product Page",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-cart",
               "title": "Cart",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-checkout",
               "title": "Checkout",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-builder",
               "title": "Build a Board",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-account",
               "title": "Customer Account",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -118,19 +149,19 @@
             {
               "key": "news",
               "title": "Front Page",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "news-article",
               "title": "Article",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "news-category",
               "title": "Section",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -144,31 +175,63 @@
             {
               "key": "resto",
               "title": "Home",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-menu",
               "title": "Menu & Ordering",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-checkout",
               "title": "Checkout",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-order",
               "title": "Order Status",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-reserve",
               "title": "Book a Table",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": true
+        },
+        {
+          "key": "blog-group",
+          "title": "Personal Blog",
+          "icon": "notebook",
+          "children": [
+            {
+              "key": "blog",
+              "title": "Blog Home",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "blog-post",
+              "title": "Essay",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "blog-archive",
+              "title": "Archive",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "blog-about",
+              "title": "About & Now",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -187,13 +250,13 @@
             {
               "key": "orders",
               "title": "Orders",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "products",
               "title": "Products Catalog",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -207,55 +270,55 @@
             {
               "key": "ra-dashboard",
               "title": "Overview",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-orders",
               "title": "Live Orders",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-kitchen",
               "title": "Kitchen Display",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-menu",
               "title": "Menu & Dishes",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-modifiers",
               "title": "Modifiers",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-bookings",
               "title": "Reservations",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-hours",
               "title": "Opening Hours",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-holidays",
               "title": "Holidays",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-promotions",
               "title": "Promotions",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -269,25 +332,91 @@
             {
               "key": "projects",
               "title": "All Projects",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "project-detail",
               "title": "Project Info",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "project-timeline",
               "title": "Timeline",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "kanban",
               "title": "Kanban Board",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": true
+        },
+        {
+          "key": "invoice-group",
+          "title": "Invoices",
+          "icon": "file-invoice",
+          "children": [
+            {
+              "key": "invoices",
+              "title": "Invoice List",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "invoice",
+              "title": "Invoice Preview",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "invoice-builder",
+              "title": "Invoice Builder",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": true
+        },
+        {
+          "key": "crm-group",
+          "title": "CRM",
+          "icon": "address-book",
+          "children": [
+            {
+              "key": "crm-contacts",
+              "title": "Contacts",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "crm-deals",
+              "title": "Deals Pipeline",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": true
+        },
+        {
+          "key": "support-group",
+          "title": "Support",
+          "icon": "headset",
+          "children": [
+            {
+              "key": "inbox",
+              "title": "Email Inbox",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "helpdesk",
+              "title": "Helpdesk",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -296,7 +425,7 @@
         {
           "key": "posts",
           "title": "Posts",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "file-text",
           "pro": true
         }
@@ -314,31 +443,31 @@
             {
               "key": "users",
               "title": "Users List",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "user-detail",
               "title": "User Details",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "roles",
               "title": "Roles & RBAC",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "role-detail",
               "title": "Role Details",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "permissions",
               "title": "Permissions",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -347,7 +476,7 @@
         {
           "key": "chat",
           "title": "Chat",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "messages",
           "badge": "3",
           "pro": true
@@ -355,14 +484,14 @@
         {
           "key": "calendar",
           "title": "Calendar",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "calendar",
           "pro": true
         },
         {
           "key": "file-manager",
           "title": "File Manager",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "folder",
           "pro": true
         },
@@ -374,31 +503,31 @@
             {
               "key": "maps",
               "title": "Property Map",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "route-map",
               "title": "Trek Route",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "event-map",
               "title": "Oktoberfest Zones",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "race-map",
               "title": "24h Nordschleife Live",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "trail-live",
               "title": "Trail Race Live",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -417,55 +546,55 @@
             {
               "key": "ui-elements",
               "title": "UI Elements",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "colors",
               "title": "Colors",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "headers",
               "title": "Headers",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "cards",
               "title": "Cards",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "containers",
               "title": "Containers",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "symbols",
               "title": "Symbols",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "animations",
               "title": "Animations",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "timeline",
               "title": "Timeline",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "tree-view",
               "title": "Tree View",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -484,7 +613,7 @@
             {
               "key": "forms-advanced",
               "title": "Advanced",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -498,19 +627,25 @@
             {
               "key": "media-sliders",
               "title": "Media & Sliders",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "parallax",
               "title": "Parallax Effects",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "cookie-consent",
               "title": "Cookie Consent",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "intro-tour",
+              "title": "Guided Tour (Driver.js)",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -527,6 +662,20 @@
           "title": "Typography",
           "url": "typography.html",
           "icon": "article"
+        },
+        {
+          "key": "charts",
+          "title": "Charts",
+          "url": "https://github.com/Kova/theme#kova-pro",
+          "icon": "chart-area-line",
+          "pro": true
+        },
+        {
+          "key": "email-templates",
+          "title": "Email Templates",
+          "url": "https://github.com/Kova/theme#kova-pro",
+          "icon": "mail-opened",
+          "pro": true
         }
       ]
     },
@@ -541,25 +690,25 @@
             {
               "key": "profile",
               "title": "Profile Overview",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "settings",
               "title": "Settings & API Keys",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "security",
               "title": "Security & Sessions",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "billing",
               "title": "Billing & Invoices",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -593,19 +742,19 @@
             {
               "key": "auth-verify-email",
               "title": "Verify Email",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "auth-confirm-password",
               "title": "Confirm Password",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
             {
               "key": "auth-two-factor",
               "title": "Two-Factor (2FA)",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -634,7 +783,7 @@
             {
               "key": "error-maintenance",
               "title": "Maintenance",
-              "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+              "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             }
           ],
@@ -643,7 +792,7 @@
         {
           "key": "docs",
           "title": "Documentation",
-          "url": "https://github.com/Kotzilla/theme#kotzilla-pro",
+          "url": "https://github.com/Kova/theme#kova-pro",
           "icon": "book",
           "pro": true
         }
@@ -663,8 +812,8 @@
       "tone": "success",
       "age": 54,
       "salary": "$2,185",
-      "joined": "2025-10-19",
-      "lastActive": "2026-11-22",
+      "joined": "2025-10-20",
+      "lastActive": "2026-11-23",
       "orders": 65
     },
     {
@@ -679,7 +828,7 @@
       "tone": "neutral",
       "age": 46,
       "salary": "$5,962",
-      "joined": "2025-11-04",
+      "joined": "2025-11-05",
       "lastActive": "2026-11-18",
       "orders": 91
     },
@@ -695,8 +844,8 @@
       "tone": "neutral",
       "age": 24,
       "salary": "$3,159",
-      "joined": "2026-11-10",
-      "lastActive": "2026-11-14",
+      "joined": "2026-11-11",
+      "lastActive": "2026-11-15",
       "orders": 82
     },
     {
@@ -711,8 +860,8 @@
       "tone": "success",
       "age": 55,
       "salary": "$3,145",
-      "joined": "2025-08-04",
-      "lastActive": "2026-11-21",
+      "joined": "2025-08-05",
+      "lastActive": "2026-11-22",
       "orders": 66
     },
     {
@@ -727,8 +876,8 @@
       "tone": "success",
       "age": 27,
       "salary": "$3,659",
-      "joined": "2026-07-21",
-      "lastActive": "2026-11-26",
+      "joined": "2026-07-22",
+      "lastActive": "2026-11-27",
       "orders": 16
     },
     {
@@ -744,7 +893,7 @@
       "age": 37,
       "salary": "$4,390",
       "joined": "2026-03-12",
-      "lastActive": "2026-11-23",
+      "lastActive": "2026-11-24",
       "orders": 119
     },
     {
@@ -759,8 +908,8 @@
       "tone": "danger",
       "age": 43,
       "salary": "$2,351",
-      "joined": "2026-10-20",
-      "lastActive": "2026-11-26",
+      "joined": "2026-10-21",
+      "lastActive": "2026-11-27",
       "orders": 153
     },
     {
@@ -775,8 +924,8 @@
       "tone": "success",
       "age": 31,
       "salary": "$7,241",
-      "joined": "2025-07-02",
-      "lastActive": "2026-11-17",
+      "joined": "2025-07-03",
+      "lastActive": "2026-11-18",
       "orders": 29
     },
     {
@@ -791,8 +940,8 @@
       "tone": "danger",
       "age": 41,
       "salary": "$9,258",
-      "joined": "2025-02-18",
-      "lastActive": "2026-11-16",
+      "joined": "2025-02-19",
+      "lastActive": "2026-11-17",
       "orders": 22
     },
     {
@@ -807,7 +956,7 @@
       "tone": "success",
       "age": 54,
       "salary": "$8,781",
-      "joined": "2026-04-17",
+      "joined": "2026-04-18",
       "lastActive": "2026-11-28",
       "orders": 27
     },
@@ -823,8 +972,8 @@
       "tone": "primary",
       "age": 57,
       "salary": "$5,665",
-      "joined": "2025-01-15",
-      "lastActive": "2026-11-17",
+      "joined": "2025-01-16",
+      "lastActive": "2026-11-18",
       "orders": 38
     },
     {
@@ -840,7 +989,7 @@
       "age": 41,
       "salary": "$3,570",
       "joined": "2025-02-01",
-      "lastActive": "2026-11-20",
+      "lastActive": "2026-11-21",
       "orders": 75
     },
     {
@@ -855,7 +1004,7 @@
       "tone": "info",
       "age": 48,
       "salary": "$2,328",
-      "joined": "2025-04-14",
+      "joined": "2025-04-15",
       "lastActive": "2026-11-23",
       "orders": 83
     },
@@ -871,8 +1020,8 @@
       "tone": "danger",
       "age": 23,
       "salary": "$9,552",
-      "joined": "2025-06-26",
-      "lastActive": "2026-11-17",
+      "joined": "2025-06-27",
+      "lastActive": "2026-11-18",
       "orders": 124
     },
     {
@@ -888,7 +1037,7 @@
       "age": 33,
       "salary": "$6,002",
       "joined": "2025-09-25",
-      "lastActive": "2026-11-20",
+      "lastActive": "2026-11-21",
       "orders": 139
     },
     {
@@ -903,8 +1052,8 @@
       "tone": "warning",
       "age": 57,
       "salary": "$2,567",
-      "joined": "2025-08-28",
-      "lastActive": "2026-11-18",
+      "joined": "2025-08-29",
+      "lastActive": "2026-11-19",
       "orders": 112
     },
     {
@@ -919,8 +1068,8 @@
       "tone": "danger",
       "age": 54,
       "salary": "$7,904",
-      "joined": "2024-12-24",
-      "lastActive": "2026-11-26",
+      "joined": "2024-12-25",
+      "lastActive": "2026-11-27",
       "orders": 129
     },
     {
@@ -935,8 +1084,8 @@
       "tone": "info",
       "age": 53,
       "salary": "$4,873",
-      "joined": "2025-02-20",
-      "lastActive": "2026-11-15",
+      "joined": "2025-02-21",
+      "lastActive": "2026-11-16",
       "orders": 129
     },
     {
@@ -951,8 +1100,8 @@
       "tone": "neutral",
       "age": 30,
       "salary": "$2,465",
-      "joined": "2024-11-30",
-      "lastActive": "2026-11-23",
+      "joined": "2024-12-01",
+      "lastActive": "2026-11-24",
       "orders": 126
     },
     {
@@ -967,7 +1116,7 @@
       "tone": "info",
       "age": 38,
       "salary": "$7,582",
-      "joined": "2025-10-28",
+      "joined": "2025-10-29",
       "lastActive": "2026-11-26",
       "orders": 52
     },
@@ -983,8 +1132,8 @@
       "tone": "info",
       "age": 22,
       "salary": "$9,095",
-      "joined": "2025-06-01",
-      "lastActive": "2026-11-25",
+      "joined": "2025-06-02",
+      "lastActive": "2026-11-26",
       "orders": 85
     },
     {
@@ -999,8 +1148,8 @@
       "tone": "info",
       "age": 27,
       "salary": "$6,178",
-      "joined": "2026-02-07",
-      "lastActive": "2026-11-16",
+      "joined": "2026-02-08",
+      "lastActive": "2026-11-17",
       "orders": 91
     },
     {
@@ -1015,8 +1164,8 @@
       "tone": "danger",
       "age": 52,
       "salary": "$6,650",
-      "joined": "2024-12-08",
-      "lastActive": "2026-11-25",
+      "joined": "2024-12-09",
+      "lastActive": "2026-11-26",
       "orders": 107
     },
     {
@@ -1032,7 +1181,7 @@
       "age": 31,
       "salary": "$5,700",
       "joined": "2026-04-15",
-      "lastActive": "2026-11-21",
+      "lastActive": "2026-11-22",
       "orders": 0
     },
     {
@@ -1047,7 +1196,7 @@
       "tone": "primary",
       "age": 24,
       "salary": "$9,781",
-      "joined": "2026-08-22",
+      "joined": "2026-08-23",
       "lastActive": "2026-11-28",
       "orders": 4
     },
@@ -1063,8 +1212,8 @@
       "tone": "primary",
       "age": 33,
       "salary": "$3,805",
-      "joined": "2025-09-18",
-      "lastActive": "2026-11-20",
+      "joined": "2025-09-19",
+      "lastActive": "2026-11-21",
       "orders": 19
     },
     {
@@ -1079,8 +1228,8 @@
       "tone": "info",
       "age": 38,
       "salary": "$2,255",
-      "joined": "2025-01-12",
-      "lastActive": "2026-11-17",
+      "joined": "2025-01-13",
+      "lastActive": "2026-11-18",
       "orders": 128
     },
     {
@@ -1095,8 +1244,8 @@
       "tone": "neutral",
       "age": 51,
       "salary": "$7,193",
-      "joined": "2026-04-30",
-      "lastActive": "2026-11-24",
+      "joined": "2026-05-01",
+      "lastActive": "2026-11-25",
       "orders": 165
     },
     {
@@ -1111,8 +1260,8 @@
       "tone": "warning",
       "age": 54,
       "salary": "$6,891",
-      "joined": "2026-10-13",
-      "lastActive": "2026-11-21",
+      "joined": "2026-10-14",
+      "lastActive": "2026-11-22",
       "orders": 168
     },
     {
@@ -1127,8 +1276,8 @@
       "tone": "warning",
       "age": 42,
       "salary": "$7,684",
-      "joined": "2026-07-15",
-      "lastActive": "2026-11-23",
+      "joined": "2026-07-16",
+      "lastActive": "2026-11-24",
       "orders": 153
     },
     {
@@ -1143,8 +1292,8 @@
       "tone": "danger",
       "age": 52,
       "salary": "$9,602",
-      "joined": "2025-05-14",
-      "lastActive": "2026-11-21",
+      "joined": "2025-05-15",
+      "lastActive": "2026-11-22",
       "orders": 123
     },
     {
@@ -1159,8 +1308,8 @@
       "tone": "danger",
       "age": 50,
       "salary": "$4,689",
-      "joined": "2025-08-28",
-      "lastActive": "2026-11-21",
+      "joined": "2025-08-29",
+      "lastActive": "2026-11-22",
       "orders": 70
     },
     {
@@ -1175,8 +1324,8 @@
       "tone": "warning",
       "age": 31,
       "salary": "$4,824",
-      "joined": "2025-01-31",
-      "lastActive": "2026-11-26",
+      "joined": "2025-02-01",
+      "lastActive": "2026-11-27",
       "orders": 107
     },
     {
@@ -1191,7 +1340,7 @@
       "tone": "primary",
       "age": 25,
       "salary": "$3,595",
-      "joined": "2024-12-04",
+      "joined": "2024-12-05",
       "lastActive": "2026-11-15",
       "orders": 111
     }
@@ -1276,7 +1425,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "success",
         "product": "Modern Cotton Shoes",
-        "date": "2026-11-03",
+        "date": "2026-11-04",
         "amount": "$985",
         "status": "Cancelled"
       },
@@ -1287,7 +1436,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Incredible Plastic Fish",
-        "date": "2026-11-20",
+        "date": "2026-11-21",
         "amount": "$563",
         "status": "Completed"
       },
@@ -1309,7 +1458,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Gorgeous Metal Table",
-        "date": "2026-11-27",
+        "date": "2026-11-28",
         "amount": "$414",
         "status": "Completed"
       },
@@ -1320,7 +1469,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Tasty Aluminum Car",
-        "date": "2026-11-17",
+        "date": "2026-11-18",
         "amount": "$408",
         "status": "Completed"
       },
@@ -1331,7 +1480,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "warning",
         "product": "Handmade Metal Pizza",
-        "date": "2026-11-13",
+        "date": "2026-11-14",
         "amount": "$1,491",
         "status": "Cancelled"
       },
@@ -1342,7 +1491,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Elegant Cotton Gloves",
-        "date": "2026-11-07",
+        "date": "2026-11-08",
         "amount": "$1,198",
         "status": "Processing"
       },
@@ -1353,7 +1502,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Oriental Cotton Bike",
-        "date": "2026-11-18",
+        "date": "2026-11-19",
         "amount": "$1,163",
         "status": "Completed"
       },
@@ -1364,7 +1513,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Frozen Bamboo Shirt",
-        "date": "2026-11-01",
+        "date": "2026-11-02",
         "amount": "$341",
         "status": "Cancelled"
       },
@@ -1375,7 +1524,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Gorgeous Marble Keyboard",
-        "date": "2026-11-22",
+        "date": "2026-11-23",
         "amount": "$915",
         "status": "Completed"
       },
@@ -1386,7 +1535,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Luxurious Gold Gloves",
-        "date": "2026-10-31",
+        "date": "2026-11-01",
         "amount": "$365",
         "status": "Processing"
       },
@@ -1410,7 +1559,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 61,
-        "due": "2027-01-12"
+        "due": "2027-01-13"
       },
       {
         "name": "Modern Granite Mouse",
@@ -1419,7 +1568,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 66,
-        "due": "2026-12-04"
+        "due": "2026-12-05"
       },
       {
         "name": "Rustic Steel Towels",
@@ -1428,7 +1577,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 43,
-        "due": "2026-12-25"
+        "due": "2026-12-26"
       },
       {
         "name": "Soft Steel Car",
@@ -1437,7 +1586,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "neutral",
         "progress": 30,
-        "due": "2026-12-02"
+        "due": "2026-12-03"
       },
       {
         "name": "Unbranded Aluminum Towels",
@@ -1446,7 +1595,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "progress": 85,
-        "due": "2026-12-16"
+        "due": "2026-12-17"
       }
     ]
   },
@@ -1500,7 +1649,7 @@
           "progress": 57
         },
         {
-          "name": "Kotzilla Kitchen",
+          "name": "Kova Kitchen",
           "sub": "Online Ordering & Dine-In",
           "icon": "tools-kitchen-2",
           "tone": "success",
@@ -1508,7 +1657,7 @@
           "progress": 82
         },
         {
-          "name": "Kotzilla Daily",
+          "name": "Kova Daily",
           "sub": "Editorial Subscriptions",
           "icon": "news",
           "tone": "info",
@@ -4085,7 +4234,7 @@
         "kind": "channel",
         "name": "design-system",
         "topic": "Tokens, KTUI skins, dark mode & component QA",
-        "lastMsg": "Shared 3 UI preview shots",
+        "lastMsg": "Oktoberfest team outing photos",
         "lastTime": "14:24",
         "unread": 2,
         "messages": [
@@ -4115,19 +4264,19 @@
             "initials": "DH",
             "tone": "neutral",
             "time": "14:24",
-            "text": "Shared 3 UI preview shots — click any photo to open the Lightbox:",
+            "text": "Photos from our Oktoberfest team outing — click any photo to open the Lightbox:",
             "images": [
               {
                 "url": "assets/media/app/placeholder-image-512.jpeg",
-                "title": "Dashboard Light Mode Preview"
-              },
-              {
-                "url": "assets/media/app/placeholder-user-512.jpeg",
-                "title": "Profile Avatar Crop"
+                "title": "A round of Maß at the beer hall"
               },
               {
                 "url": "assets/media/app/placeholder-image-512.jpeg",
-                "title": "Analytics 3-Col Row"
+                "title": "Craft beer in the old town"
+              },
+              {
+                "url": "assets/media/app/placeholder-image-512.jpeg",
+                "title": "The Wiesn fairground towers"
               }
             ]
           }
@@ -4410,6 +4559,7 @@
     "demoStore": "assets/media/app/placeholder-image-512.jpeg",
     "demoNews": "assets/media/app/placeholder-image-512.jpeg",
     "demoResto": "assets/media/app/placeholder-image-512.jpeg",
+    "demoBlog": "assets/media/app/placeholder-image-512.jpeg",
     "designRelease": "assets/media/app/placeholder-image-512.jpeg",
     "designBook": "assets/media/app/placeholder-image-512.jpeg",
     "poolVilla": "assets/media/app/placeholder-image-512.jpeg",
