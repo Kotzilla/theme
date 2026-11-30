@@ -23,18 +23,18 @@
 <meta name="twitter:image" content="assets/media/app/logo.jpeg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Buttons | Kova","description":"All button styles in one place: variants, soft tones, sizes, icon buttons, loading and disabled states, button groups, segmented controls, split dropdowns, and 16 minimal CSS animated buttons."}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx2ybyls">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx38kl3w">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx2ybyls">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx38kl3w">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx2ybyls">
-  <script src="js/site-config.js?v=mx2ybyls"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx38kl3w">
+  <script src="js/site-config.js?v=mx38kl3w"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -62,11 +62,65 @@
     // Cog options from theme/data/theme-options.js; theme-settings.js reads them too.
     window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","barbie","noir-gold","tokyo-night","nord-frost","gruvbox","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"sidebar-style":["bordered","card","floating","rail"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
     // Runs before paint so there is no light-mode flash.
-    // Reads visitor overrides from cookies (fallback localStorage), then js/site-config.js defaults.
+    // Precedence: URL query params (?preset=tokyo-night&color=teal&dir=rtl...) > cookies/localStorage > js/site-config.js.
     (function () {
       var S = window.ThemeStorage;
       var A = window.ThemeOptions.allowed;
       var cfg = window.SiteConfig || {};
+      // Parse optional shareable URL query params and persist valid overrides.
+      var qp = {};
+      if (window.location && window.location.search && window.URLSearchParams) {
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var aliases = {
+            'mode': ['mode'],
+            'theme-preset': ['preset', 'theme-preset'],
+            'theme-color': ['color', 'theme-color'],
+            'sidebar': ['sidebar'],
+            'sidebar-style': ['sidebar-style'],
+            'menu-active': ['menu-active'],
+            'header-style': ['header-style'],
+            'header-layout': ['header-layout'],
+            'content-width': ['content-width'],
+            'card-skin': ['card-skin'],
+            'radius': ['radius'],
+            'density': ['density'],
+            'dir': ['dir'],
+            'lang': ['lang']
+          };
+          var storeMap = {
+            'mode': 'theme-mode', 'theme-preset': 'theme-preset', 'theme-color': 'theme-color',
+            'sidebar': 'theme-sidebar', 'sidebar-style': 'theme-sidebar-style', 'menu-active': 'theme-menu-active',
+            'header-style': 'theme-header-style', 'header-layout': 'theme-header-layout',
+            'content-width': 'theme-content-width', 'card-skin': 'theme-card-skin',
+            'radius': 'theme-radius', 'density': 'theme-density', 'dir': 'theme-dir', 'lang': 'theme-lang'
+          };
+          Object.keys(aliases).forEach(function (key) {
+            for (var i = 0; i < aliases[key].length; i++) {
+              if (sp.has(aliases[key][i])) {
+                var raw = sp.get(aliases[key][i]) || '';
+                if (raw === '' || raw === 'default' || raw === 'light' || raw === 'ltr' || raw === 'en') {
+                  qp[key] = '';
+                  S.set(storeMap[key], '');
+                } else if (A[key] && A[key].indexOf(raw) !== -1) {
+                  qp[key] = raw;
+                  S.set(storeMap[key], raw);
+                }
+                break;
+              }
+            }
+          });
+          if (qp['theme-preset']) {
+            var qLight = window.ThemeOptions.lightPresets.indexOf(qp['theme-preset']) !== -1;
+            S.set('theme-mode', qLight ? '' : 'dark');
+            S.set('theme-color', '');
+            S.set('theme-sidebar', '');
+          }
+          if (qp['lang'] === 'ar' && !('dir' in qp)) {
+            S.set('theme-dir', 'rtl');
+          }
+        } catch (e) {}
+      }
       var preset = S.get('theme-preset') || cfg.preset || '';
       var isLightPreset = window.ThemeOptions.lightPresets.indexOf(preset) !== -1;
       var mode = S.get('theme-mode') || (preset ? (isLightPreset ? 'light' : 'dark') : (cfg.mode || 'light'));
@@ -115,7 +169,8 @@
 <body class="min-h-full bg-background antialiased ">
 <aside id="sidebar" class="fixed inset-y-0 start-0 z-40 flex w-[260px] flex-col bg-background">
   <a href="index.html" class="flex items-center gap-2.5 h-16 px-6 shrink-0">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-9 shrink-0" aria-hidden="true">
+    <span class="anim-border-flow inline-flex size-10 shrink-0 items-center justify-center rounded-xl p-1.5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="104 104 304 304" fill="none" class="brand-logo size-6 shrink-0" aria-hidden="true">
   <defs>
     <linearGradient id="k-stem-sidebar" x1="132" y1="116" x2="206" y2="396" gradientUnits="userSpaceOnUse">
       <stop offset="0%" style="stop-color: var(--logo-dark)" />
@@ -150,6 +205,7 @@
   <path d="M 132 266 C 188 292 248 256 312 190 C 342 159 362 136 380 126 C 378 134 366 150 326 194 C 258 268 190 308 132 266 Z" fill="url(#k-hl-sidebar)" />
 </svg>
 
+    </span>
     <span class="min-w-0">
       <span class="block truncate text-[1.0625rem] font-bold tracking-tight leading-none text-foreground">Kova</span>
       <span class="mt-1 block truncate text-[10px] font-medium uppercase tracking-[0.08em] leading-none text-muted-foreground">Multipurpose Theme</span>
@@ -540,6 +596,10 @@
       </div>
     </div>
     <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+      <i class="ti ti-sparkles text-[1.375rem]"></i>
+      <span class="grow" data-menu-title data-i18n="menu.ai-studio">AI Studio</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
+    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
       <i class="ti ti-messages text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.chat">Chat</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
@@ -634,6 +694,14 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.tree-view">Tree View</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.empty-states">Empty States</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.ai-inputs">AI Chat Inputs</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
       </div>
     </div>
     <div data-submenu class="">
@@ -650,6 +718,10 @@
         <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.forms-advanced">Advanced</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.forms-wizard">Multi-Step Wizard</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
       </div>
     </div>
@@ -782,6 +854,31 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.error-maintenance">Maintenance</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+      </div>
+    </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-terminal-2 text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.dev-group">Developer &amp; Ops</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.webhooks">Webhooks</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.audit-log">Audit Log</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.status">System Status</span>
+        </a>
+        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.changelog">Changelog</span>
+        </a>
       </div>
     </div>
     <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
@@ -944,6 +1041,39 @@
                       <span class="min-w-0">
                         <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Getting Started &amp; Guide</span>
                         <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Install, build commands, tokens, macros &amp; deploy</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-packages"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>6 Starter Kits</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Laravel, Livewire, React, Vue, Next.js &amp; Bootstrap 5</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-world"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>10 Languages &amp; RTL</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Lazy i18n JSON packs, data-i18n &amp; automatic RTL</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-sparkles"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Presets &amp; Motion Primitives</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>13 presets, Light KTToast, lazy skeletons &amp; smooth scroll</span>
                       </span>
                     </a>
                   </li>
@@ -1610,6 +1740,7 @@
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Roles &amp; RBAC</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Role Details</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Permissions</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles"></i><span>AI Studio</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-messages"></i><span>Chat</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-calendar"></i><span>Calendar</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-folder"></i><span>File Manager</span></a></li>
@@ -1642,9 +1773,12 @@
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Animations</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Timeline</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Tree View</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Empty States</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>AI Chat Inputs</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Forms</li>
           <li><a class="kt-dropdown-menu-link " href="forms-basic.html"><i class="ti ti-clipboard-list text-sm"></i><span>Basic</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-clipboard-list text-sm"></i><span>Advanced</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-clipboard-list text-sm"></i><span>Multi-Step Wizard</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Media &amp; Plugins</li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles text-sm"></i><span>Media &amp; Sliders</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles text-sm"></i><span>Parallax Effects</span></a></li>
@@ -1683,6 +1817,11 @@
           <li><a class="kt-dropdown-menu-link " href="error-403.html"><i class="ti ti-alert-triangle text-sm"></i><span>403 Forbidden</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="error-500.html"><i class="ti ti-alert-triangle text-sm"></i><span>500 Server Error</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-alert-triangle text-sm"></i><span>Maintenance</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Developer &amp; Ops</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>Webhooks</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>Audit Log</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>System Status</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>Changelog</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-book"></i><span>Documentation</span></a></li>
         </ul>
       </div>
@@ -2375,8 +2514,8 @@
 </div>
   </main>
 <footer class="w-full max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 text-sm text-muted-foreground">
-  <span>© Kova v1.0.0 — demo data seed 2026</span>
-  <span>Built with Tailwind CSS &amp; KTUI</span>
+  <span>© Kova Theme v1.0.0</span>
+  <span>Made with <span class="text-destructive" aria-hidden="true">♥</span> by Kotzilla</span>
 </footer>
 </div>
 
@@ -2386,12 +2525,12 @@
     <div class="kt-modal-header flex items-center gap-2 px-5 py-4">
       <i class="ti ti-search shrink-0 text-xl text-muted-foreground"></i>
       <input class="kt-input kt-input-ghost grow" type="text" id="search_keyword" autocomplete="off" data-kt-modal-input-focus
-        data-i18n-placeholder="nav.searchModal" placeholder="Search pages, products, people and more…" aria-label="Search the whole template">
-      <button type="button" class="hidden kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost shrink-0" data-search-clear aria-label="Clear">
-        <i class="ti ti-x"></i>
+        data-i18n-placeholder="nav.searchModal" placeholder="Search pages, records, or run an action…" aria-label="Search the whole template">
+      <button type="button" class="hidden shrink-0 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-heading cursor-pointer" data-search-clear aria-label="Clear search">
+        Clear
       </button>
-      <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-dim shrink-0" data-kt-modal-dismiss="true" aria-label="Close">
-        <i class="ti ti-circle-x"></i>
+      <button type="button" class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-heading transition-colors hover:bg-primary hover:text-primary-foreground cursor-pointer" data-kt-modal-dismiss="true" aria-label="Close">
+        <i class="ti ti-x text-sm"></i>
       </button>
     </div>
     <div class="kt-modal-body kt-scrollable px-5 pb-5 pt-3" data-kt-scrollable="true" id="search_results" aria-live="polite">
@@ -2753,10 +2892,11 @@
   </div>
 
   <div class="border-t border-border px-5 py-3 text-2xs text-muted-foreground">
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
       <span><i class="ti ti-info-circle text-sm"></i> Saved in this browser.</span>
       <div class="flex items-center gap-1.5">
-        <button type="button" class="kt-btn kt-btn-xs kt-btn-outline shrink-0" data-settings-copy><i class="ti ti-copy"></i><span>Copy SiteConfig</span></button>
+        <button type="button" class="kt-btn kt-btn-xs kt-btn-outline shrink-0" data-settings-share title="Copy shareable URL with current theme settings"><i class="ti ti-link"></i><span>Share URL</span></button>
+        <button type="button" class="kt-btn kt-btn-xs kt-btn-outline shrink-0" data-settings-copy><i class="ti ti-copy"></i><span>Copy Config</span></button>
         <button type="button" class="kt-btn kt-btn-xs kt-btn-ghost shrink-0 text-primary" data-settings-reset><i class="ti ti-restore"></i><span data-i18n="cfg.reset">Reset</span></button>
       </div>
     </div>
@@ -2850,18 +2990,18 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx2ybyls"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx2ybyls"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx2ybyls"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx2ybyls"></script>
-  <script src="assets/js/layouts/header.js?v=mx2ybyls"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx2ybyls"></script>
-  <script src="js/demo.js?v=mx2ybyls"></script>
-  <script src="js/i18n.js?v=mx2ybyls"></script>
-  <script src="js/theme-settings.js?v=mx2ybyls"></script>
-  <script src="js/search.js?v=mx2ybyls"></script>
-  <script src="js/notifications.js?v=mx2ybyls"></script>
-  <script src="js/chat-dock.js?v=mx2ybyls"></script>
-  <script src="js/ai-assistant.js?v=mx2ybyls"></script>
+  <script src="js/theme-data.js?v=mx38kl3w"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx38kl3w"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx38kl3w"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx38kl3w"></script>
+  <script src="assets/js/layouts/header.js?v=mx38kl3w"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx38kl3w"></script>
+  <script src="js/demo.js?v=mx38kl3w"></script>
+  <script src="js/i18n.js?v=mx38kl3w"></script>
+  <script src="js/theme-settings.js?v=mx38kl3w"></script>
+  <script src="js/search.js?v=mx38kl3w"></script>
+  <script src="js/notifications.js?v=mx38kl3w"></script>
+  <script src="js/chat-dock.js?v=mx38kl3w"></script>
+  <script src="js/ai-assistant.js?v=mx38kl3w"></script>
 </body>
 </html>

@@ -33,7 +33,92 @@
   (data.docsMenu || []).forEach(function (s) { (s.items || []).forEach(function (d) { docs.push({ title: d.title, desc: d.desc, url: d.url, path: s.title }); }); });
   var money = function (n) { return '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 }); };
 
+  function closeModal() {
+    var el = document.getElementById('search_modal');
+    var modal = el && window.KTModal && window.KTModal.getInstance(el);
+    if (modal && modal.hide) modal.hide();
+  }
+
+  // Instant command-palette actions (work anywhere via ⌘K / Ctrl+K).
+  var ACTIONS = [
+    {
+      id: 'toggle-dark', title: 'Toggle Dark / Light Mode', sub: 'Appearance · Switch between dark and light theme',
+      keywords: 'dark light theme mode night day appearance', icon: 'moon-stars', badge: 'Action',
+      run: function () {
+        var isDark = document.documentElement.classList.contains('dark');
+        if (window.ThemeSettings) {
+          window.ThemeSettings.apply('theme-preset', '');
+          window.ThemeSettings.apply('mode', isDark ? '' : 'dark');
+        }
+      }
+    },
+    {
+      id: 'open-customizer', title: 'Open Theme Customizer', sub: 'Appearance · Colors, 14 presets, layouts, radius & density',
+      keywords: 'settings cog customizer palette skin layout', icon: 'palette', badge: 'Action',
+      run: function () {
+        var el = document.getElementById('theme_customizer');
+        var drawer = el && window.KTDrawer && window.KTDrawer.getInstance(el);
+        if (drawer && drawer.show) drawer.show();
+      }
+    },
+    {
+      id: 'share-theme-url', title: 'Copy Shareable Theme URL', sub: 'Appearance · Share current preset, color & layout via query params',
+      keywords: 'share link url preset export copy', icon: 'link', badge: 'Action',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.shareUrl(); }
+    },
+    {
+      id: 'copy-site-config', title: 'Copy SiteConfig Snippet', sub: 'Developer · Copy window.SiteConfig JSON for js/site-config.js',
+      keywords: 'config json snippet export developer', icon: 'copy', badge: 'Action',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.copyConfig(); }
+    },
+    {
+      id: 'toggle-rtl', title: 'Toggle RTL / LTR Direction', sub: 'Layout · Flip reading direction between LTR and RTL',
+      keywords: 'rtl ltr arabic direction flip mirror', icon: 'text-direction-rtl', badge: 'Action',
+      run: function () {
+        var isRtl = document.documentElement.getAttribute('dir') === 'rtl';
+        if (window.ThemeSettings) window.ThemeSettings.apply('dir', isRtl ? '' : 'rtl');
+      }
+    },
+    {
+      id: 'preset-tokyo', title: 'Preset: Tokyo Night', sub: 'Theme Preset · Deep indigo dark palette',
+      keywords: 'preset tokyo night dark theme', icon: 'sparkles', badge: 'Preset',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.apply('theme-preset', 'tokyo-night'); }
+    },
+    {
+      id: 'preset-slate', title: 'Preset: Corporate Slate', sub: 'Theme Preset · Clean light enterprise palette',
+      keywords: 'preset corporate slate light theme', icon: 'sparkles', badge: 'Preset',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.apply('theme-preset', 'corporate-slate'); }
+    },
+    {
+      id: 'preset-noir', title: 'Preset: Noir Gold', sub: 'Theme Preset · Obsidian & gold dark palette',
+      keywords: 'preset noir gold dark theme', icon: 'sparkles', badge: 'Preset',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.apply('theme-preset', 'noir-gold'); }
+    },
+    {
+      id: 'reset-theme', title: 'Reset Theme Settings', sub: 'Appearance · Restore SiteConfig defaults',
+      keywords: 'reset default clear theme settings', icon: 'restore', badge: 'Action',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.reset(); }
+    },
+    {
+      id: 'quick-ai', title: 'Launch AI Studio Workspace', sub: 'Quick Jump · Full-page LLM chat, prompts & token usage',
+      keywords: 'ai llm chat prompt studio assistant', icon: 'sparkles', badge: 'Jump',
+      href: link('ai-studio.html')
+    },
+    {
+      id: 'quick-invoice', title: 'Create New Invoice', sub: 'Quick Jump · Open live A4 Invoice Builder',
+      keywords: 'new invoice billing create pdf', icon: 'file-plus', badge: 'Jump',
+      href: link('invoice-builder.html')
+    },
+    {
+      id: 'quick-wizard', title: 'Start Setup Wizard', sub: 'Quick Jump · Multi-step onboarding & form stepper',
+      keywords: 'wizard onboarding stepper setup form', icon: 'list-check', badge: 'Jump',
+      href: link('forms-wizard.html')
+    }
+  ];
+
   var GROUPS = [
+    { id: 'actions', label: 'Actions', icon: 'bolt', rows: ACTIONS, fields: ['title', 'keywords', 'sub'],
+      href: function (a) { return a.href || '#'; }, title: function (a) { return a.title; }, sub: function (a) { return a.sub; } },
     { id: 'pages', label: 'Pages', icon: 'layout-sidebar', rows: pages, fields: ['title', 'path'],
       href: function (p) { return p.url; }, title: function (p) { return p.title; }, sub: function (p) { return p.path; } },
     { id: 'docs', label: 'Docs', icon: 'book', rows: docs, fields: ['title', 'desc', 'path'],
@@ -136,17 +221,37 @@
 
   function itemHtml(g, h, words, n) {
     var r = h.row;
+    var iconName = (r.icon && (g.id === 'pages' || g.id === 'actions')) ? r.icon : g.icon;
+    var badge = r.badge ? '<span class="ms-auto shrink-0 rounded-md bg-secondary px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">' + esc(r.badge) + '</span>' : '';
+    if (g.id === 'actions' && typeof r.run === 'function') {
+      return '<button type="button" id="search_hit_' + n + '" role="option" aria-selected="false" data-search-hit data-search-action="' + esc(r.id) + '" class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-start hover:bg-accent/60 aria-selected:bg-accent cursor-pointer">' +
+        '<span class="icon-box-primary size-8 shrink-0 rounded-lg [&>i]:text-base"><i class="ti ti-' + iconName + '"></i></span>' +
+        '<span class="flex min-w-0 flex-col">' +
+          '<span class="truncate text-sm font-semibold text-foreground">' + (words.length ? highlight(g.title(r), words) : esc(g.title(r))) + '</span>' +
+          '<span class="truncate text-2sm text-muted-foreground">' + (words.length ? highlight(g.sub(r), words) : esc(g.sub(r))) + '</span>' +
+        '</span>' + badge + '</button>';
+    }
     return '<a id="search_hit_' + n + '" role="option" aria-selected="false" data-search-hit class="flex items-center gap-3 rounded-lg px-2.5 py-2 hover:bg-accent/60 aria-selected:bg-accent" href="' + esc(g.href(r)) + '">' +
-      '<span class="icon-box-neutral size-8 shrink-0 rounded-lg [&>i]:text-base"><i class="ti ti-' + (r.icon && g.id === 'pages' ? r.icon : g.icon) + '"></i></span>' +
+      '<span class="icon-box-neutral size-8 shrink-0 rounded-lg [&>i]:text-base"><i class="ti ti-' + iconName + '"></i></span>' +
       '<span class="flex min-w-0 flex-col">' +
-        '<span class="truncate text-sm font-semibold text-foreground' + (g.mono ? ' font-mono' : '') + '">' + highlight(g.title(r), words) + '</span>' +
-        '<span class="truncate text-2sm text-muted-foreground">' + highlight(g.sub(r), words) + '</span>' +
-      '</span></a>';
+        '<span class="truncate text-sm font-semibold text-foreground' + (g.mono ? ' font-mono' : '') + '">' + (words.length ? highlight(g.title(r), words) : esc(g.title(r))) + '</span>' +
+        '<span class="truncate text-2sm text-muted-foreground">' + (words.length ? highlight(g.sub(r), words) : esc(g.sub(r))) + '</span>' +
+      '</span>' + badge + '</a>';
+  }
+
+  function renderQuickActions() {
+    var g = GROUPS[0];
+    var quick = ACTIONS.slice(0, 6);
+    var body = '<div class="mb-2"><div class="flex items-center justify-between px-2.5 pb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Quick Actions <span class="font-normal normal-case tracking-normal">↑↓ navigate · ↵ run</span></div>' +
+      quick.map(function (a, i) { return itemHtml(g, { row: a }, [], i); }).join('') + '</div>';
+    results.innerHTML = '<div class="max-h-[380px] overflow-y-auto" role="listbox" aria-label="Quick actions">' + body + '</div>';
+    move(0, true);
   }
 
   function render() {
     var keyword = input.value.trim();
     clearBtn && clearBtn.classList.toggle('hidden', input.value === '');
+    if (keyword.length === 0) return renderQuickActions();
     if (keyword.length < MIN_KEYWORD) return message('Type at least ' + MIN_KEYWORD + ' characters.');
 
     var words = lc(keyword).split(/\s+/).filter(Boolean);
@@ -216,6 +321,14 @@
   });
 
   results.addEventListener('click', function (event) {
+    var act = event.target.closest('[data-search-action]');
+    if (act) {
+      var id = act.getAttribute('data-search-action');
+      var item = ACTIONS.filter(function (a) { return a.id === id; })[0];
+      closeModal();
+      if (item && typeof item.run === 'function') item.run();
+      return;
+    }
     var t = event.target.closest('[data-search-tab]');
     if (!t) return;
     event.stopPropagation();
@@ -223,6 +336,8 @@
     render();
     input.focus();
   });
+
+  renderQuickActions();
 
   clearBtn && clearBtn.addEventListener('click', function (event) {
     event.stopPropagation();

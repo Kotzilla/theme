@@ -623,11 +623,58 @@
     return Promise.resolve();
   }
 
+  function getCodeDrawer() {
+    var drawer = document.getElementById('kz_code_drawer');
+    if (drawer) return drawer;
+    drawer = document.createElement('div');
+    drawer.id = 'kz_code_drawer';
+    drawer.className = 'hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[560px] max-w-[calc(100vw-2rem)] rounded-[15px] bg-card shadow-2xl z-50 flex flex-col overflow-hidden';
+    drawer.setAttribute('data-kt-drawer', 'true');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-label', 'Code snippet');
+    drawer.innerHTML =
+      '<div class="flex items-center justify-between gap-3 border-b border-border px-5 py-4 shrink-0">' +
+        '<div class="flex items-center gap-2.5 min-w-0">' +
+          '<span class="icon-box-primary size-9 shrink-0"><i class="ti ti-code text-lg"></i></span>' +
+          '<div class="min-w-0">' +
+            '<div class="truncate text-sm font-semibold text-heading" data-cd-title>Code Snippet</div>' +
+            '<div class="flex items-center gap-1.5 text-xs text-muted-foreground">' +
+              '<span class="font-mono" data-cd-file></span>' +
+              '<span class="badge-neutral text-[10px] py-0" data-cd-lang></span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-heading transition-colors hover:bg-primary hover:text-primary-foreground cursor-pointer" data-kt-drawer-dismiss="true" aria-label="Close">' +
+          '<i class="ti ti-x text-sm"></i>' +
+        '</button>' +
+      '</div>' +
+      '<div class="grow overflow-y-auto kt-scrollable p-5" data-kt-scrollable="true">' +
+        '<div class="code-block" data-cd-block></div>' +
+      '</div>';
+    document.body.appendChild(drawer);
+    return drawer;
+  }
+
   document.addEventListener('click', function (event) {
     var toggle = event.target.closest('[data-code-toggle]');
     if (toggle) {
       var panel = document.querySelector(toggle.getAttribute('data-code-toggle'));
       if (!panel) return;
+      var srcBlock = panel.querySelector('.code-block');
+      if (srcBlock && window.KTDrawer) {
+        var drawer = getCodeDrawer();
+        var card = toggle.closest('.kt-card');
+        var cardTitle = card && card.querySelector('.kt-card-title');
+        var fileName = srcBlock.querySelector('.code-block-name');
+        var langBadge = srcBlock.querySelector('.code-block-lang');
+        drawer.querySelector('[data-cd-title]').textContent = (cardTitle && cardTitle.textContent.trim()) || 'Code Snippet';
+        drawer.querySelector('[data-cd-file]').textContent = (fileName && fileName.textContent.trim()) || '';
+        drawer.querySelector('[data-cd-lang]').textContent = (langBadge && langBadge.textContent.trim()) || 'HTML';
+        drawer.querySelector('[data-cd-block]').innerHTML = srcBlock.innerHTML;
+        var inst = window.KTDrawer.getInstance(drawer) || new window.KTDrawer(drawer);
+        if (inst && typeof inst.show === 'function') inst.show();
+        return;
+      }
       var open = panel.classList.toggle('hidden') === false;
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.classList.toggle('text-primary', open);
@@ -1099,6 +1146,20 @@
     window.addEventListener('scroll', toggle, { passive: true });
   }
 
+  function initLazyImages() {
+    document.querySelectorAll('.img-lazy-wrap > img').forEach(function (img) {
+      var wrap = img.parentElement;
+      if (!wrap) return;
+      var done = function () { wrap.classList.add('is-loaded'); };
+      if (img.complete && img.naturalWidth > 0) {
+        done();
+      } else {
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      }
+    });
+  }
+
   function init() {
     if (!window.ThemeData) {
       console.warn('[theme] window.ThemeData is missing — did js/theme-data.js load?');
@@ -1106,6 +1167,7 @@
     renderAll();
     initSlidingPillTabs();
     initScrollTopButton();
+    initLazyImages();
   }
 
   if (document.readyState === 'loading') {

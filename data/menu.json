@@ -489,6 +489,14 @@
         "pro": true
       },
       {
+        "key": "ai-studio",
+        "title": "AI Studio",
+        "url": "https://github.com/Kotzilla/theme#kova-pro",
+        "icon": "sparkles",
+        "badge": "New",
+        "pro": true
+      },
+      {
         "key": "chat",
         "title": "Chat",
         "url": "https://github.com/Kotzilla/theme#kova-pro",
@@ -622,6 +630,18 @@
             "title": "Tree View",
             "url": "https://github.com/Kotzilla/theme#kova-pro",
             "pro": true
+          },
+          {
+            "key": "empty-states",
+            "title": "Empty States",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "ai-inputs",
+            "title": "AI Chat Inputs",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
           }
         ],
         "pro": false
@@ -639,6 +659,12 @@
           {
             "key": "forms-advanced",
             "title": "Advanced",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "forms-wizard",
+            "title": "Multi-Step Wizard",
             "url": "https://github.com/Kotzilla/theme#kova-pro",
             "pro": true
           }
@@ -814,6 +840,38 @@
           }
         ],
         "pro": false
+      },
+      {
+        "key": "dev-group",
+        "title": "Developer & Ops",
+        "icon": "terminal-2",
+        "children": [
+          {
+            "key": "webhooks",
+            "title": "Webhooks",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "audit-log",
+            "title": "Audit Log",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "status",
+            "title": "System Status",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "changelog",
+            "title": "Changelog",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
       },
       {
         "key": "docs",

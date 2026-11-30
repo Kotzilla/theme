@@ -160,63 +160,126 @@
       if (SETTINGS[name]) apply(name, normalise(name, button.getAttribute('data-value') || ''));
       return;
     }
+    if (event.target.closest('[data-settings-share]')) {
+      copyShareUrl();
+      return;
+    }
     if (event.target.closest('[data-settings-copy]')) {
-      var read = function (k) {
-        return window.ThemeStorage ? (window.ThemeStorage.get(STORAGE[k]) || '') : '';
-      };
-      var snippet = 'window.SiteConfig = ' + JSON.stringify({
-        mode: read('mode') || 'light',
-        preset: read('theme-preset'),
-        color: read('theme-color'),
-        sidebar: read('sidebar'),
-        sidebarStyle: read('sidebar-style'),
-        menuActive: read('menu-active'),
-        headerStyle: read('header-style'),
-        headerLayout: read('header-layout'),
-        contentWidth: read('content-width'),
-        cardSkin: read('card-skin'),
-        radius: read('radius'),
-        density: read('density'),
-        lang: read('lang') || 'en',
-        dir: read('dir') || 'ltr'
-      }, null, 2) + ';';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(snippet).catch(function () {});
-      }
-      if (window.KTToast && typeof window.KTToast.show === 'function') {
-        window.KTToast.show({
-          message: 'Copied SiteConfig snippet for js/site-config.js',
-          variant: 'success',
-          icon: '<i class="ti ti-copy text-lg"></i>',
-          position: 'top-end'
-        });
-      }
+      copyConfig();
       return;
     }
     if (event.target.closest('[data-settings-reset]')) {
-      var cfg = window.SiteConfig || {};
-      var defaults = {
-        'mode': cfg.mode === 'dark' || cfg.mode === 'system' ? cfg.mode : '',
-        'theme-preset': cfg.preset || '',
-        'theme-color': cfg.preset ? '' : (cfg.color || ''),
-        'sidebar': cfg.preset ? '' : (cfg.sidebar || ''),
-        'sidebar-style': cfg.sidebarStyle || '',
-        'menu-active': cfg.menuActive || '',
-        'header-style': cfg.headerStyle || '',
-        'header-layout': cfg.headerLayout || '',
-        'content-width': cfg.contentWidth || '',
-        'card-skin': cfg.cardSkin || '',
-        'radius': cfg.radius || '',
-        'density': cfg.density || '',
-        'lang': cfg.lang && cfg.lang !== 'en' ? cfg.lang : '',
-        'dir': cfg.dir === 'rtl' || cfg.lang === 'ar' ? 'rtl' : ''
-      };
-      Object.keys(SETTINGS).forEach(function (name) {
-        paint(name, normalise(name, defaults[name] || ''));
-        save(name, '');
-      });
-      if (window.ThemeI18n && window.ThemeI18n.apply) window.ThemeI18n.apply(defaults.lang || 'en');
-      if (window.ThemeRender && window.ThemeRender.all) window.ThemeRender.all();
+      resetAll();
     }
   });
+
+  function readSetting(k) {
+    return window.ThemeStorage ? (window.ThemeStorage.get(STORAGE[k]) || '') : '';
+  }
+
+  function showToast(message, icon) {
+    if (window.KTToast && typeof window.KTToast.show === 'function') {
+      window.KTToast.show({
+        message: message,
+        variant: 'success',
+        icon: '<i class="ti ' + (icon || 'ti-check') + ' text-lg"></i>',
+        position: 'top-end'
+      });
+    }
+  }
+
+  function buildShareUrl() {
+    var base = window.location.origin + window.location.pathname;
+    var params = new URLSearchParams();
+    var map = [
+      ['preset', 'theme-preset'],
+      ['mode', 'mode'],
+      ['color', 'theme-color'],
+      ['sidebar', 'sidebar'],
+      ['sidebar-style', 'sidebar-style'],
+      ['menu-active', 'menu-active'],
+      ['header-style', 'header-style'],
+      ['header-layout', 'header-layout'],
+      ['content-width', 'content-width'],
+      ['card-skin', 'card-skin'],
+      ['radius', 'radius'],
+      ['density', 'density'],
+      ['lang', 'lang'],
+      ['dir', 'dir']
+    ];
+    map.forEach(function (pair) {
+      var val = readSetting(pair[1]);
+      if (val) params.set(pair[0], val);
+    });
+    var qs = params.toString();
+    return qs ? (base + '?' + qs) : base;
+  }
+
+  function copyShareUrl() {
+    var url = buildShareUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).catch(function () {});
+    }
+    showToast('Copied shareable theme URL to clipboard', 'ti-link');
+    return url;
+  }
+
+  function copyConfig() {
+    var snippet = 'window.SiteConfig = ' + JSON.stringify({
+      mode: readSetting('mode') || 'light',
+      preset: readSetting('theme-preset'),
+      color: readSetting('theme-color'),
+      sidebar: readSetting('sidebar'),
+      sidebarStyle: readSetting('sidebar-style'),
+      menuActive: readSetting('menu-active'),
+      headerStyle: readSetting('header-style'),
+      headerLayout: readSetting('header-layout'),
+      contentWidth: readSetting('content-width'),
+      cardSkin: readSetting('card-skin'),
+      radius: readSetting('radius'),
+      density: readSetting('density'),
+      lang: readSetting('lang') || 'en',
+      dir: readSetting('dir') || 'ltr'
+    }, null, 2) + ';';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(snippet).catch(function () {});
+    }
+    showToast('Copied SiteConfig snippet for js/site-config.js', 'ti-copy');
+    return snippet;
+  }
+
+  function resetAll() {
+    var cfg = window.SiteConfig || {};
+    var defaults = {
+      'mode': cfg.mode === 'dark' || cfg.mode === 'system' ? cfg.mode : '',
+      'theme-preset': cfg.preset || '',
+      'theme-color': cfg.preset ? '' : (cfg.color || ''),
+      'sidebar': cfg.preset ? '' : (cfg.sidebar || ''),
+      'sidebar-style': cfg.sidebarStyle || '',
+      'menu-active': cfg.menuActive || '',
+      'header-style': cfg.headerStyle || '',
+      'header-layout': cfg.headerLayout || '',
+      'content-width': cfg.contentWidth || '',
+      'card-skin': cfg.cardSkin || '',
+      'radius': cfg.radius || '',
+      'density': cfg.density || '',
+      'lang': cfg.lang && cfg.lang !== 'en' ? cfg.lang : '',
+      'dir': cfg.dir === 'rtl' || cfg.lang === 'ar' ? 'rtl' : ''
+    };
+    Object.keys(SETTINGS).forEach(function (name) {
+      paint(name, normalise(name, defaults[name] || ''));
+      save(name, '');
+    });
+    if (window.ThemeI18n && window.ThemeI18n.apply) window.ThemeI18n.apply(defaults.lang || 'en');
+    if (window.ThemeRender && window.ThemeRender.all) window.ThemeRender.all();
+  }
+
+  window.ThemeSettings = {
+    apply: function (name, value) {
+      if (SETTINGS[name]) apply(name, normalise(name, value || ''));
+    },
+    reset: resetAll,
+    shareUrl: copyShareUrl,
+    copyConfig: copyConfig
+  };
 })();

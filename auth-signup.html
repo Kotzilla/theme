@@ -23,18 +23,18 @@
 <meta name="twitter:image" content="assets/media/app/logo.jpeg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sign Up | Kova","description":"Account registration page with password strength meter and terms acceptance."}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx2ybyls">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx38kl3w">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx2ybyls">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx38kl3w">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx2ybyls">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx2ybyls">
-  <script src="js/site-config.js?v=mx2ybyls"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx38kl3w">
+  <script src="js/site-config.js?v=mx38kl3w"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -62,11 +62,65 @@
     // Cog options from theme/data/theme-options.js; theme-settings.js reads them too.
     window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","barbie","noir-gold","tokyo-night","nord-frost","gruvbox","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"sidebar-style":["bordered","card","floating","rail"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
     // Runs before paint so there is no light-mode flash.
-    // Reads visitor overrides from cookies (fallback localStorage), then js/site-config.js defaults.
+    // Precedence: URL query params (?preset=tokyo-night&color=teal&dir=rtl...) > cookies/localStorage > js/site-config.js.
     (function () {
       var S = window.ThemeStorage;
       var A = window.ThemeOptions.allowed;
       var cfg = window.SiteConfig || {};
+      // Parse optional shareable URL query params and persist valid overrides.
+      var qp = {};
+      if (window.location && window.location.search && window.URLSearchParams) {
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          var aliases = {
+            'mode': ['mode'],
+            'theme-preset': ['preset', 'theme-preset'],
+            'theme-color': ['color', 'theme-color'],
+            'sidebar': ['sidebar'],
+            'sidebar-style': ['sidebar-style'],
+            'menu-active': ['menu-active'],
+            'header-style': ['header-style'],
+            'header-layout': ['header-layout'],
+            'content-width': ['content-width'],
+            'card-skin': ['card-skin'],
+            'radius': ['radius'],
+            'density': ['density'],
+            'dir': ['dir'],
+            'lang': ['lang']
+          };
+          var storeMap = {
+            'mode': 'theme-mode', 'theme-preset': 'theme-preset', 'theme-color': 'theme-color',
+            'sidebar': 'theme-sidebar', 'sidebar-style': 'theme-sidebar-style', 'menu-active': 'theme-menu-active',
+            'header-style': 'theme-header-style', 'header-layout': 'theme-header-layout',
+            'content-width': 'theme-content-width', 'card-skin': 'theme-card-skin',
+            'radius': 'theme-radius', 'density': 'theme-density', 'dir': 'theme-dir', 'lang': 'theme-lang'
+          };
+          Object.keys(aliases).forEach(function (key) {
+            for (var i = 0; i < aliases[key].length; i++) {
+              if (sp.has(aliases[key][i])) {
+                var raw = sp.get(aliases[key][i]) || '';
+                if (raw === '' || raw === 'default' || raw === 'light' || raw === 'ltr' || raw === 'en') {
+                  qp[key] = '';
+                  S.set(storeMap[key], '');
+                } else if (A[key] && A[key].indexOf(raw) !== -1) {
+                  qp[key] = raw;
+                  S.set(storeMap[key], raw);
+                }
+                break;
+              }
+            }
+          });
+          if (qp['theme-preset']) {
+            var qLight = window.ThemeOptions.lightPresets.indexOf(qp['theme-preset']) !== -1;
+            S.set('theme-mode', qLight ? '' : 'dark');
+            S.set('theme-color', '');
+            S.set('theme-sidebar', '');
+          }
+          if (qp['lang'] === 'ar' && !('dir' in qp)) {
+            S.set('theme-dir', 'rtl');
+          }
+        } catch (e) {}
+      }
       var preset = S.get('theme-preset') || cfg.preset || '';
       var isLightPreset = window.ThemeOptions.lightPresets.indexOf(preset) !== -1;
       var mode = S.get('theme-mode') || (preset ? (isLightPreset ? 'light' : 'dark') : (cfg.mode || 'light'));
@@ -346,19 +400,19 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx2ybyls"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx2ybyls"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx2ybyls"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx2ybyls"></script>
-  <script src="assets/js/layouts/header.js?v=mx2ybyls"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx2ybyls"></script>
-  <script src="js/demo.js?v=mx2ybyls"></script>
-  <script src="js/i18n.js?v=mx2ybyls"></script>
-  <script src="js/theme-settings.js?v=mx2ybyls"></script>
-  <script src="js/search.js?v=mx2ybyls"></script>
-  <script src="js/notifications.js?v=mx2ybyls"></script>
-  <script src="js/chat-dock.js?v=mx2ybyls"></script>
-  <script src="js/ai-assistant.js?v=mx2ybyls"></script>
-<script src="js/auth.js?v=mx2ybyls"></script>
+  <script src="js/theme-data.js?v=mx38kl3w"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx38kl3w"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx38kl3w"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx38kl3w"></script>
+  <script src="assets/js/layouts/header.js?v=mx38kl3w"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx38kl3w"></script>
+  <script src="js/demo.js?v=mx38kl3w"></script>
+  <script src="js/i18n.js?v=mx38kl3w"></script>
+  <script src="js/theme-settings.js?v=mx38kl3w"></script>
+  <script src="js/search.js?v=mx38kl3w"></script>
+  <script src="js/notifications.js?v=mx38kl3w"></script>
+  <script src="js/chat-dock.js?v=mx38kl3w"></script>
+  <script src="js/ai-assistant.js?v=mx38kl3w"></script>
+<script src="js/auth.js?v=mx38kl3w"></script>
 </body>
 </html>

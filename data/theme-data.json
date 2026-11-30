@@ -494,6 +494,14 @@
           "pro": true
         },
         {
+          "key": "ai-studio",
+          "title": "AI Studio",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
+          "icon": "sparkles",
+          "badge": "New",
+          "pro": true
+        },
+        {
           "key": "chat",
           "title": "Chat",
           "url": "https://github.com/Kotzilla/theme#kova-pro",
@@ -627,6 +635,18 @@
               "title": "Tree View",
               "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
+            },
+            {
+              "key": "empty-states",
+              "title": "Empty States",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "ai-inputs",
+              "title": "AI Chat Inputs",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
             }
           ],
           "pro": false
@@ -644,6 +664,12 @@
             {
               "key": "forms-advanced",
               "title": "Advanced",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "forms-wizard",
+              "title": "Multi-Step Wizard",
               "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
@@ -821,6 +847,38 @@
           "pro": false
         },
         {
+          "key": "dev-group",
+          "title": "Developer & Ops",
+          "icon": "terminal-2",
+          "children": [
+            {
+              "key": "webhooks",
+              "title": "Webhooks",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "audit-log",
+              "title": "Audit Log",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "status",
+              "title": "System Status",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "changelog",
+              "title": "Changelog",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": true
+        },
+        {
           "key": "docs",
           "title": "Documentation",
           "url": "https://github.com/Kotzilla/theme#kova-pro",
@@ -860,7 +918,7 @@
       "age": 46,
       "salary": "$5,962",
       "joined": "2025-11-06",
-      "lastActive": "2026-11-19",
+      "lastActive": "2026-11-20",
       "orders": 91
     },
     {
@@ -972,7 +1030,7 @@
       "age": 41,
       "salary": "$9,258",
       "joined": "2025-02-20",
-      "lastActive": "2026-11-18",
+      "lastActive": "2026-11-19",
       "orders": 22
     },
     {
@@ -988,7 +1046,7 @@
       "age": 54,
       "salary": "$8,781",
       "joined": "2026-04-19",
-      "lastActive": "2026-11-29",
+      "lastActive": "2026-11-30",
       "orders": 27
     },
     {
@@ -1019,7 +1077,7 @@
       "tone": "info",
       "age": 41,
       "salary": "$3,570",
-      "joined": "2025-02-02",
+      "joined": "2025-02-03",
       "lastActive": "2026-11-22",
       "orders": 75
     },
@@ -1036,7 +1094,7 @@
       "age": 48,
       "salary": "$2,328",
       "joined": "2025-04-16",
-      "lastActive": "2026-11-24",
+      "lastActive": "2026-11-25",
       "orders": 83
     },
     {
@@ -1067,7 +1125,7 @@
       "tone": "primary",
       "age": 33,
       "salary": "$6,002",
-      "joined": "2025-09-26",
+      "joined": "2025-09-27",
       "lastActive": "2026-11-22",
       "orders": 139
     },
@@ -1148,7 +1206,7 @@
       "age": 38,
       "salary": "$7,582",
       "joined": "2025-10-30",
-      "lastActive": "2026-11-27",
+      "lastActive": "2026-11-28",
       "orders": 52
     },
     {
@@ -1164,7 +1222,7 @@
       "age": 22,
       "salary": "$9,095",
       "joined": "2025-06-03",
-      "lastActive": "2026-11-27",
+      "lastActive": "2026-11-28",
       "orders": 85
     },
     {
@@ -1179,7 +1237,7 @@
       "tone": "info",
       "age": 27,
       "salary": "$6,178",
-      "joined": "2026-02-09",
+      "joined": "2026-02-10",
       "lastActive": "2026-11-18",
       "orders": 91
     },
@@ -1211,8 +1269,8 @@
       "tone": "warning",
       "age": 31,
       "salary": "$5,700",
-      "joined": "2026-04-16",
-      "lastActive": "2026-11-23",
+      "joined": "2026-04-17",
+      "lastActive": "2026-11-24",
       "orders": 0
     },
     {
@@ -1228,7 +1286,7 @@
       "age": 24,
       "salary": "$9,781",
       "joined": "2026-08-24",
-      "lastActive": "2026-11-29",
+      "lastActive": "2026-11-30",
       "orders": 4
     },
     {
@@ -1259,7 +1317,7 @@
       "tone": "info",
       "age": 38,
       "salary": "$2,255",
-      "joined": "2025-01-14",
+      "joined": "2025-01-15",
       "lastActive": "2026-11-19",
       "orders": 128
     },
@@ -1291,7 +1349,7 @@
       "tone": "warning",
       "age": 54,
       "salary": "$6,891",
-      "joined": "2026-10-15",
+      "joined": "2026-10-16",
       "lastActive": "2026-11-23",
       "orders": 168
     },
@@ -1372,7 +1430,7 @@
       "age": 25,
       "salary": "$3,595",
       "joined": "2024-12-06",
-      "lastActive": "2026-11-16",
+      "lastActive": "2026-11-17",
       "orders": 111
     }
   ],
@@ -1467,7 +1525,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Incredible Plastic Fish",
-        "date": "2026-11-22",
+        "date": "2026-11-23",
         "amount": "$563",
         "status": "Completed"
       },
@@ -1478,7 +1536,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Soft Steel Towels",
-        "date": "2026-11-15",
+        "date": "2026-11-16",
         "amount": "$1,180",
         "status": "Pending"
       },
@@ -1577,7 +1635,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Refined Granite Keyboard",
-        "date": "2026-11-10",
+        "date": "2026-11-11",
         "amount": "$1,931",
         "status": "Cancelled"
       }
