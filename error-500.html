@@ -22,18 +22,18 @@
   <meta name="twitter:description" content="Internal server error page template.">
 <meta name="twitter:image" content="assets/media/app/logo.jpeg">
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx1ihd6o">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx2xt2uf">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx2xt2uf">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx1ihd6o">
-  <script src="js/site-config.js?v=mx1ihd6o"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx2xt2uf">
+  <script src="js/site-config.js?v=mx2xt2uf"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -173,23 +173,23 @@
 
     <div>
       <div class="text-6xl sm:text-7xl font-extrabold tracking-tight text-destructive leading-none">500</div>
-      <h1 class="mt-3 text-xl sm:text-2xl font-bold text-heading">Internal server error</h1>
-      <p class="mt-2 text-sm text-muted-foreground max-w-md mx-auto">
+      <h1 class="mt-3 text-xl sm:text-2xl font-bold text-heading" data-i18n="err.500Title">Internal server error</h1>
+      <p class="mt-2 text-sm text-muted-foreground max-w-md mx-auto" data-i18n="err.500Desc">
         Something went wrong on our end while processing your request. Our engineering team has been alerted automatically.
       </p>
     </div>
 
     <div class="rounded-xl bg-muted/50 px-4 py-2.5 text-xs text-muted-foreground inline-flex items-center gap-2">
-      <span>Incident ID:</span>
+      <span data-i18n="err.incidentId">Incident ID:</span>
       <code class="font-mono font-semibold text-heading">ERR-2026-84F2</code>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
       <button type="button" class="kt-btn kt-btn-primary" onclick="location.reload()">
-        <i class="ti ti-refresh text-base"></i>Try Again
+        <i class="ti ti-refresh text-base"></i><span data-i18n="err.tryAgain">Try Again</span>
       </button>
       <a href="index.html" class="kt-btn kt-btn-outline">
-        <i class="ti ti-home text-base"></i>Back to Dashboard
+        <i class="ti ti-home text-base"></i><span data-i18n="err.backDashboard">Back to Dashboard</span>
       </a>
     </div>
   </div>
@@ -209,19 +209,19 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx1ihd6o"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx1ihd6o"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx1ihd6o"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx1ihd6o"></script>
-  <script src="assets/js/layouts/header.js?v=mx1ihd6o"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx1ihd6o"></script>
-  <script src="js/demo.js?v=mx1ihd6o"></script>
-  <script src="js/i18n.js?v=mx1ihd6o"></script>
-  <script src="js/theme-settings.js?v=mx1ihd6o"></script>
-  <script src="js/search.js?v=mx1ihd6o"></script>
-  <script src="js/notifications.js?v=mx1ihd6o"></script>
-  <script src="js/chat-dock.js?v=mx1ihd6o"></script>
-  <script src="js/ai-assistant.js?v=mx1ihd6o"></script>
-<script src="js/auth.js?v=mx1ihd6o"></script>
+  <script src="js/theme-data.js?v=mx2xt2uf"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx2xt2uf"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx2xt2uf"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx2xt2uf"></script>
+  <script src="assets/js/layouts/header.js?v=mx2xt2uf"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx2xt2uf"></script>
+  <script src="js/demo.js?v=mx2xt2uf"></script>
+  <script src="js/i18n.js?v=mx2xt2uf"></script>
+  <script src="js/theme-settings.js?v=mx2xt2uf"></script>
+  <script src="js/search.js?v=mx2xt2uf"></script>
+  <script src="js/notifications.js?v=mx2xt2uf"></script>
+  <script src="js/chat-dock.js?v=mx2xt2uf"></script>
+  <script src="js/ai-assistant.js?v=mx2xt2uf"></script>
+<script src="js/auth.js?v=mx2xt2uf"></script>
 </body>
 </html>

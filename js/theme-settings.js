@@ -36,7 +36,8 @@
     'lang': 'theme-lang'
   };
   var FLAGS = {
-    '': '🇺🇸', th: '🇹🇭', hi: '🇮🇳', ko: '🇰🇷', ja: '🇯🇵', zh: '🇨🇳', 'zh-TW': '🇹🇼', de: '🇩🇪', fr: '🇫🇷', ar: '🇸🇦'
+    '': 'united-states.svg', th: 'thai.svg', hi: 'india.svg', ko: 'south-korea.svg', ja: 'japan.svg',
+    zh: 'china.svg', 'zh-TW': 'taiwan.svg', de: 'germany.svg', fr: 'france.svg', ar: 'saudi-arabia.svg'
   };
   var root = document.documentElement;
   var LOCKED_BY_PRESET = '[data-setting="mode"], [data-setting="theme-color"], [data-setting="sidebar"], [data-theme-toggle]'; // their cog sections are hidden by CSS too
@@ -58,7 +59,13 @@
     } else if (name === 'lang') {
       root.setAttribute('lang', value || 'en');
       Array.prototype.forEach.call(document.querySelectorAll('[data-lang-flag]'), function (el) {
-        el.textContent = FLAGS[value] || FLAGS[''];
+        var file = FLAGS[value] || FLAGS[''];
+        if (el.tagName === 'IMG') {
+          var base = el.getAttribute('data-flag-base');
+          if (base) el.setAttribute('src', base + file);
+        } else {
+          el.textContent = file;
+        }
       });
     } else if (value) {
       root.setAttribute('data-' + name, value);

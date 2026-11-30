@@ -530,10 +530,11 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  function toast(message, variant, icon) {
+  function toast(message, variant, icon, appearance) {
     if (!window.KTToast) return;
     var opts = { message: message, variant: variant || 'primary', position: 'top-end' };
     if (icon) opts.icon = '<i class="ti ti-' + icon + ' text-lg"></i>';
+    if (appearance) opts.appearance = appearance;
     window.KTToast.show(opts);
   }
 
@@ -660,7 +661,8 @@
       toast(
         toastBtn.getAttribute('data-toast-message') || 'Notification triggered.',
         toastBtn.getAttribute('data-toast-variant') || 'primary',
-        toastBtn.getAttribute('data-toast-icon') || ''
+        toastBtn.getAttribute('data-toast-icon') || '',
+        toastBtn.getAttribute('data-toast-appearance') || ''
       );
       return;
     }
@@ -833,9 +835,29 @@
       return;
     }
 
-    // 3. Scroll-to-top
+    // 3. Scroll-to-top & reusable [data-scroll-to="#target"] (optional data-scroll-offset="80")
     if (event.target.closest('[data-scroll-top]')) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      return;
+    }
+
+    var scrollTrigger = event.target.closest('[data-scroll-to]');
+    if (scrollTrigger) {
+      var sel = scrollTrigger.getAttribute('data-scroll-to');
+      var targetEl = sel ? document.querySelector(sel) : null;
+      if (targetEl) {
+        event.preventDefault();
+        var rawOffset = scrollTrigger.getAttribute('data-scroll-offset');
+        var offset = rawOffset !== null ? Number(rawOffset) || 0 : 0;
+        if (rawOffset === null) {
+          var hdr = document.querySelector('header.sticky, header.fixed, header[data-header]');
+          if (hdr) offset = Math.round(hdr.getBoundingClientRect().height) + 16;
+        }
+        var top = Math.max(0, window.scrollY + targetEl.getBoundingClientRect().top - offset);
+        var noMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: top, behavior: noMotion ? 'auto' : 'smooth' });
+      }
       return;
     }
 
@@ -1006,11 +1028,84 @@
     },
   };
 
+  /* Smooth sliding indicator for Solid Pills Tabs (.kz-tabs-pills) */
+  function initSlidingPillTabs() {
+    document.querySelectorAll('.kz-tabs-pills').forEach(function (bar) {
+      if (bar.querySelector('.kz-pill-thumb')) return;
+      var thumb = document.createElement('span');
+      thumb.className = 'kz-pill-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      bar.insertBefore(thumb, bar.firstChild);
+      bar.classList.add('is-sliding');
+
+      function position(animatePanel) {
+        var active = bar.querySelector('.kt-tab-toggle.active');
+        if (!active) return;
+        thumb.style.width = active.offsetWidth + 'px';
+        thumb.style.height = active.offsetHeight + 'px';
+        thumb.style.transform = 'translate3d(' + active.offsetLeft + 'px, ' + active.offsetTop + 'px, 0)';
+        if (animatePanel) {
+          var sel = active.getAttribute('data-kt-tab-toggle');
+          var panel = sel ? document.querySelector(sel) : null;
+          if (panel) {
+            panel.classList.remove('kz-tab-panel-anim');
+            void panel.offsetWidth;
+            panel.classList.add('kz-tab-panel-anim');
+          }
+        }
+      }
+
+      position(false);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          bar.classList.add('is-sliding-ready');
+        });
+      });
+
+      if (typeof MutationObserver !== 'undefined') {
+        var mo = new MutationObserver(function () {
+          position(true);
+        });
+        bar.querySelectorAll('.kt-tab-toggle').forEach(function (btn) {
+          mo.observe(btn, { attributes: true, attributeFilter: ['class'] });
+        });
+      } else {
+        bar.addEventListener('click', function () {
+          requestAnimationFrame(function () { position(true); });
+        });
+      }
+
+      window.addEventListener('resize', function () { position(false); });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { position(false); });
+      }
+    });
+  }
+
+  function initScrollTopButton() {
+    if (document.querySelector('.scroll-top-btn')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'scroll-top-btn';
+    btn.setAttribute('data-scroll-top', '');
+    btn.setAttribute('aria-label', 'Back to top');
+    btn.innerHTML = '<i class="ti ti-arrow-up text-lg" aria-hidden="true"></i>';
+    document.body.appendChild(btn);
+
+    var toggle = function () {
+      btn.classList.toggle('is-visible', window.scrollY > 360);
+    };
+    toggle();
+    window.addEventListener('scroll', toggle, { passive: true });
+  }
+
   function init() {
     if (!window.ThemeData) {
       console.warn('[theme] window.ThemeData is missing — did js/theme-data.js load?');
     }
     renderAll();
+    initSlidingPillTabs();
+    initScrollTopButton();
   }
 
   if (document.readyState === 'loading') {

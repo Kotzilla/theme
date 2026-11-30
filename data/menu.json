@@ -231,6 +231,26 @@
           }
         ],
         "pro": true
+      },
+      {
+        "key": "realestate-group",
+        "title": "Real Estate",
+        "icon": "home-search",
+        "children": [
+          {
+            "key": "real-estate",
+            "title": "Island Home",
+            "url": "https://github.com/Kova/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "real-estate-detail",
+            "title": "Property View",
+            "url": "https://github.com/Kova/theme#kova-pro",
+            "pro": true
+          }
+        ],
+        "pro": true
       }
     ]
   },
@@ -545,6 +565,11 @@
             "pro": true
           },
           {
+            "key": "buttons",
+            "title": "Buttons",
+            "url": "buttons.html"
+          },
+          {
             "key": "colors",
             "title": "Colors",
             "url": "https://github.com/Kova/theme#kova-pro",
@@ -553,6 +578,12 @@
           {
             "key": "headers",
             "title": "Headers",
+            "url": "https://github.com/Kova/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "hero-search",
+            "title": "Hero Search",
             "url": "https://github.com/Kova/theme#kova-pro",
             "pro": true
           },
@@ -593,7 +624,7 @@
             "pro": true
           }
         ],
-        "pro": true
+        "pro": false
       },
       {
         "key": "forms",

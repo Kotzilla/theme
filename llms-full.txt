@@ -1,6 +1,6 @@
 # Kova
 
-> Kova is a commercial multipurpose Tailwind CSS 4 & KTUI web theme (9 static HTML pages, zero jQuery) with 6 complete frontends (Admin Dashboard, E-Commerce Storefront, Online Newspaper, Restaurant & Kitchen Suite, Personal Blog, and Developer Portfolio), 10 languages with automatic RTL, 13 full-palette theme presets, and Laravel, Livewire, React, Vue, and Next.js starter kits.
+> Kova is a commercial multipurpose Tailwind CSS 4 & KTUI web theme (10 static HTML pages, zero jQuery) with 6 complete frontends (Admin Dashboard, E-Commerce Storefront, Online Newspaper, Restaurant & Kitchen Suite, Personal Blog, and Developer Portfolio), 10 languages with automatic RTL, 13 full-palette theme presets, and Laravel, Livewire, React, Vue, and Next.js starter kits.
 
 ## Key Pages
 - [Admin Dashboard](index.html): Analytics, KPIs, CRM, Invoices, Helpdesk, Inbox, Kanban, Maps, Calendar, and UI kit.

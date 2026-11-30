@@ -7,6 +7,7 @@ Free admin dashboard template built with **Tailwind CSS 4** and **KTUI**. Plain 
 - [Dashboard](index.html)
 - [Analytics](analytics.html)
 - [Basic Form Elements](forms-basic.html)
+- [Buttons](buttons.html)
 - [DataTable](datatables.html)
 - [Typography](typography.html)
 - [Sign In](auth-signin.html)
@@ -27,7 +28,7 @@ Plus the app shell (sidebar with menu search, sticky header, notifications, sear
 
 ## Kova Pro
 
-Entries marked **Pro** in the sidebar open the live Pro demo. Pro adds 100+ pages and 5 demos (admin, storefront, newspaper, restaurant, live race trackers), 13 theme presets, sidebar and header layouts, 10 languages with RTL, charts, maps, calendar, rich text and pickers, plus the Tailwind and Nunjucks source build.
+Entries marked **Pro** in the sidebar open the live Pro demo. Pro includes 178 pages and 6 complete sites (admin, storefront, newspaper, restaurant + kitchen admin, personal blog, Koh Phangan real estate), 6 starter kits (Laravel, Livewire, React, Vue, Next.js, Bootstrap 5), 13 theme presets, sidebar and header layouts, 10 languages with RTL, charts, keyless MapLibre GL maps, calendar, rich text and pickers, plus the Tailwind and Nunjucks source build.
 
 See the Pro demo and pricing: https://github.com/Kova/theme#kova-pro
 

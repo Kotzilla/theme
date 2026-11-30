@@ -236,6 +236,26 @@
             }
           ],
           "pro": true
+        },
+        {
+          "key": "realestate-group",
+          "title": "Real Estate",
+          "icon": "home-search",
+          "children": [
+            {
+              "key": "real-estate",
+              "title": "Island Home",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "real-estate-detail",
+              "title": "Property View",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            }
+          ],
+          "pro": true
         }
       ]
     },
@@ -550,6 +570,11 @@
               "pro": true
             },
             {
+              "key": "buttons",
+              "title": "Buttons",
+              "url": "buttons.html"
+            },
+            {
               "key": "colors",
               "title": "Colors",
               "url": "https://github.com/Kova/theme#kova-pro",
@@ -558,6 +583,12 @@
             {
               "key": "headers",
               "title": "Headers",
+              "url": "https://github.com/Kova/theme#kova-pro",
+              "pro": true
+            },
+            {
+              "key": "hero-search",
+              "title": "Hero Search",
               "url": "https://github.com/Kova/theme#kova-pro",
               "pro": true
             },
@@ -598,7 +629,7 @@
               "pro": true
             }
           ],
-          "pro": true
+          "pro": false
         },
         {
           "key": "forms",
@@ -812,8 +843,8 @@
       "tone": "success",
       "age": 54,
       "salary": "$2,185",
-      "joined": "2025-10-20",
-      "lastActive": "2026-11-23",
+      "joined": "2025-10-21",
+      "lastActive": "2026-11-24",
       "orders": 65
     },
     {
@@ -828,8 +859,8 @@
       "tone": "neutral",
       "age": 46,
       "salary": "$5,962",
-      "joined": "2025-11-05",
-      "lastActive": "2026-11-18",
+      "joined": "2025-11-06",
+      "lastActive": "2026-11-19",
       "orders": 91
     },
     {
@@ -844,8 +875,8 @@
       "tone": "neutral",
       "age": 24,
       "salary": "$3,159",
-      "joined": "2026-11-11",
-      "lastActive": "2026-11-15",
+      "joined": "2026-11-12",
+      "lastActive": "2026-11-16",
       "orders": 82
     },
     {
@@ -860,8 +891,8 @@
       "tone": "success",
       "age": 55,
       "salary": "$3,145",
-      "joined": "2025-08-05",
-      "lastActive": "2026-11-22",
+      "joined": "2025-08-06",
+      "lastActive": "2026-11-23",
       "orders": 66
     },
     {
@@ -876,8 +907,8 @@
       "tone": "success",
       "age": 27,
       "salary": "$3,659",
-      "joined": "2026-07-22",
-      "lastActive": "2026-11-27",
+      "joined": "2026-07-23",
+      "lastActive": "2026-11-28",
       "orders": 16
     },
     {
@@ -892,8 +923,8 @@
       "tone": "neutral",
       "age": 37,
       "salary": "$4,390",
-      "joined": "2026-03-12",
-      "lastActive": "2026-11-24",
+      "joined": "2026-03-13",
+      "lastActive": "2026-11-25",
       "orders": 119
     },
     {
@@ -908,8 +939,8 @@
       "tone": "danger",
       "age": 43,
       "salary": "$2,351",
-      "joined": "2026-10-21",
-      "lastActive": "2026-11-27",
+      "joined": "2026-10-22",
+      "lastActive": "2026-11-28",
       "orders": 153
     },
     {
@@ -924,8 +955,8 @@
       "tone": "success",
       "age": 31,
       "salary": "$7,241",
-      "joined": "2025-07-03",
-      "lastActive": "2026-11-18",
+      "joined": "2025-07-04",
+      "lastActive": "2026-11-19",
       "orders": 29
     },
     {
@@ -940,8 +971,8 @@
       "tone": "danger",
       "age": 41,
       "salary": "$9,258",
-      "joined": "2025-02-19",
-      "lastActive": "2026-11-17",
+      "joined": "2025-02-20",
+      "lastActive": "2026-11-18",
       "orders": 22
     },
     {
@@ -956,8 +987,8 @@
       "tone": "success",
       "age": 54,
       "salary": "$8,781",
-      "joined": "2026-04-18",
-      "lastActive": "2026-11-28",
+      "joined": "2026-04-19",
+      "lastActive": "2026-11-29",
       "orders": 27
     },
     {
@@ -972,8 +1003,8 @@
       "tone": "primary",
       "age": 57,
       "salary": "$5,665",
-      "joined": "2025-01-16",
-      "lastActive": "2026-11-18",
+      "joined": "2025-01-17",
+      "lastActive": "2026-11-19",
       "orders": 38
     },
     {
@@ -988,8 +1019,8 @@
       "tone": "info",
       "age": 41,
       "salary": "$3,570",
-      "joined": "2025-02-01",
-      "lastActive": "2026-11-21",
+      "joined": "2025-02-02",
+      "lastActive": "2026-11-22",
       "orders": 75
     },
     {
@@ -1004,8 +1035,8 @@
       "tone": "info",
       "age": 48,
       "salary": "$2,328",
-      "joined": "2025-04-15",
-      "lastActive": "2026-11-23",
+      "joined": "2025-04-16",
+      "lastActive": "2026-11-24",
       "orders": 83
     },
     {
@@ -1020,8 +1051,8 @@
       "tone": "danger",
       "age": 23,
       "salary": "$9,552",
-      "joined": "2025-06-27",
-      "lastActive": "2026-11-18",
+      "joined": "2025-06-28",
+      "lastActive": "2026-11-19",
       "orders": 124
     },
     {
@@ -1036,8 +1067,8 @@
       "tone": "primary",
       "age": 33,
       "salary": "$6,002",
-      "joined": "2025-09-25",
-      "lastActive": "2026-11-21",
+      "joined": "2025-09-26",
+      "lastActive": "2026-11-22",
       "orders": 139
     },
     {
@@ -1052,8 +1083,8 @@
       "tone": "warning",
       "age": 57,
       "salary": "$2,567",
-      "joined": "2025-08-29",
-      "lastActive": "2026-11-19",
+      "joined": "2025-08-30",
+      "lastActive": "2026-11-20",
       "orders": 112
     },
     {
@@ -1068,8 +1099,8 @@
       "tone": "danger",
       "age": 54,
       "salary": "$7,904",
-      "joined": "2024-12-25",
-      "lastActive": "2026-11-27",
+      "joined": "2024-12-26",
+      "lastActive": "2026-11-28",
       "orders": 129
     },
     {
@@ -1084,8 +1115,8 @@
       "tone": "info",
       "age": 53,
       "salary": "$4,873",
-      "joined": "2025-02-21",
-      "lastActive": "2026-11-16",
+      "joined": "2025-02-22",
+      "lastActive": "2026-11-17",
       "orders": 129
     },
     {
@@ -1100,8 +1131,8 @@
       "tone": "neutral",
       "age": 30,
       "salary": "$2,465",
-      "joined": "2024-12-01",
-      "lastActive": "2026-11-24",
+      "joined": "2024-12-02",
+      "lastActive": "2026-11-25",
       "orders": 126
     },
     {
@@ -1116,8 +1147,8 @@
       "tone": "info",
       "age": 38,
       "salary": "$7,582",
-      "joined": "2025-10-29",
-      "lastActive": "2026-11-26",
+      "joined": "2025-10-30",
+      "lastActive": "2026-11-27",
       "orders": 52
     },
     {
@@ -1132,8 +1163,8 @@
       "tone": "info",
       "age": 22,
       "salary": "$9,095",
-      "joined": "2025-06-02",
-      "lastActive": "2026-11-26",
+      "joined": "2025-06-03",
+      "lastActive": "2026-11-27",
       "orders": 85
     },
     {
@@ -1148,8 +1179,8 @@
       "tone": "info",
       "age": 27,
       "salary": "$6,178",
-      "joined": "2026-02-08",
-      "lastActive": "2026-11-17",
+      "joined": "2026-02-09",
+      "lastActive": "2026-11-18",
       "orders": 91
     },
     {
@@ -1164,8 +1195,8 @@
       "tone": "danger",
       "age": 52,
       "salary": "$6,650",
-      "joined": "2024-12-09",
-      "lastActive": "2026-11-26",
+      "joined": "2024-12-10",
+      "lastActive": "2026-11-27",
       "orders": 107
     },
     {
@@ -1180,8 +1211,8 @@
       "tone": "warning",
       "age": 31,
       "salary": "$5,700",
-      "joined": "2026-04-15",
-      "lastActive": "2026-11-22",
+      "joined": "2026-04-16",
+      "lastActive": "2026-11-23",
       "orders": 0
     },
     {
@@ -1196,8 +1227,8 @@
       "tone": "primary",
       "age": 24,
       "salary": "$9,781",
-      "joined": "2026-08-23",
-      "lastActive": "2026-11-28",
+      "joined": "2026-08-24",
+      "lastActive": "2026-11-29",
       "orders": 4
     },
     {
@@ -1212,8 +1243,8 @@
       "tone": "primary",
       "age": 33,
       "salary": "$3,805",
-      "joined": "2025-09-19",
-      "lastActive": "2026-11-21",
+      "joined": "2025-09-20",
+      "lastActive": "2026-11-22",
       "orders": 19
     },
     {
@@ -1228,8 +1259,8 @@
       "tone": "info",
       "age": 38,
       "salary": "$2,255",
-      "joined": "2025-01-13",
-      "lastActive": "2026-11-18",
+      "joined": "2025-01-14",
+      "lastActive": "2026-11-19",
       "orders": 128
     },
     {
@@ -1244,8 +1275,8 @@
       "tone": "neutral",
       "age": 51,
       "salary": "$7,193",
-      "joined": "2026-05-01",
-      "lastActive": "2026-11-25",
+      "joined": "2026-05-02",
+      "lastActive": "2026-11-26",
       "orders": 165
     },
     {
@@ -1260,8 +1291,8 @@
       "tone": "warning",
       "age": 54,
       "salary": "$6,891",
-      "joined": "2026-10-14",
-      "lastActive": "2026-11-22",
+      "joined": "2026-10-15",
+      "lastActive": "2026-11-23",
       "orders": 168
     },
     {
@@ -1276,8 +1307,8 @@
       "tone": "warning",
       "age": 42,
       "salary": "$7,684",
-      "joined": "2026-07-16",
-      "lastActive": "2026-11-24",
+      "joined": "2026-07-17",
+      "lastActive": "2026-11-25",
       "orders": 153
     },
     {
@@ -1292,8 +1323,8 @@
       "tone": "danger",
       "age": 52,
       "salary": "$9,602",
-      "joined": "2025-05-15",
-      "lastActive": "2026-11-22",
+      "joined": "2025-05-16",
+      "lastActive": "2026-11-23",
       "orders": 123
     },
     {
@@ -1308,8 +1339,8 @@
       "tone": "danger",
       "age": 50,
       "salary": "$4,689",
-      "joined": "2025-08-29",
-      "lastActive": "2026-11-22",
+      "joined": "2025-08-30",
+      "lastActive": "2026-11-23",
       "orders": 70
     },
     {
@@ -1324,8 +1355,8 @@
       "tone": "warning",
       "age": 31,
       "salary": "$4,824",
-      "joined": "2025-02-01",
-      "lastActive": "2026-11-27",
+      "joined": "2025-02-02",
+      "lastActive": "2026-11-28",
       "orders": 107
     },
     {
@@ -1340,8 +1371,8 @@
       "tone": "primary",
       "age": 25,
       "salary": "$3,595",
-      "joined": "2024-12-05",
-      "lastActive": "2026-11-15",
+      "joined": "2024-12-06",
+      "lastActive": "2026-11-16",
       "orders": 111
     }
   ],
@@ -1425,7 +1456,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "success",
         "product": "Modern Cotton Shoes",
-        "date": "2026-11-04",
+        "date": "2026-11-05",
         "amount": "$985",
         "status": "Cancelled"
       },
@@ -1436,7 +1467,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Incredible Plastic Fish",
-        "date": "2026-11-21",
+        "date": "2026-11-22",
         "amount": "$563",
         "status": "Completed"
       },
@@ -1447,7 +1478,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Soft Steel Towels",
-        "date": "2026-11-14",
+        "date": "2026-11-15",
         "amount": "$1,180",
         "status": "Pending"
       },
@@ -1458,7 +1489,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Gorgeous Metal Table",
-        "date": "2026-11-28",
+        "date": "2026-11-29",
         "amount": "$414",
         "status": "Completed"
       },
@@ -1469,7 +1500,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Tasty Aluminum Car",
-        "date": "2026-11-18",
+        "date": "2026-11-19",
         "amount": "$408",
         "status": "Completed"
       },
@@ -1480,7 +1511,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "warning",
         "product": "Handmade Metal Pizza",
-        "date": "2026-11-14",
+        "date": "2026-11-15",
         "amount": "$1,491",
         "status": "Cancelled"
       },
@@ -1491,7 +1522,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Elegant Cotton Gloves",
-        "date": "2026-11-08",
+        "date": "2026-11-09",
         "amount": "$1,198",
         "status": "Processing"
       },
@@ -1502,7 +1533,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Oriental Cotton Bike",
-        "date": "2026-11-19",
+        "date": "2026-11-20",
         "amount": "$1,163",
         "status": "Completed"
       },
@@ -1513,7 +1544,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Frozen Bamboo Shirt",
-        "date": "2026-11-02",
+        "date": "2026-11-03",
         "amount": "$341",
         "status": "Cancelled"
       },
@@ -1524,7 +1555,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Gorgeous Marble Keyboard",
-        "date": "2026-11-23",
+        "date": "2026-11-24",
         "amount": "$915",
         "status": "Completed"
       },
@@ -1535,7 +1566,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Luxurious Gold Gloves",
-        "date": "2026-11-01",
+        "date": "2026-11-02",
         "amount": "$365",
         "status": "Processing"
       },
@@ -1546,7 +1577,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Refined Granite Keyboard",
-        "date": "2026-11-09",
+        "date": "2026-11-10",
         "amount": "$1,931",
         "status": "Cancelled"
       }
@@ -1559,7 +1590,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 61,
-        "due": "2027-01-13"
+        "due": "2027-01-14"
       },
       {
         "name": "Modern Granite Mouse",
@@ -1568,7 +1599,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 66,
-        "due": "2026-12-05"
+        "due": "2026-12-06"
       },
       {
         "name": "Rustic Steel Towels",
@@ -1577,7 +1608,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 43,
-        "due": "2026-12-26"
+        "due": "2026-12-27"
       },
       {
         "name": "Soft Steel Car",
@@ -1586,7 +1617,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "neutral",
         "progress": 30,
-        "due": "2026-12-03"
+        "due": "2026-12-04"
       },
       {
         "name": "Unbranded Aluminum Towels",
@@ -1595,7 +1626,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "progress": 85,
-        "due": "2026-12-17"
+        "due": "2026-12-18"
       }
     ]
   },
@@ -4566,6 +4597,7 @@
     "videoPoster": "assets/media/app/placeholder-image-512.jpeg",
     "parallaxHero": "assets/media/app/placeholder-image-512.jpeg",
     "parallaxSplit": "assets/media/app/placeholder-image-512.jpeg",
+    "realEstateHero": "assets/media/app/placeholder-image-512.jpeg",
     "products": {
       "graphite65": "assets/media/app/placeholder-image-512.jpeg",
       "retro75": "assets/media/app/placeholder-image-512.jpeg",

@@ -23,18 +23,18 @@
 <meta name="twitter:image" content="assets/media/app/logo.jpeg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Kova","description":"Kova multipurpose admin dashboard template built with Tailwind CSS 4 — analytics charts, sales KPIs, e-commerce storefront, newspaper, restaurant, and 10 languages."},{"@type":"SoftwareApplication","name":"Kova — Multipurpose Tailwind CSS 4 Theme","applicationCategory":"DeveloperApplication","operatingSystem":"Web","softwareVersion":"1.0.0","description":"Multipurpose Tailwind CSS 4 & KTUI web theme with 140+ static HTML pages, Admin Dashboard, Hardware Storefront, Online Newspaper, Restaurant Suite, Personal Blog, Developer Portfolio, 10 languages with RTL, 13 theme presets, and Laravel/Livewire/React/Vue/Next.js starter kits.","featureList":["100+ ready pages: Dashboards, apps, forms, tables, auth, maps and more: static HTML you can open straight from the folder.","One cog, many looks: 11 primary colours, 13 full presets, dark mode, 5 sidebar styles and 3 header layouts, saved per visitor.","10 languages + RTL: Thai, Japanese, Korean, Chinese, Hindi, Arabic and more, with per-script fonts loaded only when needed.","Tailwind CSS 4 + KTUI: Utility-first styling with MIT components. No jQuery, no framework lock-in.","5 demos in one: Admin, hardware storefront, newspaper, restaurant with ordering, and live race trackers.","Readable by design: Every status colour passes 4.5:1 contrast, keyboard-friendly menus, reduced-motion support."],"offers":[{"@type":"Offer","name":"Kova Lite","price":"0","priceCurrency":"USD","description":"The admin shell and core pages to start a project today. (free forever)","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Kova Solo","price":"49","priceCurrency":"USD","description":"Everything in the theme for a freelancer or a single product. (one-time · 1 developer)","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Kova Team","price":"149","priceCurrency":"USD","description":"For agencies and product teams sharing one codebase. (one-time · up to 5 developers)","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Kova Enterprise","price":"399","priceCurrency":"USD","description":"For SaaS products and items you sell to your own customers. (one-time · unlimited developers)","availability":"https://schema.org/InStock"}]}]}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx1ihd6o">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx2xt2uf">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx2xt2uf">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx1ihd6o">
-  <script src="js/site-config.js?v=mx1ihd6o"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx2xt2uf">
+  <script src="js/site-config.js?v=mx2xt2uf"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -341,6 +341,23 @@
         </a>
       </div>
     </div>
+    <div data-submenu class="">
+      <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
+        <i class="ti ti-home-search text-[1.375rem]"></i>
+        <span class="grow text-start" data-menu-title data-i18n="menu.realestate-group">Real Estate</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+      </button>
+      <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
+        <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.real-estate">Island Home</span>
+        </a>
+        <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.real-estate-detail">Property View</span>
+        </a>
+      </div>
+    </div>
     <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
       <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Business Apps">Business Apps</span>
     </div>
@@ -570,45 +587,53 @@
       <button type="button" data-menu-item data-submenu-toggle class="menu-link w-full " aria-expanded="false">
         <i class="ti ti-components text-[1.375rem]"></i>
         <span class="grow text-start" data-menu-title data-i18n="menu.ui-kit">UI Components</span>
-<span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
+        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ui-elements">UI Elements</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="buttons.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.buttons">Buttons</span>
         </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.colors">Colors</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.headers">Headers</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.hero-search">Hero Search</span>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.cards">Cards</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.containers">Containers</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.symbols">Symbols</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.animations">Animations</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.timeline">Timeline</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://github.com/Kova/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.tree-view">Tree View</span>
-        </a>
+<span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
       </div>
     </div>
     <div data-submenu class="">
@@ -984,6 +1009,28 @@
                   </li>
                   <li data-megamenu-item>
                     <a href="https://github.com/Kova/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-search"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Hero Search Patterns</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>5 hero search bars: travel, tabbed, real estate, pill &amp; docs</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="buttons.html" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-click"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Buttons &amp; Animated Styles</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Variants, sizes, loading, groups &amp; 16 minimal animated buttons</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kova/theme#kova-pro" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-layout-cards"></i>
                       </span>
@@ -1094,6 +1141,17 @@
                       <span class="min-w-0">
                         <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Backend Home</span>
                         <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Dashboard KPIs, ApexCharts &amp; recent activity</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li data-megamenu-item>
+                    <a href="https://github.com/Kova/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                      <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
+                        <i class="ti ti-home-search"></i>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Real Estate (Koh Phangan)</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>Full-bleed Panagea-style villas, split map &amp; property view</span>
                       </span>
                     </a>
                   </li>
@@ -1492,6 +1550,9 @@
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>Essay</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>Archive</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>About &amp; Now</span></a></li>
+          <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Real Estate</li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-home-search text-sm"></i><span>Island Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-home-search text-sm"></i><span>Property View</span></a></li>
         </ul>
       </div>
     </div>
@@ -1571,8 +1632,10 @@
         <ul class="kt-dropdown-menu-sub">
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">UI Components</li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>UI Elements</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="buttons.html"><i class="ti ti-components text-sm"></i><span>Buttons</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Colors</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Headers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Hero Search</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Cards</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Containers</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Symbols</span></a></li>
@@ -1651,8 +1714,8 @@
   <div class="kt-card bg-waves waves-size-50 col-span-12 lg:col-span-8">
     <div class="kt-card-header">
       <div>
-        <h3 class="kt-card-title"><i class="ti ti-layout-grid"></i>Platform Snapshot</h3>
-        <p class="subtitle"><span class="font-semibold text-heading">Up 28.5%</span> across Storefront, Kitchen, and Editorial this month</p>
+        <h3 class="kt-card-title"><i class="ti ti-layout-grid"></i><span data-i18n="dash.platformSnapshot">Platform Snapshot</span></h3>
+        <p class="subtitle"><span class="font-semibold text-heading"><span data-i18n="dash.up">Up</span> 28.5%</span> <span data-i18n="dash.platformSub">across Storefront, Kitchen, and Editorial this month</span></p>
       </div>
       <div class="shrink-0" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-trigger="click">
   <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost rounded-full" data-kt-dropdown-toggle="true" aria-label="Card options">
@@ -1660,8 +1723,8 @@
   </button>
   <div class="kt-dropdown-menu w-48" data-kt-dropdown-menu="true">
     <ul class="kt-dropdown-menu-sub">
-      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i>Refresh</button></li>
-<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="dashboard.platform.items" data-csv-name="platform-snapshot"><i class="ti ti-download"></i>Download CSV</button></li><li><a class="kt-dropdown-menu-link" href="analytics.html"><i class="ti ti-external-link"></i>View details</a></li>    </ul>
+      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i><span data-i18n="ui.refresh">Refresh</span></button></li>
+<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="dashboard.platform.items" data-csv-name="platform-snapshot"><i class="ti ti-download"></i><span data-i18n="ui.downloadCsv">Download CSV</span></button></li><li><a class="kt-dropdown-menu-link" href="analytics.html"><i class="ti ti-external-link"></i><span data-i18n="ui.viewDetails">View details</span></a></li>    </ul>
   </div>
 </div>
 
@@ -1670,28 +1733,28 @@
       <div class="flex items-center gap-3">
         <span class="icon-box-solid-primary size-11"><i class="ti ti-building-store"></i></span>
         <div>
-          <div class="stat-label">Storefront</div>
+          <div class="stat-label" data-i18n="dash.plat.0">Storefront</div>
           <div class="stat-value">$90k</div>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <span class="icon-box-solid-success size-11"><i class="ti ti-tools-kitchen-2"></i></span>
         <div>
-          <div class="stat-label">Kitchen</div>
+          <div class="stat-label" data-i18n="dash.plat.1">Kitchen</div>
           <div class="stat-value">2,318</div>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <span class="icon-box-solid-warning size-11"><i class="ti ti-news"></i></span>
         <div>
-          <div class="stat-label">Readers</div>
+          <div class="stat-label" data-i18n="dash.plat.2">Readers</div>
           <div class="stat-value">49.6k</div>
         </div>
       </div>
       <div class="flex items-center gap-3">
         <span class="icon-box-solid-info size-11"><i class="ti ti-users"></i></span>
         <div>
-          <div class="stat-label">Seats</div>
+          <div class="stat-label" data-i18n="dash.plat.3">Seats</div>
           <div class="stat-value">2.6k</div>
         </div>
       </div>
@@ -1701,11 +1764,11 @@
   <!-- Row 1 Right (4 cols): Quarterly Milestone -->
   <div class="kt-card bg-grid grid-fade-r grid-reach-40 col-span-12 lg:col-span-4 relative overflow-hidden">
     <div class="kt-card-content p-5">
-      <h3 class="text-lg font-medium text-heading">Q4 Revenue Milestone</h3>
-      <p class="text-sm text-muted-foreground">Live pace for Anthony’s workspace</p>
+      <h3 class="text-lg font-medium text-heading" data-i18n="dash.milestoneTitle">Q4 Revenue Milestone</h3>
+      <p class="text-sm text-muted-foreground"><span data-i18n="dash.milestoneSub">Live pace for</span> Anthony</p>
       <div class="mt-4 text-3xl font-semibold text-primary tabular-nums">$142.7k</div>
-      <p class="mt-1 text-sm text-muted-foreground">86% of quarterly goal reached</p>
-      <a href="https://github.com/Kova/theme#kova-pro" class="kt-btn kt-btn-primary mt-4">View Reports</a>
+      <p class="mt-1 text-sm text-muted-foreground">86% <span data-i18n="dash.milestoneGoal">of quarterly goal reached</span></p>
+      <a href="https://github.com/Kova/theme#kova-pro" class="kt-btn kt-btn-primary mt-4" data-i18n="dash.viewReports">View Reports</a>
     </div>
     <div class="absolute -end-4 -bottom-4 flex size-36 items-center justify-center rounded-full tone-primary tone-soft" aria-hidden="true">
       <i class="ti ti-rocket text-7xl"></i>
@@ -1722,13 +1785,13 @@
           <span class="delta-up"><span class="text-[0.6rem]" aria-hidden="true">▲</span>17%</span>
         </div>
         <div>
-          <div class="text-xs font-medium text-muted-foreground">Avg. Order</div>
+          <div class="text-xs font-medium text-muted-foreground" data-i18n="dash.avgOrder">Avg. Order</div>
           <div class="mt-0.5 text-2xl font-semibold text-heading tabular-nums">$175</div>
           <div class="mt-0.5 text-xs text-muted-foreground">Storefront Basket</div>
         </div>
         <div>
           <div class="flex items-center justify-between text-[11px] text-muted-foreground mb-1.5">
-            <span>Goal $210</span>
+            <span><span data-i18n="ui.goal">Goal</span> $210</span>
             <span class="font-semibold text-heading tabular-nums">86%</span>
           </div>
           <div class="h-1.5 rounded-full bg-muted overflow-hidden">
@@ -1743,7 +1806,7 @@
       <div class="kt-card-content p-5 h-full flex flex-col justify-between">
         <div class="text-xl font-medium text-foreground tabular-nums">$68.4k</div>
         <div id="chart-profit" class="min-h-[90px]"></div>
-        <div class="text-center text-sm font-medium text-foreground">Order Velocity</div>
+        <div class="text-center text-sm font-medium text-foreground" data-i18n="dash.orderVelocity">Order Velocity</div>
       </div>
     </div>
 
@@ -1755,7 +1818,7 @@
           <span class="text-sm text-success">+9%</span>
         </div>
         <div id="chart-sessions" class="min-h-[90px]"></div>
-        <div class="text-center text-sm font-medium text-foreground">Active Sessions</div>
+        <div class="text-center text-sm font-medium text-foreground" data-i18n="dash.activeSessions">Active Sessions</div>
       </div>
     </div>
 
@@ -1767,13 +1830,13 @@
           <span class="delta-down"><span class="text-[0.6rem]" aria-hidden="true">▼</span>15%</span>
         </div>
         <div>
-          <div class="text-xs font-medium text-muted-foreground">Open Tickets</div>
+          <div class="text-xs font-medium text-muted-foreground" data-i18n="dash.openTickets">Open Tickets</div>
           <div class="mt-0.5 text-2xl font-semibold text-heading tabular-nums">24</div>
           <div class="mt-0.5 text-xs text-muted-foreground">Support Desk</div>
         </div>
         <div>
           <div class="flex items-center justify-between text-[11px] text-muted-foreground mb-1.5">
-            <span>SLA Met</span>
+            <span data-i18n="dash.slaMet">SLA Met</span>
             <span class="font-semibold text-success tabular-nums">89%</span>
           </div>
           <div class="h-1.5 rounded-full bg-muted overflow-hidden">
@@ -1787,15 +1850,15 @@
   <!-- Row 2 Middle (4 cols): Revenue by Channel -->
   <div class="kt-card col-span-12 md:col-span-6 xl:col-span-4">
     <div class="kt-card-header">
-      <h3 class="kt-card-title"><i class="ti ti-stack-2"></i>Revenue by Channel</h3>
+      <h3 class="kt-card-title"><i class="ti ti-stack-2"></i><span data-i18n="dash.revenueChannel">Revenue by Channel</span></h3>
       <div class="shrink-0" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-trigger="click">
   <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost rounded-full" data-kt-dropdown-toggle="true" aria-label="Card options">
     <i class="ti ti-dots-vertical text-xl"></i>
   </button>
   <div class="kt-dropdown-menu w-48" data-kt-dropdown-menu="true">
     <ul class="kt-dropdown-menu-sub">
-      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i>Refresh</button></li>
-<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="dashboard.channels.items" data-csv-name="revenue-by-channel"><i class="ti ti-download"></i>Download CSV</button></li><li><a class="kt-dropdown-menu-link" href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-external-link"></i>View details</a></li>    </ul>
+      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i><span data-i18n="ui.refresh">Refresh</span></button></li>
+<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="dashboard.channels.items" data-csv-name="revenue-by-channel"><i class="ti ti-download"></i><span data-i18n="ui.downloadCsv">Download CSV</span></button></li><li><a class="kt-dropdown-menu-link" href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-external-link"></i><span data-i18n="ui.viewDetails">View details</span></a></li>    </ul>
   </div>
 </div>
 
@@ -1805,7 +1868,7 @@
         <span class="text-4xl font-medium text-foreground tabular-nums">$51,073</span>
         <span class="text-success font-medium"><i class="ti ti-chevron-up"></i>14%</span>
       </div>
-      <p class="text-sm text-muted-foreground mt-1">Compared to $43,560 last month</p>
+      <p class="text-sm text-muted-foreground mt-1"><span data-i18n="dash.comparedTo">Compared to</span> $43,560 <span data-i18n="dash.lastMonth">last month</span></p>
       <ul class="mt-6 flex flex-col gap-5">
 <li class="list-row">
 <span class="icon-box-primary"><i class="ti ti-building-store"></i></span>  <div class="list-body">
@@ -1841,15 +1904,15 @@
   <!-- Row 2 Right (4 cols): Weekly Fulfillment -->
   <div class="kt-card col-span-12 md:col-span-6 xl:col-span-4">
     <div class="kt-card-header">
-      <h3 class="kt-card-title"><i class="ti ti-chart-bar"></i>Weekly Fulfillment</h3>
+      <h3 class="kt-card-title"><i class="ti ti-chart-bar"></i><span data-i18n="dash.weeklyFulfillment">Weekly Fulfillment</span></h3>
       <div class="shrink-0" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-trigger="click">
   <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost rounded-full" data-kt-dropdown-toggle="true" aria-label="Card options">
     <i class="ti ti-dots-vertical text-xl"></i>
   </button>
   <div class="kt-dropdown-menu w-48" data-kt-dropdown-menu="true">
     <ul class="kt-dropdown-menu-sub">
-      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i>Refresh</button></li>
-<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="charts.weekly" data-csv-name="weekly-fulfillment"><i class="ti ti-download"></i>Download CSV</button></li><li><a class="kt-dropdown-menu-link" href="analytics.html"><i class="ti ti-external-link"></i>View details</a></li>    </ul>
+      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i><span data-i18n="ui.refresh">Refresh</span></button></li>
+<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="charts.weekly" data-csv-name="weekly-fulfillment"><i class="ti ti-download"></i><span data-i18n="ui.downloadCsv">Download CSV</span></button></li><li><a class="kt-dropdown-menu-link" href="analytics.html"><i class="ti ti-external-link"></i><span data-i18n="ui.viewDetails">View details</span></a></li>    </ul>
   </div>
 </div>
 
@@ -1858,9 +1921,9 @@
       <div id="chart-weekly" class="min-h-[200px]"></div>
       <div class="mt-2 flex items-center gap-4">
         <span class="text-3xl font-medium text-foreground tabular-nums">95.1%</span>
-        <p class="text-sm text-muted-foreground">On-time dispatch is 22% faster compared to last week</p>
+        <p class="text-sm text-muted-foreground"><span data-i18n="dash.dispatchPrefix">On-time dispatch is</span> 22% <span data-i18n="dash.dispatchSuffix">faster compared to last week</span></p>
       </div>
-      <a href="analytics.html" class="kt-btn kt-btn-primary w-full mt-4">Open Analytics</a>
+      <a href="analytics.html" class="kt-btn kt-btn-primary w-full mt-4" data-i18n="dash.openAnalytics">Open Analytics</a>
     </div>
   </div>
 
@@ -1868,8 +1931,8 @@
   <div class="kt-card col-span-12 xl:col-span-8 grid md:grid-cols-2">
     <div class="">
       <div class="kt-card-header">
-        <h3 class="kt-card-title"><i class="ti ti-arrow-down-left"></i>Incoming Payouts</h3>
-        <a href="https://github.com/Kova/theme#kova-pro" class="text-sm font-medium text-primary hover:underline">View All</a>
+        <h3 class="kt-card-title"><i class="ti ti-arrow-down-left"></i><span data-i18n="dash.incomingPayouts">Incoming Payouts</span></h3>
+        <a href="https://github.com/Kova/theme#kova-pro" class="text-sm font-medium text-primary hover:underline" data-i18n="ui.viewAll">View All</a>
       </div>
       <ul class="kt-card-content pt-0 flex flex-col gap-5">
 <li class="list-row">
@@ -1906,8 +1969,8 @@
     </div>
     <div class="border-t md:border-t-0 md:border-s border-border">
       <div class="kt-card-header">
-        <h3 class="kt-card-title"><i class="ti ti-arrow-up-right"></i>Operating Costs</h3>
-        <a href="https://github.com/Kova/theme#kova-pro" class="text-sm font-medium text-primary hover:underline">View All</a>
+        <h3 class="kt-card-title"><i class="ti ti-arrow-up-right"></i><span data-i18n="dash.operatingCosts">Operating Costs</span></h3>
+        <a href="https://github.com/Kova/theme#kova-pro" class="text-sm font-medium text-primary hover:underline" data-i18n="ui.viewAll">View All</a>
       </div>
       <ul class="kt-card-content pt-0 flex flex-col gap-5">
 <li class="list-row">
@@ -1947,15 +2010,15 @@
   <!-- Row 3 Right (4 cols): Top Markets -->
   <div class="kt-card bg-hex grid-fade-r grid-reach-40 col-span-12 md:col-span-6 xl:col-span-4">
     <div class="kt-card-header">
-      <h3 class="kt-card-title"><i class="ti ti-world"></i>Top Markets</h3>
+      <h3 class="kt-card-title"><i class="ti ti-world"></i><span data-i18n="dash.topMarkets">Top Markets</span></h3>
       <div class="shrink-0" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-trigger="click">
   <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost rounded-full" data-kt-dropdown-toggle="true" aria-label="Card options">
     <i class="ti ti-dots-vertical text-xl"></i>
   </button>
   <div class="kt-dropdown-menu w-48" data-kt-dropdown-menu="true">
     <ul class="kt-dropdown-menu-sub">
-      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i>Refresh</button></li>
-<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="dashboard.markets" data-csv-name="top-markets"><i class="ti ti-download"></i>Download CSV</button></li><li><a class="kt-dropdown-menu-link" href="analytics.html"><i class="ti ti-external-link"></i>View details</a></li>    </ul>
+      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i><span data-i18n="ui.refresh">Refresh</span></button></li>
+<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="dashboard.markets" data-csv-name="top-markets"><i class="ti ti-download"></i><span data-i18n="ui.downloadCsv">Download CSV</span></button></li><li><a class="kt-dropdown-menu-link" href="analytics.html"><i class="ti ti-external-link"></i><span data-i18n="ui.viewDetails">View details</span></a></li>    </ul>
   </div>
 </div>
 
@@ -1973,7 +2036,7 @@
           </div>
           <div class="text-right">
             <div class="list-title tabular-nums">767</div>
-            <div class="list-sub">Orders</div>
+            <div class="list-sub" data-i18n="ui.orders">Orders</div>
           </div>
         </li>
         <li class="list-row">
@@ -1987,7 +2050,7 @@
           </div>
           <div class="text-right">
             <div class="list-title tabular-nums">746</div>
-            <div class="list-sub">Orders</div>
+            <div class="list-sub" data-i18n="ui.orders">Orders</div>
           </div>
         </li>
         <li class="list-row">
@@ -2001,7 +2064,7 @@
           </div>
           <div class="text-right">
             <div class="list-title tabular-nums">791</div>
-            <div class="list-sub">Orders</div>
+            <div class="list-sub" data-i18n="ui.orders">Orders</div>
           </div>
         </li>
         <li class="list-row">
@@ -2015,7 +2078,7 @@
           </div>
           <div class="text-right">
             <div class="list-title tabular-nums">936</div>
-            <div class="list-sub">Orders</div>
+            <div class="list-sub" data-i18n="ui.orders">Orders</div>
           </div>
         </li>
         <li class="list-row">
@@ -2029,7 +2092,7 @@
           </div>
           <div class="text-right">
             <div class="list-title tabular-nums">432</div>
-            <div class="list-sub">Orders</div>
+            <div class="list-sub" data-i18n="ui.orders">Orders</div>
           </div>
         </li>
       </ul>
@@ -2039,17 +2102,17 @@
   <!-- Row 4 (12 cols): Recent Orders Table -->
   <div class="kt-card col-span-12">
     <div class="kt-card-header">
-      <h3 class="kt-card-title"><i class="ti ti-receipt"></i>Recent Orders</h3>
+      <h3 class="kt-card-title"><i class="ti ti-receipt"></i><span data-i18n="dash.recentOrders">Recent Orders</span></h3>
       <div class="flex items-center gap-2">
-        <a href="https://github.com/Kova/theme#kova-pro" class="text-sm font-medium text-primary hover:underline">All Orders</a>
+        <a href="https://github.com/Kova/theme#kova-pro" class="text-sm font-medium text-primary hover:underline" data-i18n="dash.allOrders">All Orders</a>
         <div class="shrink-0" data-kt-dropdown="true" data-kt-dropdown-placement="bottom-end" data-kt-dropdown-trigger="click">
   <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost rounded-full" data-kt-dropdown-toggle="true" aria-label="Card options">
     <i class="ti ti-dots-vertical text-xl"></i>
   </button>
   <div class="kt-dropdown-menu w-48" data-kt-dropdown-menu="true">
     <ul class="kt-dropdown-menu-sub">
-      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i>Refresh</button></li>
-<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="tables.orders" data-csv-name="recent-orders"><i class="ti ti-download"></i>Download CSV</button></li><li><a class="kt-dropdown-menu-link" href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-external-link"></i>View details</a></li>    </ul>
+      <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="refresh"><i class="ti ti-refresh"></i><span data-i18n="ui.refresh">Refresh</span></button></li>
+<li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-card-action="csv" data-csv="tables.orders" data-csv-name="recent-orders"><i class="ti ti-download"></i><span data-i18n="ui.downloadCsv">Download CSV</span></button></li><li><a class="kt-dropdown-menu-link" href="https://github.com/Kova/theme#kova-pro"><i class="ti ti-external-link"></i><span data-i18n="ui.viewDetails">View details</span></a></li>    </ul>
   </div>
 </div>
 
@@ -2059,12 +2122,12 @@
       <table class="kt-table w-full text-sm">
         <thead>
           <tr class="uppercase text-xs">
-            <th class="text-left">Order</th>
-            <th class="text-left">Customer</th>
-            <th class="text-left">Item</th>
-            <th class="text-left">Date</th>
-            <th class="text-right">Amount</th>
-            <th class="text-right">Status</th>
+            <th class="text-left" data-i18n="ui.order">Order</th>
+            <th class="text-left" data-i18n="ui.customer">Customer</th>
+            <th class="text-left" data-i18n="ui.item">Item</th>
+            <th class="text-left" data-i18n="ui.date">Date</th>
+            <th class="text-right" data-i18n="ui.amount">Amount</th>
+            <th class="text-right" data-i18n="ui.status">Status</th>
           </tr>
         </thead>
         <tbody>
@@ -2079,10 +2142,10 @@
               </div>
             </td>
             <td class="text-muted-foreground">Modern Cotton Shoes</td>
-            <td class="text-muted-foreground text-xs">2026-11-04</td>
+            <td class="text-muted-foreground text-xs">2026-11-05</td>
             <td class="text-right font-medium text-foreground tabular-nums">$985</td>
             <td class="text-right">
-              <span class="badge-neutral">Cancelled</span>
+              <span class="badge-neutral" data-i18n="ui.status.cancelled">Cancelled</span>
             </td>
           </tr>
           <tr>
@@ -2096,10 +2159,10 @@
               </div>
             </td>
             <td class="text-muted-foreground">Incredible Plastic Fish</td>
-            <td class="text-muted-foreground text-xs">2026-11-21</td>
+            <td class="text-muted-foreground text-xs">2026-11-22</td>
             <td class="text-right font-medium text-foreground tabular-nums">$563</td>
             <td class="text-right">
-              <span class="badge-success">Completed</span>
+              <span class="badge-success" data-i18n="ui.status.completed">Completed</span>
             </td>
           </tr>
           <tr>
@@ -2113,10 +2176,10 @@
               </div>
             </td>
             <td class="text-muted-foreground">Soft Steel Towels</td>
-            <td class="text-muted-foreground text-xs">2026-11-14</td>
+            <td class="text-muted-foreground text-xs">2026-11-15</td>
             <td class="text-right font-medium text-foreground tabular-nums">$1,180</td>
             <td class="text-right">
-              <span class="badge-warning">Pending</span>
+              <span class="badge-warning" data-i18n="ui.status.pending">Pending</span>
             </td>
           </tr>
           <tr>
@@ -2130,10 +2193,10 @@
               </div>
             </td>
             <td class="text-muted-foreground">Gorgeous Metal Table</td>
-            <td class="text-muted-foreground text-xs">2026-11-28</td>
+            <td class="text-muted-foreground text-xs">2026-11-29</td>
             <td class="text-right font-medium text-foreground tabular-nums">$414</td>
             <td class="text-right">
-              <span class="badge-success">Completed</span>
+              <span class="badge-success" data-i18n="ui.status.completed">Completed</span>
             </td>
           </tr>
           <tr>
@@ -2147,10 +2210,10 @@
               </div>
             </td>
             <td class="text-muted-foreground">Tasty Aluminum Car</td>
-            <td class="text-muted-foreground text-xs">2026-11-18</td>
+            <td class="text-muted-foreground text-xs">2026-11-19</td>
             <td class="text-right font-medium text-foreground tabular-nums">$408</td>
             <td class="text-right">
-              <span class="badge-success">Completed</span>
+              <span class="badge-success" data-i18n="ui.status.completed">Completed</span>
             </td>
           </tr>
           <tr>
@@ -2164,10 +2227,10 @@
               </div>
             </td>
             <td class="text-muted-foreground">Handmade Metal Pizza</td>
-            <td class="text-muted-foreground text-xs">2026-11-14</td>
+            <td class="text-muted-foreground text-xs">2026-11-15</td>
             <td class="text-right font-medium text-foreground tabular-nums">$1,491</td>
             <td class="text-right">
-              <span class="badge-neutral">Cancelled</span>
+              <span class="badge-neutral" data-i18n="ui.status.cancelled">Cancelled</span>
             </td>
           </tr>
         </tbody>
@@ -2653,18 +2716,18 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx1ihd6o"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx1ihd6o"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx1ihd6o"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx1ihd6o"></script>
-  <script src="assets/js/layouts/header.js?v=mx1ihd6o"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx1ihd6o"></script>
-  <script src="js/demo.js?v=mx1ihd6o"></script>
-  <script src="js/i18n.js?v=mx1ihd6o"></script>
-  <script src="js/theme-settings.js?v=mx1ihd6o"></script>
-  <script src="js/search.js?v=mx1ihd6o"></script>
-  <script src="js/notifications.js?v=mx1ihd6o"></script>
-  <script src="js/chat-dock.js?v=mx1ihd6o"></script>
-  <script src="js/ai-assistant.js?v=mx1ihd6o"></script>
+  <script src="js/theme-data.js?v=mx2xt2uf"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx2xt2uf"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx2xt2uf"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx2xt2uf"></script>
+  <script src="assets/js/layouts/header.js?v=mx2xt2uf"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx2xt2uf"></script>
+  <script src="js/demo.js?v=mx2xt2uf"></script>
+  <script src="js/i18n.js?v=mx2xt2uf"></script>
+  <script src="js/theme-settings.js?v=mx2xt2uf"></script>
+  <script src="js/search.js?v=mx2xt2uf"></script>
+  <script src="js/notifications.js?v=mx2xt2uf"></script>
+  <script src="js/chat-dock.js?v=mx2xt2uf"></script>
+  <script src="js/ai-assistant.js?v=mx2xt2uf"></script>
 </body>
 </html>

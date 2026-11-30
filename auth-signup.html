@@ -23,18 +23,18 @@
 <meta name="twitter:image" content="assets/media/app/logo.jpeg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Sign Up | Kova","description":"Account registration page with password strength meter and terms acceptance."}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx1ihd6o">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx2xt2uf">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx1ihd6o">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx2xt2uf">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx1ihd6o">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx1ihd6o">
-  <script src="js/site-config.js?v=mx1ihd6o"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx2xt2uf">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx2xt2uf">
+  <script src="js/site-config.js?v=mx2xt2uf"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -263,8 +263,8 @@
 <div class="kt-card">
   <div class="kt-card-content p-7 sm:p-8 flex flex-col gap-5">
     <div class="text-center">
-      <h1 class="text-2xl font-bold text-heading tracking-tight">Create your account</h1>
-      <p class="mt-1.5 text-sm text-muted-foreground">Start your 14-day free trial — no credit card required</p>
+      <h1 class="text-2xl font-bold text-heading tracking-tight" data-i18n="auth.signupTitle">Create your account</h1>
+      <p class="mt-1.5 text-sm text-muted-foreground" data-i18n="auth.signupSub">Start your 14-day free trial — no credit card required</p>
     </div>
 
     <div class="grid grid-cols-2 gap-3">
@@ -278,24 +278,24 @@
 
     <div class="relative flex items-center">
       <div class="grow border-t border-border"></div>
-      <span class="shrink-0 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Or register with email</span>
+      <span class="shrink-0 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground" data-i18n="auth.orRegister">Or register with email</span>
       <div class="grow border-t border-border"></div>
     </div>
 
     <form class="flex flex-col gap-4" data-auth-form="signup">
       <div class="grid grid-cols-2 gap-3">
         <div class="kt-form-item">
-          <label class="kt-form-label" for="su_first">First Name</label>
+          <label class="kt-form-label" for="su_first" data-i18n="auth.firstName">First Name</label>
           <input id="su_first" type="text" class="kt-input w-full" placeholder="Alex" required>
         </div>
         <div class="kt-form-item">
-          <label class="kt-form-label" for="su_last">Last Name</label>
+          <label class="kt-form-label" for="su_last" data-i18n="auth.lastName">Last Name</label>
           <input id="su_last" type="text" class="kt-input w-full" placeholder="Rivera" required>
         </div>
       </div>
 
       <div class="kt-form-item">
-        <label class="kt-form-label" for="su_email">Work Email</label>
+        <label class="kt-form-label" for="su_email" data-i18n="auth.workEmail">Work Email</label>
         <div class="kt-input">
           <i class="ti ti-mail text-muted-foreground"></i>
           <input id="su_email" type="email" placeholder="alex@company.com" required>
@@ -303,10 +303,10 @@
       </div>
 
       <div class="kt-form-item">
-        <label class="kt-form-label" for="su_pw">Password</label>
+        <label class="kt-form-label" for="su_pw" data-i18n="auth.password">Password</label>
         <div class="kt-input">
           <i class="ti ti-lock text-muted-foreground"></i>
-          <input id="su_pw" type="password" placeholder="Create a strong password" data-pw-strength-input required>
+          <input id="su_pw" type="password" placeholder="Create a strong password" data-i18n-placeholder="auth.createStrongPw" data-pw-strength-input required>
           <button type="button" class="text-muted-foreground hover:text-foreground transition-colors" data-pw-toggle="su_pw" aria-label="Toggle password visibility">
             <i class="ti ti-eye text-base"></i>
           </button>
@@ -318,22 +318,22 @@
           <span class="h-1.5 flex-1 rounded-full bg-muted transition-colors" data-pw-bar></span>
           <span class="h-1.5 flex-1 rounded-full bg-muted transition-colors" data-pw-bar></span>
         </div>
-        <div class="mt-1 text-[11px] text-muted-foreground" data-pw-strength-label>Enter at least 8 characters</div>
+        <div class="mt-1 text-[11px] text-muted-foreground" data-pw-strength-label data-i18n="auth.min8Chars">Enter at least 8 characters</div>
       </div>
 
       <label class="flex items-start gap-2.5 text-xs text-muted-foreground cursor-pointer select-none">
         <input type="checkbox" class="kt-checkbox kt-checkbox-sm mt-0.5" required checked>
-        <span>I agree to the <a href="https://github.com/Kova/theme#kova-pro" class="text-primary hover:underline">Terms of Service</a> and <a href="https://github.com/Kova/theme#kova-pro" class="text-primary hover:underline">Privacy Policy</a>.</span>
+        <span><span data-i18n="auth.agreePrefix">I agree to the</span> <a href="https://github.com/Kova/theme#kova-pro" class="text-primary hover:underline" data-i18n="auth.terms">Terms of Service</a> <span data-i18n="auth.and">and</span> <a href="https://github.com/Kova/theme#kova-pro" class="text-primary hover:underline" data-i18n="auth.privacy">Privacy Policy</a>.</span>
       </label>
 
       <button type="submit" class="kt-btn kt-btn-primary w-full justify-center mt-1">
-        Create Account <i class="ti ti-user-plus text-base"></i>
+        <span data-i18n="auth.createAccount">Create Account</span> <i class="ti ti-user-plus text-base"></i>
       </button>
     </form>
 
     <div class="text-center text-sm text-muted-foreground">
-      Already have an account?
-      <a href="auth-signin.html" class="font-semibold text-primary hover:underline">Sign in</a>
+      <span data-i18n="auth.haveAccount">Already have an account?</span>
+      <a href="auth-signin.html" class="font-semibold text-primary hover:underline" data-i18n="auth.signInLink">Sign in</a>
     </div>
   </div>
 </div>
@@ -346,19 +346,19 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx1ihd6o"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx1ihd6o"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx1ihd6o"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx1ihd6o"></script>
-  <script src="assets/js/layouts/header.js?v=mx1ihd6o"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx1ihd6o"></script>
-  <script src="js/demo.js?v=mx1ihd6o"></script>
-  <script src="js/i18n.js?v=mx1ihd6o"></script>
-  <script src="js/theme-settings.js?v=mx1ihd6o"></script>
-  <script src="js/search.js?v=mx1ihd6o"></script>
-  <script src="js/notifications.js?v=mx1ihd6o"></script>
-  <script src="js/chat-dock.js?v=mx1ihd6o"></script>
-  <script src="js/ai-assistant.js?v=mx1ihd6o"></script>
-<script src="js/auth.js?v=mx1ihd6o"></script>
+  <script src="js/theme-data.js?v=mx2xt2uf"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx2xt2uf"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx2xt2uf"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx2xt2uf"></script>
+  <script src="assets/js/layouts/header.js?v=mx2xt2uf"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx2xt2uf"></script>
+  <script src="js/demo.js?v=mx2xt2uf"></script>
+  <script src="js/i18n.js?v=mx2xt2uf"></script>
+  <script src="js/theme-settings.js?v=mx2xt2uf"></script>
+  <script src="js/search.js?v=mx2xt2uf"></script>
+  <script src="js/notifications.js?v=mx2xt2uf"></script>
+  <script src="js/chat-dock.js?v=mx2xt2uf"></script>
+  <script src="js/ai-assistant.js?v=mx2xt2uf"></script>
+<script src="js/auth.js?v=mx2xt2uf"></script>
 </body>
 </html>

@@ -58,6 +58,8 @@
       href: function () { return link('helpdesk.html'); }, title: function (t) { return t.subject; }, sub: function (t) { return t.id + ' · ' + t.customer.name + ' · ' + t.status; } },
     { id: 'dishes', label: 'Dishes', icon: 'tools-kitchen-2', rows: (data.restaurant && data.restaurant.dishes) || [], fields: ['name', 'desc', 'cat'],
       href: function () { return 'resto-menu.html'; }, title: function (d) { return d.name; }, sub: function (d) { return money(d.price) + ' · ' + d.desc; } },
+    { id: 'properties', label: 'Properties', icon: 'home-search', rows: (data.maps && data.maps.properties) || [], fields: ['title', 'area', 'type', 'summary'],
+      href: function (p) { return 'real-estate-detail-' + lc(p.id) + '.html'; }, title: function (p) { return p.title; }, sub: function (p) { return p.area + ' · ' + p.type + ' · ฿' + Number(p.priceThb).toLocaleString('en-US') + '/mo'; } },
     { id: 'emails', label: 'Emails', icon: 'mail', rows: (data.emails && data.emails.list) || [], fields: ['name', 'subject'],
       href: function (e) { return e.file; }, title: function (e) { return e.name; }, sub: function (e) { return e.subject; } },
   ];
