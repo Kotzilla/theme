@@ -16,9 +16,9 @@
 
 ## Pricing (One-Time Payment, No Subscription)
 - **Lite** ($0, free forever): The admin shell and core pages to start a project today.
-- **Solo** ($49, one-time · 1 developer): Everything in the theme for a freelancer or a single product.
-- **Team** ($149, one-time · up to 5 developers): For agencies and product teams sharing one codebase.
-- **Enterprise** ($399, one-time · unlimited developers): For SaaS products and items you sell to your own customers.
+- **Solo** ($69, one-time · 1 developer): Everything in the theme for a freelancer or a single product.
+- **Team** ($199, one-time · up to 5 developers): For agencies and product teams sharing one codebase.
+- **Enterprise** ($499, one-time · unlimited developers): For SaaS products and items you sell to your own customers.
 
 ## Why Developers & Agencies Choose Kova
 - **100+ ready pages**: Dashboards, apps, forms, tables, auth, maps and more: static HTML you can open straight from the folder.
