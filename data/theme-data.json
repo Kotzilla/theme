@@ -933,7 +933,7 @@
       "tone": "neutral",
       "age": 24,
       "salary": "$3,159",
-      "joined": "2026-11-13",
+      "joined": "2026-11-14",
       "lastActive": "2026-11-17",
       "orders": 82
     },
@@ -998,7 +998,7 @@
       "age": 43,
       "salary": "$2,351",
       "joined": "2026-10-23",
-      "lastActive": "2026-11-29",
+      "lastActive": "2026-11-30",
       "orders": 153
     },
     {
@@ -1141,8 +1141,8 @@
       "tone": "warning",
       "age": 57,
       "salary": "$2,567",
-      "joined": "2025-08-31",
-      "lastActive": "2026-11-21",
+      "joined": "2025-09-01",
+      "lastActive": "2026-11-22",
       "orders": 112
     },
     {
@@ -1381,8 +1381,8 @@
       "tone": "danger",
       "age": 52,
       "salary": "$9,602",
-      "joined": "2025-05-17",
-      "lastActive": "2026-11-24",
+      "joined": "2025-05-18",
+      "lastActive": "2026-11-25",
       "orders": 123
     },
     {
@@ -1684,7 +1684,7 @@
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "progress": 85,
-        "due": "2026-12-19"
+        "due": "2026-12-20"
       }
     ]
   },
