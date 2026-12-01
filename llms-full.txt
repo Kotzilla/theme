@@ -3,16 +3,16 @@
 > Kova is a commercial multipurpose Tailwind CSS 4 & KTUI web theme (10 static HTML pages, zero jQuery) with 6 complete frontends (Admin Dashboard, E-Commerce Storefront, Online Newspaper, Restaurant & Kitchen Suite, Personal Blog, and Developer Portfolio), 10 languages with automatic RTL, 13 full-palette theme presets, and Laravel, Livewire, React, Vue, and Next.js starter kits.
 
 ## Key Pages
-- [Admin Dashboard](index.html): Analytics, KPIs, CRM, Invoices, Helpdesk, Inbox, Kanban, Maps, Calendar, and UI kit.
-- [All Live Demos](demos.html): Overview of every frontend included in the bundle.
-- [SaaS Landing](landing.html): Product showcase, features, and live demo previews.
-- [Pricing & Licences](pricing.html): One-time licences from $0 (MIT Lite) to $399 (Enterprise).
-- [Hardware Storefront](shop.html): Full e-commerce storefront with filters, cart, checkout, and custom keyboard builder.
-- [Online Newspaper](news.html): Editorial magazine with categories, long-form articles, and CMS posts table.
-- [Restaurant & Online Ordering](resto.html): Bistro site, dish modifiers, checkout, table booking, and Kitchen Display System (KDS).
-- [Personal Blog](blog.html): Quiet ink-and-paper personal blog with topic filters, reading progress, bookmarks, archive, and About/Now page.
-- [Developer Portfolio](portfolio.html): Terminal-style developer portfolio with theme-switcher support, contribution heatmap, and writing feed.
-- [Documentation](docs.html): Setup guide for Tailwind CSS 4, theme presets, i18n, and starter kits.
+- [Admin Dashboard](https://kova.kotzilla.me/lite/): Analytics, KPIs, CRM, Invoices, Helpdesk, Inbox, Kanban, Maps, Calendar, and UI kit.
+- [All Live Demos](https://kova.kotzilla.me/lite/demos.html): Overview of every frontend included in the bundle.
+- [SaaS Landing](https://kova.kotzilla.me/lite/landing.html): Product showcase, features, and live demo previews.
+- [Pricing & Licences](https://kova.kotzilla.me/lite/pricing.html): One-time licences from $0 (MIT Lite) to $399 (Enterprise).
+- [Hardware Storefront](https://kova.kotzilla.me/lite/shop.html): Full e-commerce storefront with filters, cart, checkout, and custom keyboard builder.
+- [Online Newspaper](https://kova.kotzilla.me/lite/news.html): Editorial magazine with categories, long-form articles, and CMS posts table.
+- [Restaurant & Online Ordering](https://kova.kotzilla.me/lite/resto.html): Bistro site, dish modifiers, checkout, table booking, and Kitchen Display System (KDS).
+- [Personal Blog](https://kova.kotzilla.me/lite/blog.html): Quiet ink-and-paper personal blog with topic filters, reading progress, bookmarks, archive, and About/Now page.
+- [Developer Portfolio](https://kova.kotzilla.me/lite/portfolio.html): Terminal-style developer portfolio with theme-switcher support, contribution heatmap, and writing feed.
+- [Documentation](https://kova.kotzilla.me/lite/docs.html): Setup guide for Tailwind CSS 4, theme presets, i18n, and starter kits.
 
 ## Pricing (One-Time Payment, No Subscription)
 - **Lite** ($0, free forever): The admin shell and core pages to start a project today.
@@ -29,14 +29,14 @@
 - **Readable by design**: Every status colour passes 4.5:1 contrast, keyboard-friendly menus, reduced-motion support.
 
 ## Recent Blog Essays
-- [Building a Personal Site That Still Works in Ten Years](blog-post-small-web-that-lasts.html) (November 24, 2026): Why I moved my writing back to plain HTML, CSS custom properties, and a single folder of text files I actually own.
-- [Typography Choices That Make Long Essays Effortless to Read](blog-post-typography-for-quiet-reading.html) (November 11, 2026): Measure, line-height, and why a calm 68-character column beats clever visual flourishes every single time.
-- [Early Fog on the Chiang Dao Ridge](blog-post-ridge-lines-chiang-dao.html) (October 28, 2026): Notes from a 28 km cool-season loop through limestone clouds, cedar scent, and a thermos of black coffee at dawn.
-- [The Quiet Habit of a Five-Line Daily Work Log](blog-post-notes-on-keeping-a-work-log.html) (October 9, 2026): How writing five plain sentences at the end of every workday replaced half my productivity apps.
-- [Designing a Dark Mode That Feels Like Evening Paper](blog-post-designing-dark-mode-with-restraint.html) (September 19, 2026): Moving away from pitch-black surfaces and neon borders toward calm slate tones and balanced accent ink.
+- [Building a Personal Site That Still Works in Ten Years](https://kova.kotzilla.me/lite/blog-post-small-web-that-lasts.html) (November 24, 2026): Why I moved my writing back to plain HTML, CSS custom properties, and a single folder of text files I actually own.
+- [Typography Choices That Make Long Essays Effortless to Read](https://kova.kotzilla.me/lite/blog-post-typography-for-quiet-reading.html) (November 11, 2026): Measure, line-height, and why a calm 68-character column beats clever visual flourishes every single time.
+- [Early Fog on the Chiang Dao Ridge](https://kova.kotzilla.me/lite/blog-post-ridge-lines-chiang-dao.html) (October 28, 2026): Notes from a 28 km cool-season loop through limestone clouds, cedar scent, and a thermos of black coffee at dawn.
+- [The Quiet Habit of a Five-Line Daily Work Log](https://kova.kotzilla.me/lite/blog-post-notes-on-keeping-a-work-log.html) (October 9, 2026): How writing five plain sentences at the end of every workday replaced half my productivity apps.
+- [Designing a Dark Mode That Feels Like Evening Paper](https://kova.kotzilla.me/lite/blog-post-designing-dark-mode-with-restraint.html) (September 19, 2026): Moving away from pitch-black surfaces and neon borders toward calm slate tones and balanced accent ink.
 
 ## Full Context
-- [Extended AI reference (llms-full.txt)](llms-full.txt)
+- [Extended AI reference (llms-full.txt)](https://kova.kotzilla.me/lite/llms-full.txt)
 
 ## Frequently Asked Questions
 ### Is it a subscription?

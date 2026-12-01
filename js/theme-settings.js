@@ -7,7 +7,7 @@
  * The allowed values come from theme/data/theme-options.js (window.ThemeOptions),
  * the same file that builds the cog's buttons and the base.njk pre-paint script.
  * Settings: mode, theme-preset, theme-color, sidebar, sidebar-style, menu-active,
- * header-style, header-layout, content-width, card-skin, radius, density, dir, lang.
+ * header-style, header-layout, content-width, card-skin, backdrop, radius, density, dir, lang.
  *
  * Buttons: <button data-setting="sidebar-style" data-value="card">.
  * ApexCharts bake colours in when they render, so re-render after a colour switch.
@@ -23,6 +23,7 @@
     'mode': 'theme-mode',
     'theme-preset': 'theme-preset',
     'theme-color': 'theme-color',
+    'admin-skin': 'theme-admin-skin',
     'sidebar': 'theme-sidebar',
     'sidebar-style': 'theme-sidebar-style',
     'menu-active': 'theme-menu-active',
@@ -30,6 +31,7 @@
     'header-layout': 'theme-header-layout',
     'content-width': 'theme-content-width',
     'card-skin': 'theme-card-skin',
+    'backdrop': 'theme-backdrop',
     'radius': 'theme-radius',
     'density': 'theme-density',
     'dir': 'theme-dir',
@@ -124,7 +126,7 @@
         save('sidebar', '');
       }
     }
-    if ((name === 'theme-color' || name === 'theme-preset' || name === 'mode') && window.ThemeRender && window.ThemeRender.all) {
+    if ((name === 'theme-color' || name === 'theme-preset' || name === 'admin-skin' || name === 'mode') && window.ThemeRender && window.ThemeRender.all) {
       window.ThemeRender.all();
     }
   }
@@ -195,6 +197,7 @@
       ['preset', 'theme-preset'],
       ['mode', 'mode'],
       ['color', 'theme-color'],
+      ['skin', 'admin-skin'],
       ['sidebar', 'sidebar'],
       ['sidebar-style', 'sidebar-style'],
       ['menu-active', 'menu-active'],
@@ -202,6 +205,7 @@
       ['header-layout', 'header-layout'],
       ['content-width', 'content-width'],
       ['card-skin', 'card-skin'],
+      ['backdrop', 'backdrop'],
       ['radius', 'radius'],
       ['density', 'density'],
       ['lang', 'lang'],
@@ -229,6 +233,7 @@
       mode: readSetting('mode') || 'light',
       preset: readSetting('theme-preset'),
       color: readSetting('theme-color'),
+      adminSkin: readSetting('admin-skin'),
       sidebar: readSetting('sidebar'),
       sidebarStyle: readSetting('sidebar-style'),
       menuActive: readSetting('menu-active'),
@@ -236,6 +241,7 @@
       headerLayout: readSetting('header-layout'),
       contentWidth: readSetting('content-width'),
       cardSkin: readSetting('card-skin'),
+      backdrop: readSetting('backdrop'),
       radius: readSetting('radius'),
       density: readSetting('density'),
       lang: readSetting('lang') || 'en',
@@ -254,6 +260,7 @@
       'mode': cfg.mode === 'dark' || cfg.mode === 'system' ? cfg.mode : '',
       'theme-preset': cfg.preset || '',
       'theme-color': cfg.preset ? '' : (cfg.color || ''),
+      'admin-skin': cfg.adminSkin || '',
       'sidebar': cfg.preset ? '' : (cfg.sidebar || ''),
       'sidebar-style': cfg.sidebarStyle || '',
       'menu-active': cfg.menuActive || '',
@@ -261,6 +268,7 @@
       'header-layout': cfg.headerLayout || '',
       'content-width': cfg.contentWidth || '',
       'card-skin': cfg.cardSkin || '',
+      'backdrop': cfg.backdrop || '',
       'radius': cfg.radius || '',
       'density': cfg.density || '',
       'lang': cfg.lang && cfg.lang !== 'en' ? cfg.lang : '',

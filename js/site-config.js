@@ -16,6 +16,10 @@ window.SiteConfig = {
   // '' (Purple) | 'indigo' | 'blue' | 'sky' | 'teal' | 'green' | 'gold' | 'orange' | 'red' | 'rose' | 'brown' | 'mono'
   color: '',
 
+  // Admin visual skin (works in both Light & Dark mode):
+  // '' (Default) | 'transparent' | 'glass' | 'minimal' | 'paper' | 'enterprise'
+  adminSkin: '',
+
   // Sidebar surface: '' (Light) | 'dark'
   sidebar: '',
 
@@ -36,6 +40,9 @@ window.SiteConfig = {
 
   // Card skin: '' (Elevated shadow) | 'bordered'
   cardSkin: '',
+
+  // Modal/drawer backdrop: '' (Dim + blur) | 'dim' (darker, no blur) | 'clear' (no overlay, panel shadow only)
+  backdrop: '',
 
   // Corner radius: '' (Default 15px) | 'sharp' | 'soft'
   radius: '',

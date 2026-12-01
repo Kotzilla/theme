@@ -9,32 +9,34 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="Kova">
   <meta name="theme-color" content="#8C57FF">
+<link rel="canonical" href="https://kova.kotzilla.me/lite/analytics.html">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLMs.txt">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kova">
   <meta property="og:title" content="Analytics | Kova">
   <meta property="og:description" content="Real-time traffic, conversion funnel, audience geography, and revenue analytics dashboard in Kova.">
-<meta property="og:image" content="assets/media/app/logo.jpeg">
+<meta property="og:url" content="https://kova.kotzilla.me/lite/analytics.html">
+<meta property="og:image" content="https://kova.kotzilla.me/lite/assets/media/app/logo.jpeg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Analytics | Kova">
   <meta name="twitter:description" content="Real-time traffic, conversion funnel, audience geography, and revenue analytics dashboard in Kova.">
-<meta name="twitter:image" content="assets/media/app/logo.jpeg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics | Kova","description":"Real-time traffic, conversion funnel, audience geography, and revenue analytics dashboard in Kova."}</script>
+<meta name="twitter:image" content="https://kova.kotzilla.me/lite/assets/media/app/logo.jpeg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics | Kova","description":"Real-time traffic, conversion funnel, audience geography, and revenue analytics dashboard in Kova.","url":"https://kova.kotzilla.me/lite/analytics.html"}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx38kl3w">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx4dy6cy">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx38kl3w">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx38kl3w">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx38kl3w">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx4dy6cy">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx4dy6cy">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx4dy6cy">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx38kl3w">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx38kl3w">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx38kl3w">
-  <script src="js/site-config.js?v=mx38kl3w"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx4dy6cy">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx4dy6cy">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mx4dy6cy">
+  <script src="js/site-config.js?v=mx4dy6cy"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -60,7 +62,7 @@
       }
     };
     // Cog options from theme/data/theme-options.js; theme-settings.js reads them too.
-    window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","barbie","noir-gold","tokyo-night","nord-frost","gruvbox","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"sidebar-style":["bordered","card","floating","rail"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
+    window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","barbie","noir-gold","tokyo-night","nord-frost","gruvbox","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"admin-skin":["minimal"],"sidebar-style":["bordered","card","floating","rail"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"backdrop":["dim","clear"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
     // Runs before paint so there is no light-mode flash.
     // Precedence: URL query params (?preset=tokyo-night&color=teal&dir=rtl...) > cookies/localStorage > js/site-config.js.
     (function () {
@@ -76,6 +78,7 @@
             'mode': ['mode'],
             'theme-preset': ['preset', 'theme-preset'],
             'theme-color': ['color', 'theme-color'],
+            'admin-skin': ['skin', 'admin-skin'],
             'sidebar': ['sidebar'],
             'sidebar-style': ['sidebar-style'],
             'menu-active': ['menu-active'],
@@ -83,6 +86,7 @@
             'header-layout': ['header-layout'],
             'content-width': ['content-width'],
             'card-skin': ['card-skin'],
+            'backdrop': ['backdrop'],
             'radius': ['radius'],
             'density': ['density'],
             'dir': ['dir'],
@@ -90,9 +94,10 @@
           };
           var storeMap = {
             'mode': 'theme-mode', 'theme-preset': 'theme-preset', 'theme-color': 'theme-color',
+            'admin-skin': 'theme-admin-skin',
             'sidebar': 'theme-sidebar', 'sidebar-style': 'theme-sidebar-style', 'menu-active': 'theme-menu-active',
             'header-style': 'theme-header-style', 'header-layout': 'theme-header-layout',
-            'content-width': 'theme-content-width', 'card-skin': 'theme-card-skin',
+            'content-width': 'theme-content-width', 'card-skin': 'theme-card-skin', 'backdrop': 'theme-backdrop',
             'radius': 'theme-radius', 'density': 'theme-density', 'dir': 'theme-dir', 'lang': 'theme-lang'
           };
           Object.keys(aliases).forEach(function (key) {
@@ -135,6 +140,7 @@
       [
         ['theme-preset', 'theme-preset', cfg.preset],
         ['theme-color', 'theme-color', preset ? '' : cfg.color],
+        ['admin-skin', 'theme-admin-skin', cfg.adminSkin],
         ['sidebar', 'theme-sidebar', preset ? '' : cfg.sidebar],
         ['sidebar-style', 'theme-sidebar-style', cfg.sidebarStyle],
         ['menu-active', 'theme-menu-active', cfg.menuActive],
@@ -142,6 +148,7 @@
         ['header-layout', 'theme-header-layout', cfg.headerLayout],
         ['content-width', 'theme-content-width', cfg.contentWidth],
         ['card-skin', 'theme-card-skin', cfg.cardSkin],
+        ['backdrop', 'theme-backdrop', cfg.backdrop],
         ['radius', 'theme-radius', cfg.radius],
         ['density', 'theme-density', cfg.density]
       ].forEach(function (s) {
@@ -240,19 +247,19 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.dashboard">Overview</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/dashboard-ecommerce.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.dashboard-ecommerce">E-Commerce</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/dashboard-saas.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.dashboard-saas">SaaS &amp; MRR</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/dashboard-crm.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.dashboard-crm">CRM &amp; Sales</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/dashboard-ops.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.dashboard-ops">Operations</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
@@ -262,30 +269,30 @@
       <i class="ti ti-chart-pie ti-filled text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.analytics">Analytics</span>
     </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/reports.html" data-menu-item class="menu-link " >
       <i class="ti ti-file-text text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.reports">Reports</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/trading.html" data-menu-item class="menu-link " >
       <i class="ti ti-currency-bitcoin text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.trading">BTC Trading</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
     <div data-menu-heading class="flex items-center gap-3 pt-5 pb-2 pe-6 text-xs uppercase tracking-wide text-muted-foreground/70">
       <span class="w-4 h-px bg-border"></span><span data-i18n="sec.Frontend">Frontend</span>
     </div>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/demos.html" data-menu-item class="menu-link " >
       <i class="ti ti-apps text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.demos">All Demos</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/landing.html" data-menu-item class="menu-link " >
       <i class="ti ti-rocket text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.landing">SaaS Landing</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/pricing.html" data-menu-item class="menu-link " >
       <i class="ti ti-discount-check text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.pricing">Pricing</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/portfolio.html" data-menu-item class="menu-link " >
       <i class="ti ti-user-code text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.portfolio">Dev Portfolio</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
@@ -296,27 +303,27 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/shop.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.shop">Shop Home</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/shop-product-prd-101.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.shop-product">Product Page</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/shop-cart.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.shop-cart">Cart</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/shop-checkout.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.shop-checkout">Checkout</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/shop-builder.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.shop-builder">Build a Board</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/shop-account.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.shop-account">Customer Account</span>
         </a>
@@ -329,15 +336,15 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/news.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.news">Front Page</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/news-article-art-01.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.news-article">Article</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/news-category-tech.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.news-category">Section</span>
         </a>
@@ -350,23 +357,23 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/resto.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.resto">Home</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/resto-menu.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.resto-menu">Menu &amp; Ordering</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/resto-checkout.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.resto-checkout">Checkout</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/resto-order.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.resto-order">Order Status</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/resto-reserve.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.resto-reserve">Book a Table</span>
         </a>
@@ -379,19 +386,19 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/blog.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.blog">Blog Home</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/blog-post-small-web-that-lasts.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.blog-post">Essay</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/blog-archive.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.blog-archive">Archive</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/blog-about.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.blog-about">About &amp; Now</span>
         </a>
@@ -404,11 +411,11 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/real-estate.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.real-estate">Island Home</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/real-estate-detail-kp-01.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.real-estate-detail">Property View</span>
         </a>
@@ -424,11 +431,11 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/orders.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.orders">Orders</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/products.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.products">Products Catalog</span>
         </a>
@@ -441,39 +448,39 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-dashboard.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-dashboard">Overview</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-orders.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-orders">Live Orders</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-kitchen.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-kitchen">Kitchen Display</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-menu.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-menu">Menu &amp; Dishes</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-modifiers.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-modifiers">Modifiers</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-bookings.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-bookings">Reservations</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-hours.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-hours">Opening Hours</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-holidays.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-holidays">Holidays</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ra-promotions.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ra-promotions">Promotions</span>
         </a>
@@ -486,19 +493,19 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/projects.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.projects">All Projects</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/project-detail.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.project-detail">Project Info</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/project-timeline.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.project-timeline">Timeline</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/kanban.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.kanban">Kanban Board</span>
         </a>
@@ -511,15 +518,15 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/invoices.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.invoices">Invoice List</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/invoice-inv-1047.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.invoice">Invoice Preview</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/invoice-builder.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.invoice-builder">Invoice Builder</span>
         </a>
@@ -532,11 +539,11 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/crm-contacts.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.crm-contacts">Contacts</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/crm-deals.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.crm-deals">Deals Pipeline</span>
         </a>
@@ -549,17 +556,17 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/inbox.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.inbox">Email Inbox</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/helpdesk.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.helpdesk">Helpdesk</span>
         </a>
       </div>
     </div>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/posts.html" data-menu-item class="menu-link " >
       <i class="ti ti-file-text text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.posts">Posts</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
@@ -573,41 +580,41 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/users.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.users">Users List</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/user-detail.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.user-detail">User Details</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/roles.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.roles">Roles &amp; RBAC</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/role-detail.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.role-detail">Role Details</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/permissions.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.permissions">Permissions</span>
         </a>
       </div>
     </div>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/ai-studio.html" data-menu-item class="menu-link " >
       <i class="ti ti-sparkles text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.ai-studio">AI Studio</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/chat.html" data-menu-item class="menu-link " >
       <i class="ti ti-messages text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.chat">Chat</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/calendar.html" data-menu-item class="menu-link " >
       <i class="ti ti-calendar text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.calendar">Calendar</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/file-manager.html" data-menu-item class="menu-link " >
       <i class="ti ti-folder text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.file-manager">File Manager</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
@@ -618,23 +625,23 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/maps.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.maps">Property Map</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/route-map.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.route-map">Trek Route</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/event-map.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.event-map">Oktoberfest Zones</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/race-map.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.race-map">24h Nordschleife Live</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/trail-live.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.trail-live">Trail Race Live</span>
         </a>
@@ -650,7 +657,7 @@
         <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ui-elements.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ui-elements">UI Elements</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
@@ -658,47 +665,47 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.buttons">Buttons</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/colors.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.colors">Colors</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/headers.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.headers">Headers</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/hero-search.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.hero-search">Hero Search</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/cards.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.cards">Cards</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/containers.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.containers">Containers</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/symbols.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.symbols">Symbols</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/animations.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.animations">Animations</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/timeline.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.timeline">Timeline</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/tree-view.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.tree-view">Tree View</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/empty-states.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.empty-states">Empty States</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/ai-inputs.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.ai-inputs">AI Chat Inputs</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
@@ -715,11 +722,11 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.forms-basic">Basic</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/forms-advanced.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.forms-advanced">Advanced</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/forms-wizard.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.forms-wizard">Multi-Step Wizard</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
@@ -732,19 +739,19 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/media-sliders.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.media-sliders">Media &amp; Sliders</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/parallax.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.parallax">Parallax Effects</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/cookie-consent.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.cookie-consent">Cookie Consent</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/intro-tour.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.intro-tour">Guided Tour (Driver.js)</span>
         </a>
@@ -758,11 +765,11 @@
       <i class="ti ti-article text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.typography">Typography</span>
     </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/charts.html" data-menu-item class="menu-link " >
       <i class="ti ti-chart-area-line text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.charts">Charts</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/email-templates.html" data-menu-item class="menu-link " >
       <i class="ti ti-mail-opened text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.email-templates">Email Templates</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
@@ -776,19 +783,19 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/profile.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.profile">Profile Overview</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/settings.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.settings">Settings &amp; API Keys</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/security.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.security">Security &amp; Sessions</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/billing.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.billing">Billing &amp; Invoices</span>
         </a>
@@ -817,15 +824,15 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.auth-reset-password">Reset Password</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/auth-verify-email.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.auth-verify-email">Verify Email</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/auth-confirm-password.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.auth-confirm-password">Confirm Password</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/auth-two-factor.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.auth-two-factor">Two-Factor (2FA)</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
@@ -850,7 +857,7 @@
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.error-500">500 Server Error</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/error-maintenance.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.error-maintenance">Maintenance</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        </a>
@@ -863,25 +870,25 @@
 <span class="badge-primary text-[10px] shrink-0">Pro</span>        <i class="ti ti-chevron-right menu-chevron text-base"></i>
       </button>
       <div data-submenu-list class="mt-1 flex flex-col gap-1 hidden">
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/webhooks.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.webhooks">Webhooks</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/audit-log.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.audit-log">Audit Log</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/status.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.status">System Status</span>
         </a>
-        <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-child class="menu-link menu-sublink " >
+        <a href="https://kova.kotzilla.me/changelog.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.changelog">Changelog</span>
         </a>
       </div>
     </div>
-    <a href="https://github.com/Kotzilla/theme#kova-pro" data-menu-item class="menu-link " >
+    <a href="https://kova.kotzilla.me/docs.html" data-menu-item class="menu-link " >
       <i class="ti ti-book text-[1.375rem]"></i>
       <span class="grow" data-menu-title data-i18n="menu.docs">Documentation</span>
 <span class="badge-primary text-[10px] shrink-0">Pro</span>    </a>
@@ -998,14 +1005,14 @@
           </button>
           <div class="kt-dropdown-menu w-56 p-1.5" data-kt-dropdown-menu="true">
             <ul class="kt-dropdown-menu-sub">
-              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store"></i><span data-i18n="menu.storefront-group">Hardware Store</span></a></li>
-              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-news"></i><span data-i18n="menu.newspaper-group">Newspaper</span></a></li>
-              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2"></i><span data-i18n="menu.restaurant-group">Restaurant</span></a></li>
-              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-notebook"></i><span data-i18n="menu.blog-group">Personal Blog</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/shop.html"><i class="ti ti-building-store"></i><span data-i18n="menu.storefront-group">Hardware Store</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/news.html"><i class="ti ti-news"></i><span data-i18n="menu.newspaper-group">Newspaper</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/resto.html"><i class="ti ti-tools-kitchen-2"></i><span data-i18n="menu.restaurant-group">Restaurant</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/blog.html"><i class="ti ti-notebook"></i><span data-i18n="menu.blog-group">Personal Blog</span></a></li>
             </ul>
             <div class="my-1.5 h-px bg-border"></div>
             <ul class="kt-dropdown-menu-sub">
-              <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-apps"></i><span data-i18n="nav.allDemos">All Demos</span></a></li>
+              <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/demos.html"><i class="ti ti-apps"></i><span data-i18n="nav.allDemos">All Demos</span></a></li>
             </ul>
           </div>
         </li>
@@ -1034,7 +1041,7 @@
                 <div class="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">Documentation</div>
                 <ul class="flex flex-col gap-1">
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/docs.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-book"></i>
                       </span>
@@ -1045,7 +1052,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/docs.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-packages"></i>
                       </span>
@@ -1056,7 +1063,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/docs.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-world"></i>
                       </span>
@@ -1067,7 +1074,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/docs.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-sparkles"></i>
                       </span>
@@ -1127,7 +1134,7 @@
                 <div class="mb-2.5 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">UI Components</div>
                 <ul class="flex flex-col gap-1">
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/headers.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-layout-navbar"></i>
                       </span>
@@ -1138,7 +1145,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/hero-search.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-search"></i>
                       </span>
@@ -1160,7 +1167,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/cards.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-layout-cards"></i>
                       </span>
@@ -1171,7 +1178,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/tree-view.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-binary-tree"></i>
                       </span>
@@ -1182,7 +1189,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/containers.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-box-margin"></i>
                       </span>
@@ -1193,7 +1200,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/ui-elements.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-alert-circle"></i>
                       </span>
@@ -1204,7 +1211,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/ui-elements.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-app-window"></i>
                       </span>
@@ -1215,7 +1222,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/ui-elements.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-stack-2"></i>
                       </span>
@@ -1237,7 +1244,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/timeline.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-timeline"></i>
                       </span>
@@ -1275,7 +1282,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/real-estate.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-home-search"></i>
                       </span>
@@ -1297,7 +1304,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/trading.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-currency-bitcoin"></i>
                       </span>
@@ -1308,7 +1315,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/users.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-neutral size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-users"></i>
                       </span>
@@ -1319,7 +1326,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/projects.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-briefcase"></i>
                       </span>
@@ -1330,7 +1337,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/project-timeline.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-calendar-time"></i>
                       </span>
@@ -1341,7 +1348,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/orders.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-shopping-cart"></i>
                       </span>
@@ -1352,7 +1359,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/chat.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-messages"></i>
                       </span>
@@ -1363,7 +1370,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/calendar.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-calendar"></i>
                       </span>
@@ -1374,7 +1381,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/maps.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-map-pin"></i>
                       </span>
@@ -1385,7 +1392,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/route-map.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-info size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-route"></i>
                       </span>
@@ -1396,7 +1403,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/event-map.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-beer"></i>
                       </span>
@@ -1429,7 +1436,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/profile.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-success size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-user-circle"></i>
                       </span>
@@ -1440,7 +1447,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/kanban.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-primary size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-layout-kanban"></i>
                       </span>
@@ -1451,7 +1458,7 @@
                     </a>
                   </li>
                   <li data-megamenu-item>
-                    <a href="https://github.com/Kotzilla/theme#kova-pro" class="megamenu-item" data-megamenu-link>
+                    <a href="https://kova.kotzilla.me/products.html" class="megamenu-item" data-megamenu-link>
                       <span class="icon-box-warning size-8 shrink-0 rounded-lg text-base">
                         <i class="ti ti-package"></i>
                       </span>
@@ -1475,7 +1482,7 @@
                 <i class="ti ti-sparkles text-primary text-sm"></i>
                 Every Typography section includes live HTML code examples.
               </span>
-              <a href="https://github.com/Kotzilla/theme#kova-pro" class="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline" data-megamenu-link>
+              <a href="https://kova.kotzilla.me/docs.html" class="inline-flex shrink-0 items-center gap-1 font-medium text-primary hover:underline" data-megamenu-link>
                 Open Full Docs <i class="ti ti-arrow-right text-sm"></i>
               </a>
             </div>
@@ -1507,11 +1514,11 @@
       <div class="kt-dropdown-menu w-56 p-1.5" data-kt-dropdown-menu="true">
         <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/80">Quick Create</div>
         <ul class="kt-dropdown-menu-sub">
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-user-plus text-primary"></i><span>New User</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-package text-success"></i><span>New Product</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-shopping-cart-plus text-info"></i><span>New Order</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-folder-plus text-warning"></i><span>New Project</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-file-analytics text-destructive"></i><span>New Report</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/users.html"><i class="ti ti-user-plus text-primary"></i><span>New User</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/products.html"><i class="ti ti-package text-success"></i><span>New Product</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/orders.html"><i class="ti ti-shopping-cart-plus text-info"></i><span>New Order</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/projects.html"><i class="ti ti-folder-plus text-warning"></i><span>New Project</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/reports.html"><i class="ti ti-file-analytics text-destructive"></i><span>New Report</span></a></li>
         </ul>
       </div>
     </div>
@@ -1524,7 +1531,7 @@
       <div class="kt-dropdown-menu w-80 p-3" data-kt-dropdown-menu="true">
         <div class="flex items-center justify-between px-1 pb-2.5">
           <span class="text-sm font-semibold text-foreground">App Shortcuts</span>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="text-xs font-medium text-primary hover:underline">All Demos</a>
+          <a href="https://kova.kotzilla.me/demos.html" class="text-xs font-medium text-primary hover:underline">All Demos</a>
         </div>
         <div class="grid grid-cols-3 gap-1.5">
           <a href="index.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
@@ -1535,31 +1542,31 @@
             <span class="icon-box-info size-9 rounded-lg text-lg"><i class="ti ti-chart-bar"></i></span>
             <span class="text-xs font-medium text-foreground">Analytics</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/projects.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-warning size-9 rounded-lg text-lg"><i class="ti ti-briefcase"></i></span>
             <span class="text-xs font-medium text-foreground">Projects</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/kanban.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-success size-9 rounded-lg text-lg"><i class="ti ti-layout-kanban"></i></span>
             <span class="text-xs font-medium text-foreground">Kanban</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/calendar.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-danger size-9 rounded-lg text-lg"><i class="ti ti-calendar"></i></span>
             <span class="text-xs font-medium text-foreground">Calendar</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/file-manager.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-primary size-9 rounded-lg text-lg"><i class="ti ti-folder"></i></span>
             <span class="text-xs font-medium text-foreground">Files</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/chat.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-info size-9 rounded-lg text-lg"><i class="ti ti-messages"></i></span>
             <span class="text-xs font-medium text-foreground">Chat</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/reports.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-success size-9 rounded-lg text-lg"><i class="ti ti-report-analytics"></i></span>
             <span class="text-xs font-medium text-foreground">Reports</span>
           </a>
-          <a href="https://github.com/Kotzilla/theme#kova-pro" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
+          <a href="https://kova.kotzilla.me/settings.html" class="flex flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors hover:bg-muted/70">
             <span class="icon-box-neutral size-9 rounded-lg text-lg"><i class="ti ti-adjustments"></i></span>
             <span class="text-xs font-medium text-foreground">Settings</span>
           </a>
@@ -1606,15 +1613,15 @@
           </div>
         </div>
         
-        <div class="px-1 pt-1"><a href="https://github.com/Kotzilla/theme#kova-pro" class="kt-btn kt-btn-sm kt-btn-primary w-full"><i class="ti ti-crown"></i>Get Pro</a></div>
+        <div class="px-1 pt-1"><a href="https://kova.kotzilla.me/pricing.html" class="kt-btn kt-btn-sm kt-btn-primary w-full"><i class="ti ti-crown"></i>Get Pro</a></div>
         <div class="my-1.5 h-px bg-border"></div>
         <ul class="kt-dropdown-menu-sub">
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-user"></i><span data-i18n="nav.profile">Team &amp; Profile</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/users.html"><i class="ti ti-user"></i><span data-i18n="nav.profile">Team &amp; Profile</span></a></li>
           <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-kt-drawer-toggle="#theme_customizer"><i class="ti ti-settings"></i><span data-i18n="nav.appearance">Appearance Settings</span></button></li>
           <li><a class="kt-dropdown-menu-link" href="typography.html"><i class="ti ti-book"></i><span data-i18n="menu.docs">Documentation</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store"></i><span data-i18n="nav.viewStore">View Storefront</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-news"></i><span data-i18n="nav.viewNews">View Newspaper</span></a></li>
-          <li><a class="kt-dropdown-menu-link" href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-apps"></i><span data-i18n="nav.allDemos">All Demos</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/shop.html"><i class="ti ti-building-store"></i><span data-i18n="nav.viewStore">View Storefront</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/news.html"><i class="ti ti-news"></i><span data-i18n="nav.viewNews">View Newspaper</span></a></li>
+          <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/demos.html"><i class="ti ti-apps"></i><span data-i18n="nav.allDemos">All Demos</span></a></li>
         </ul>
         <div class="my-1.5 h-px bg-border"></div>
         <ul class="kt-dropdown-menu-sub">
@@ -1636,13 +1643,13 @@
         <ul class="kt-dropdown-menu-sub">
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Dashboard</li>
           <li><a class="kt-dropdown-menu-link " href="index.html"><i class="ti ti-home text-sm"></i><span>Overview</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-home text-sm"></i><span>E-Commerce</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-home text-sm"></i><span>SaaS &amp; MRR</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-home text-sm"></i><span>CRM &amp; Sales</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-home text-sm"></i><span>Operations</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-ecommerce.html"><i class="ti ti-home text-sm"></i><span>E-Commerce</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-saas.html"><i class="ti ti-home text-sm"></i><span>SaaS &amp; MRR</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-crm.html"><i class="ti ti-home text-sm"></i><span>CRM &amp; Sales</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-ops.html"><i class="ti ti-home text-sm"></i><span>Operations</span></a></li>
           <li><a class="kt-dropdown-menu-link text-primary font-semibold" href="analytics.html"><i class="ti ti-chart-pie"></i><span>Analytics</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-file-text"></i><span>Reports</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-currency-bitcoin"></i><span>BTC Trading</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/reports.html"><i class="ti ti-file-text"></i><span>Reports</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/trading.html"><i class="ti ti-currency-bitcoin"></i><span>BTC Trading</span></a></li>
         </ul>
       </div>
     </div>
@@ -1654,35 +1661,35 @@
       </button>
       <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
         <ul class="kt-dropdown-menu-sub">
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-apps"></i><span>All Demos</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-rocket"></i><span>SaaS Landing</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-discount-check"></i><span>Pricing</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-user-code"></i><span>Dev Portfolio</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/demos.html"><i class="ti ti-apps"></i><span>All Demos</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/landing.html"><i class="ti ti-rocket"></i><span>SaaS Landing</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/pricing.html"><i class="ti ti-discount-check"></i><span>Pricing</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/portfolio.html"><i class="ti ti-user-code"></i><span>Dev Portfolio</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Storefront</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store text-sm"></i><span>Shop Home</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store text-sm"></i><span>Product Page</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store text-sm"></i><span>Cart</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store text-sm"></i><span>Checkout</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store text-sm"></i><span>Build a Board</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-building-store text-sm"></i><span>Customer Account</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/shop.html"><i class="ti ti-building-store text-sm"></i><span>Shop Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/shop-product-prd-101.html"><i class="ti ti-building-store text-sm"></i><span>Product Page</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/shop-cart.html"><i class="ti ti-building-store text-sm"></i><span>Cart</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/shop-checkout.html"><i class="ti ti-building-store text-sm"></i><span>Checkout</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/shop-builder.html"><i class="ti ti-building-store text-sm"></i><span>Build a Board</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/shop-account.html"><i class="ti ti-building-store text-sm"></i><span>Customer Account</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Newspaper</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-news text-sm"></i><span>Front Page</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-news text-sm"></i><span>Article</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-news text-sm"></i><span>Section</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/news.html"><i class="ti ti-news text-sm"></i><span>Front Page</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/news-article-art-01.html"><i class="ti ti-news text-sm"></i><span>Article</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/news-category-tech.html"><i class="ti ti-news text-sm"></i><span>Section</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Restaurant</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Home</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Menu &amp; Ordering</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Checkout</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Order Status</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Book a Table</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/resto.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/resto-menu.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Menu &amp; Ordering</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/resto-checkout.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Checkout</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/resto-order.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Order Status</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/resto-reserve.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Book a Table</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Personal Blog</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>Blog Home</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>Essay</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>Archive</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-notebook text-sm"></i><span>About &amp; Now</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/blog.html"><i class="ti ti-notebook text-sm"></i><span>Blog Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/blog-post-small-web-that-lasts.html"><i class="ti ti-notebook text-sm"></i><span>Essay</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/blog-archive.html"><i class="ti ti-notebook text-sm"></i><span>Archive</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/blog-about.html"><i class="ti ti-notebook text-sm"></i><span>About &amp; Now</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Real Estate</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-home-search text-sm"></i><span>Island Home</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-home-search text-sm"></i><span>Property View</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/real-estate.html"><i class="ti ti-home-search text-sm"></i><span>Island Home</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/real-estate-detail-kp-01.html"><i class="ti ti-home-search text-sm"></i><span>Property View</span></a></li>
         </ul>
       </div>
     </div>
@@ -1695,34 +1702,34 @@
       <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
         <ul class="kt-dropdown-menu-sub">
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">E-Commerce</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-shopping-cart text-sm"></i><span>Orders</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-shopping-cart text-sm"></i><span>Products Catalog</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/orders.html"><i class="ti ti-shopping-cart text-sm"></i><span>Orders</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/products.html"><i class="ti ti-shopping-cart text-sm"></i><span>Products Catalog</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Restaurant Admin</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Overview</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Live Orders</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Kitchen Display</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Menu &amp; Dishes</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Modifiers</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Reservations</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Opening Hours</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Holidays</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Promotions</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-dashboard.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Overview</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-orders.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Live Orders</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-kitchen.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Kitchen Display</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-menu.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Menu &amp; Dishes</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-modifiers.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Modifiers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-bookings.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Reservations</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-hours.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Opening Hours</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-holidays.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Holidays</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ra-promotions.html"><i class="ti ti-tools-kitchen-2 text-sm"></i><span>Promotions</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Projects</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-briefcase text-sm"></i><span>All Projects</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-briefcase text-sm"></i><span>Project Info</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-briefcase text-sm"></i><span>Timeline</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-briefcase text-sm"></i><span>Kanban Board</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/projects.html"><i class="ti ti-briefcase text-sm"></i><span>All Projects</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/project-detail.html"><i class="ti ti-briefcase text-sm"></i><span>Project Info</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/project-timeline.html"><i class="ti ti-briefcase text-sm"></i><span>Timeline</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/kanban.html"><i class="ti ti-briefcase text-sm"></i><span>Kanban Board</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Invoices</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-file-invoice text-sm"></i><span>Invoice List</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-file-invoice text-sm"></i><span>Invoice Preview</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-file-invoice text-sm"></i><span>Invoice Builder</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/invoices.html"><i class="ti ti-file-invoice text-sm"></i><span>Invoice List</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/invoice-inv-1047.html"><i class="ti ti-file-invoice text-sm"></i><span>Invoice Preview</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/invoice-builder.html"><i class="ti ti-file-invoice text-sm"></i><span>Invoice Builder</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">CRM</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-address-book text-sm"></i><span>Contacts</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-address-book text-sm"></i><span>Deals Pipeline</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/crm-contacts.html"><i class="ti ti-address-book text-sm"></i><span>Contacts</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/crm-deals.html"><i class="ti ti-address-book text-sm"></i><span>Deals Pipeline</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Support</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-headset text-sm"></i><span>Email Inbox</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-headset text-sm"></i><span>Helpdesk</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-file-text"></i><span>Posts</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/inbox.html"><i class="ti ti-headset text-sm"></i><span>Email Inbox</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/helpdesk.html"><i class="ti ti-headset text-sm"></i><span>Helpdesk</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/posts.html"><i class="ti ti-file-text"></i><span>Posts</span></a></li>
         </ul>
       </div>
     </div>
@@ -1735,21 +1742,21 @@
       <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
         <ul class="kt-dropdown-menu-sub">
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">User Management</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Users List</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>User Details</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Roles &amp; RBAC</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Role Details</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-users text-sm"></i><span>Permissions</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles"></i><span>AI Studio</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-messages"></i><span>Chat</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-calendar"></i><span>Calendar</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-folder"></i><span>File Manager</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/users.html"><i class="ti ti-users text-sm"></i><span>Users List</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/user-detail.html"><i class="ti ti-users text-sm"></i><span>User Details</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/roles.html"><i class="ti ti-users text-sm"></i><span>Roles &amp; RBAC</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/role-detail.html"><i class="ti ti-users text-sm"></i><span>Role Details</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/permissions.html"><i class="ti ti-users text-sm"></i><span>Permissions</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ai-studio.html"><i class="ti ti-sparkles"></i><span>AI Studio</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/chat.html"><i class="ti ti-messages"></i><span>Chat</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/calendar.html"><i class="ti ti-calendar"></i><span>Calendar</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/file-manager.html"><i class="ti ti-folder"></i><span>File Manager</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Maps</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-map-pin text-sm"></i><span>Property Map</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-map-pin text-sm"></i><span>Trek Route</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-map-pin text-sm"></i><span>Oktoberfest Zones</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-map-pin text-sm"></i><span>24h Nordschleife Live</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-map-pin text-sm"></i><span>Trail Race Live</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/maps.html"><i class="ti ti-map-pin text-sm"></i><span>Property Map</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/route-map.html"><i class="ti ti-map-pin text-sm"></i><span>Trek Route</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/event-map.html"><i class="ti ti-map-pin text-sm"></i><span>Oktoberfest Zones</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/race-map.html"><i class="ti ti-map-pin text-sm"></i><span>24h Nordschleife Live</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/trail-live.html"><i class="ti ti-map-pin text-sm"></i><span>Trail Race Live</span></a></li>
         </ul>
       </div>
     </div>
@@ -1762,32 +1769,32 @@
       <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
         <ul class="kt-dropdown-menu-sub">
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">UI Components</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>UI Elements</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ui-elements.html"><i class="ti ti-components text-sm"></i><span>UI Elements</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="buttons.html"><i class="ti ti-components text-sm"></i><span>Buttons</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Colors</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Headers</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Hero Search</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Cards</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Containers</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Symbols</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Animations</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Timeline</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Tree View</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>Empty States</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-components text-sm"></i><span>AI Chat Inputs</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/colors.html"><i class="ti ti-components text-sm"></i><span>Colors</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/headers.html"><i class="ti ti-components text-sm"></i><span>Headers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/hero-search.html"><i class="ti ti-components text-sm"></i><span>Hero Search</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/cards.html"><i class="ti ti-components text-sm"></i><span>Cards</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/containers.html"><i class="ti ti-components text-sm"></i><span>Containers</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/symbols.html"><i class="ti ti-components text-sm"></i><span>Symbols</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/animations.html"><i class="ti ti-components text-sm"></i><span>Animations</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/timeline.html"><i class="ti ti-components text-sm"></i><span>Timeline</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/tree-view.html"><i class="ti ti-components text-sm"></i><span>Tree View</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/empty-states.html"><i class="ti ti-components text-sm"></i><span>Empty States</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/ai-inputs.html"><i class="ti ti-components text-sm"></i><span>AI Chat Inputs</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Forms</li>
           <li><a class="kt-dropdown-menu-link " href="forms-basic.html"><i class="ti ti-clipboard-list text-sm"></i><span>Basic</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-clipboard-list text-sm"></i><span>Advanced</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-clipboard-list text-sm"></i><span>Multi-Step Wizard</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/forms-advanced.html"><i class="ti ti-clipboard-list text-sm"></i><span>Advanced</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/forms-wizard.html"><i class="ti ti-clipboard-list text-sm"></i><span>Multi-Step Wizard</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Media &amp; Plugins</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles text-sm"></i><span>Media &amp; Sliders</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles text-sm"></i><span>Parallax Effects</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles text-sm"></i><span>Cookie Consent</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-sparkles text-sm"></i><span>Guided Tour (Driver.js)</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/media-sliders.html"><i class="ti ti-sparkles text-sm"></i><span>Media &amp; Sliders</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/parallax.html"><i class="ti ti-sparkles text-sm"></i><span>Parallax Effects</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/cookie-consent.html"><i class="ti ti-sparkles text-sm"></i><span>Cookie Consent</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/intro-tour.html"><i class="ti ti-sparkles text-sm"></i><span>Guided Tour (Driver.js)</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="datatables.html"><i class="ti ti-table"></i><span>DataTable</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="typography.html"><i class="ti ti-article"></i><span>Typography</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-chart-area-line"></i><span>Charts</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-mail-opened"></i><span>Email Templates</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/charts.html"><i class="ti ti-chart-area-line"></i><span>Charts</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/email-templates.html"><i class="ti ti-mail-opened"></i><span>Email Templates</span></a></li>
         </ul>
       </div>
     </div>
@@ -1800,29 +1807,29 @@
       <div class="kt-dropdown-menu w-60 max-h-[70vh] overflow-y-auto p-1.5" data-kt-dropdown-menu="true">
         <ul class="kt-dropdown-menu-sub">
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Account</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-settings text-sm"></i><span>Profile Overview</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-settings text-sm"></i><span>Settings &amp; API Keys</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-settings text-sm"></i><span>Security &amp; Sessions</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-settings text-sm"></i><span>Billing &amp; Invoices</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/profile.html"><i class="ti ti-settings text-sm"></i><span>Profile Overview</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/settings.html"><i class="ti ti-settings text-sm"></i><span>Settings &amp; API Keys</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/security.html"><i class="ti ti-settings text-sm"></i><span>Security &amp; Sessions</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/billing.html"><i class="ti ti-settings text-sm"></i><span>Billing &amp; Invoices</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Authentication</li>
           <li><a class="kt-dropdown-menu-link " href="auth-signin.html"><i class="ti ti-lock text-sm"></i><span>Sign In</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="auth-signup.html"><i class="ti ti-lock text-sm"></i><span>Sign Up</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="auth-forgot-password.html"><i class="ti ti-lock text-sm"></i><span>Forgot Password</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="auth-reset-password.html"><i class="ti ti-lock text-sm"></i><span>Reset Password</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-lock text-sm"></i><span>Verify Email</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-lock text-sm"></i><span>Confirm Password</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-lock text-sm"></i><span>Two-Factor (2FA)</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/auth-verify-email.html"><i class="ti ti-lock text-sm"></i><span>Verify Email</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/auth-confirm-password.html"><i class="ti ti-lock text-sm"></i><span>Confirm Password</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/auth-two-factor.html"><i class="ti ti-lock text-sm"></i><span>Two-Factor (2FA)</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Error Pages</li>
           <li><a class="kt-dropdown-menu-link " href="error-404.html"><i class="ti ti-alert-triangle text-sm"></i><span>404 Not Found</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="error-403.html"><i class="ti ti-alert-triangle text-sm"></i><span>403 Forbidden</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="error-500.html"><i class="ti ti-alert-triangle text-sm"></i><span>500 Server Error</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-alert-triangle text-sm"></i><span>Maintenance</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/error-maintenance.html"><i class="ti ti-alert-triangle text-sm"></i><span>Maintenance</span></a></li>
           <li class="px-2.5 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/75">Developer &amp; Ops</li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>Webhooks</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>Audit Log</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>System Status</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-terminal-2 text-sm"></i><span>Changelog</span></a></li>
-          <li><a class="kt-dropdown-menu-link " href="https://github.com/Kotzilla/theme#kova-pro"><i class="ti ti-book"></i><span>Documentation</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/webhooks.html"><i class="ti ti-terminal-2 text-sm"></i><span>Webhooks</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/audit-log.html"><i class="ti ti-terminal-2 text-sm"></i><span>Audit Log</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/status.html"><i class="ti ti-terminal-2 text-sm"></i><span>System Status</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/changelog.html"><i class="ti ti-terminal-2 text-sm"></i><span>Changelog</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/docs.html"><i class="ti ti-book"></i><span>Documentation</span></a></li>
         </ul>
       </div>
     </div>
@@ -1838,11 +1845,11 @@
     <nav aria-label="Quick module tabs" class="flex items-center gap-1 overflow-x-auto text-xs font-medium">
       <a href="index.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Dashboard</a>
       <a href="analytics.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 bg-primary/12 text-primary font-semibold">Analytics</a>
-      <a href="https://github.com/Kotzilla/theme#kova-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Projects</a>
-      <a href="https://github.com/Kotzilla/theme#kova-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Orders</a>
-      <a href="https://github.com/Kotzilla/theme#kova-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Users</a>
-      <a href="https://github.com/Kotzilla/theme#kova-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Headers</a>
-      <a href="https://github.com/Kotzilla/theme#kova-pro" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Docs</a>
+      <a href="https://kova.kotzilla.me/projects.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Projects</a>
+      <a href="https://kova.kotzilla.me/orders.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Orders</a>
+      <a href="https://kova.kotzilla.me/users.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Users</a>
+      <a href="https://kova.kotzilla.me/headers.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Headers</a>
+      <a href="https://kova.kotzilla.me/docs.html" class="rounded-lg px-2.5 py-1.5 transition-colors shrink-0 text-muted-foreground hover:bg-muted/70 hover:text-foreground">Docs</a>
     </nav>
   </div>
 </header>
@@ -2486,7 +2493,7 @@
   </div>
 
   <div class="flex items-center justify-between gap-2 border-t border-border px-5 py-3 shrink-0">
-    <a href="https://github.com/Kotzilla/theme#kova-pro" class="text-xs font-medium text-primary hover:underline">Full audit log &rarr;</a>
+    <a href="https://kova.kotzilla.me/security.html" class="text-xs font-medium text-primary hover:underline">Full audit log &rarr;</a>
     <button type="button" class="kt-btn kt-btn-xs kt-btn-outline" data-toast-demo data-toast-variant="info" data-toast-icon="download" data-toast-message="Exported activity-log.csv (demo).">
       <i class="ti ti-download text-xs"></i>Export CSV
     </button>
@@ -2630,10 +2637,37 @@
       </div>
     </div>
 
+    <div class="mt-6 border-t border-border pt-5">
+      <div class="h6" data-i18n="cfg.adminSkin">Admin skin</div>
+      <p class="mt-1 text-2sm text-muted-foreground">Switch the overall visual aesthetic across all pages.</p>
+      <div class="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Admin skin">
+        <button type="button" class="sidebar-option flex-row justify-center" data-setting="admin-skin" data-value="" data-active="true" aria-pressed="true">
+          <i class="ti ti-layout-dashboard text-base"></i>Default
+        </button>
+        <button type="button" class="sidebar-option flex-row justify-center" data-setting="admin-skin" data-value="minimal" data-active="false" aria-pressed="false">
+          <i class="ti ti-minus text-base"></i>Minimal
+        </button>
+      </div>
+    </div>
+    <div class="mt-6 border-t border-border pt-5">
+      <div class="h6" data-i18n="cfg.backdrop">Backdrop</div>
+      <p class="mt-1 text-2sm text-muted-foreground">The layer behind modals and drawers.</p>
+      <div class="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Backdrop">
+        <button type="button" class="sidebar-option flex-row justify-center" data-setting="backdrop" data-value="" data-active="true" aria-pressed="true">
+          <i class="ti ti-blur text-base"></i>Blur
+        </button>
+        <button type="button" class="sidebar-option flex-row justify-center" data-setting="backdrop" data-value="dim" data-active="false" aria-pressed="false">
+          <i class="ti ti-contrast-2 text-base"></i>Dim
+        </button>
+        <button type="button" class="sidebar-option flex-row justify-center" data-setting="backdrop" data-value="clear" data-active="false" aria-pressed="false">
+          <i class="ti ti-square-dashed text-base"></i>Clear
+        </button>
+      </div>
+    </div>
 
-    <a href="https://github.com/Kotzilla/theme#kova-pro" class="mt-6 flex items-center gap-3 rounded-[10px] border border-dashed border-primary/40 p-4 text-sm hover:bg-primary/5">
+    <a href="https://kova.kotzilla.me" class="mt-6 flex items-center gap-3 rounded-[10px] border border-dashed border-primary/40 p-4 text-sm hover:bg-primary/5">
       <span class="icon-box-primary size-9 shrink-0"><i class="ti ti-sparkles"></i></span>
-      <span><b class="text-heading">More in Pro</b><span class="block text-xs text-muted-foreground">13 presets, sidebar and header layouts, RTL and 10 languages.</span></span>
+      <span><b class="text-heading">More in Pro</b><span class="block text-xs text-muted-foreground">Transparent, Glass, Warm Paper &amp; Enterprise skins, 13 presets, sidebar and header layouts, RTL and 10 languages.</span></span>
     </a>
     <div class="mt-6 rounded-[10px] bg-secondary p-4">
       <div class="flex items-center gap-2 text-2sm font-medium text-foreground">
@@ -2677,7 +2711,7 @@
             </div>
           </div>
           <div class="flex items-center gap-1">
-            <a href="https://github.com/Kotzilla/theme#kova-pro" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost" title="Open full 3-pane chat">
+            <a href="https://kova.kotzilla.me/chat.html" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost" title="Open full 3-pane chat">
               <i class="ti ti-arrows-maximize text-sm"></i>
             </a>
             <button type="button" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost" data-dock-panel-close aria-label="Close">
@@ -2746,18 +2780,18 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx38kl3w"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx38kl3w"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx38kl3w"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx38kl3w"></script>
-  <script src="assets/js/layouts/header.js?v=mx38kl3w"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx38kl3w"></script>
-  <script src="js/demo.js?v=mx38kl3w"></script>
-  <script src="js/i18n.js?v=mx38kl3w"></script>
-  <script src="js/theme-settings.js?v=mx38kl3w"></script>
-  <script src="js/search.js?v=mx38kl3w"></script>
-  <script src="js/notifications.js?v=mx38kl3w"></script>
-  <script src="js/chat-dock.js?v=mx38kl3w"></script>
-  <script src="js/ai-assistant.js?v=mx38kl3w"></script>
-<script src="js/analytics.js?v=mx38kl3w"></script></body>
+  <script src="js/theme-data.js?v=mx4dy6cy"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx4dy6cy"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mx4dy6cy"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mx4dy6cy"></script>
+  <script src="assets/js/layouts/header.js?v=mx4dy6cy"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mx4dy6cy"></script>
+  <script src="js/demo.js?v=mx4dy6cy"></script>
+  <script src="js/i18n.js?v=mx4dy6cy"></script>
+  <script src="js/theme-settings.js?v=mx4dy6cy"></script>
+  <script src="js/search.js?v=mx4dy6cy"></script>
+  <script src="js/notifications.js?v=mx4dy6cy"></script>
+  <script src="js/chat-dock.js?v=mx4dy6cy"></script>
+  <script src="js/ai-assistant.js?v=mx4dy6cy"></script>
+<script src="js/analytics.js?v=mx4dy6cy"></script></body>
 </html>
