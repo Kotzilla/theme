@@ -140,7 +140,7 @@
     "age": 41,
     "salary": "$9,258",
     "joined": "2025-02-21",
-    "lastActive": "2026-11-19",
+    "lastActive": "2026-11-20",
     "orders": 22
   },
   {
@@ -332,7 +332,7 @@
     "age": 22,
     "salary": "$9,095",
     "joined": "2025-06-04",
-    "lastActive": "2026-11-28",
+    "lastActive": "2026-11-29",
     "orders": 85
   },
   {
@@ -427,7 +427,7 @@
     "tone": "info",
     "age": 38,
     "salary": "$2,255",
-    "joined": "2025-01-15",
+    "joined": "2025-01-16",
     "lastActive": "2026-11-20",
     "orders": 128
   },
@@ -459,7 +459,7 @@
     "tone": "warning",
     "age": 54,
     "salary": "$6,891",
-    "joined": "2026-10-16",
+    "joined": "2026-10-17",
     "lastActive": "2026-11-24",
     "orders": 168
   },
