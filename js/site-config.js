@@ -23,7 +23,7 @@ window.SiteConfig = {
   // Sidebar surface: '' (Light) | 'dark'
   sidebar: '',
 
-  // Sidebar style: '' (Flat) | 'bordered' | 'card' | 'floating' | 'rail'
+  // Sidebar style: '' (Flat) | 'bordered' | 'card' | 'floating' | 'rail' | 'inset'
   sidebarStyle: '',
 
   // Active menu item: '' (Default) | 'rounded' | 'soft' | 'line'
