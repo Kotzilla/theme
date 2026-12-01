@@ -29,7 +29,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "product": "Soft Steel Towels",
-      "date": "2026-11-16",
+      "date": "2026-11-17",
       "amount": "$1,180",
       "status": "Pending"
     },
@@ -128,7 +128,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Refined Granite Keyboard",
-      "date": "2026-11-11",
+      "date": "2026-11-12",
       "amount": "$1,931",
       "status": "Cancelled"
     }
