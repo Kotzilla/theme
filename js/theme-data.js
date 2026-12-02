@@ -20,37 +20,37 @@ window.ThemeData = {
             {
               "key": "dashboard-ecommerce",
               "title": "E-Commerce",
-              "url": "https://kova.kotzilla.me/dashboard-ecommerce.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "dashboard-saas",
               "title": "SaaS & MRR",
-              "url": "https://kova.kotzilla.me/dashboard-saas.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "dashboard-crm",
               "title": "CRM & Sales",
-              "url": "https://kova.kotzilla.me/dashboard-crm.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "dashboard-ops",
               "title": "Operations",
-              "url": "https://kova.kotzilla.me/dashboard-ops.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "dashboard-solar",
               "title": "Solar & EV",
-              "url": "https://kova.kotzilla.me/dashboard-solar.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "trading",
               "title": "BTC Trading",
-              "url": "https://kova.kotzilla.me/trading.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -65,7 +65,7 @@ window.ThemeData = {
         {
           "key": "reports",
           "title": "Reports",
-          "url": "https://kova.kotzilla.me/reports.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "file-text",
           "pro": true
         }
@@ -77,28 +77,28 @@ window.ThemeData = {
         {
           "key": "demos",
           "title": "All Demos",
-          "url": "https://kova.kotzilla.me/demos.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "apps",
           "pro": true
         },
         {
           "key": "landing",
           "title": "SaaS Landing",
-          "url": "https://kova.kotzilla.me/landing.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "rocket",
           "pro": true
         },
         {
           "key": "pricing",
           "title": "Pricing",
-          "url": "https://kova.kotzilla.me/pricing.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "discount-check",
           "pro": true
         },
         {
           "key": "portfolio",
           "title": "Dev Portfolio",
-          "url": "https://kova.kotzilla.me/portfolio.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "user-code",
           "pro": true
         },
@@ -110,37 +110,37 @@ window.ThemeData = {
             {
               "key": "shop",
               "title": "Shop Home",
-              "url": "https://kova.kotzilla.me/shop.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-product",
               "title": "Product Page",
-              "url": "https://kova.kotzilla.me/shop-product-prd-101.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-cart",
               "title": "Cart",
-              "url": "https://kova.kotzilla.me/shop-cart.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-checkout",
               "title": "Checkout",
-              "url": "https://kova.kotzilla.me/shop-checkout.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-builder",
               "title": "Build a Board",
-              "url": "https://kova.kotzilla.me/shop-builder.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "shop-account",
               "title": "Customer Account",
-              "url": "https://kova.kotzilla.me/shop-account.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -154,19 +154,19 @@ window.ThemeData = {
             {
               "key": "news",
               "title": "Front Page",
-              "url": "https://kova.kotzilla.me/news.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "news-article",
               "title": "Article",
-              "url": "https://kova.kotzilla.me/news-article-art-01.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "news-category",
               "title": "Section",
-              "url": "https://kova.kotzilla.me/news-category-tech.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -180,31 +180,31 @@ window.ThemeData = {
             {
               "key": "resto",
               "title": "Home",
-              "url": "https://kova.kotzilla.me/resto.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-menu",
               "title": "Menu & Ordering",
-              "url": "https://kova.kotzilla.me/resto-menu.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-checkout",
               "title": "Checkout",
-              "url": "https://kova.kotzilla.me/resto-checkout.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-order",
               "title": "Order Status",
-              "url": "https://kova.kotzilla.me/resto-order.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "resto-reserve",
               "title": "Book a Table",
-              "url": "https://kova.kotzilla.me/resto-reserve.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -218,25 +218,25 @@ window.ThemeData = {
             {
               "key": "blog",
               "title": "Blog Home",
-              "url": "https://kova.kotzilla.me/blog.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "blog-post",
               "title": "Essay",
-              "url": "https://kova.kotzilla.me/blog-post-small-web-that-lasts.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "blog-archive",
               "title": "Archive",
-              "url": "https://kova.kotzilla.me/blog-archive.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "blog-about",
               "title": "About & Now",
-              "url": "https://kova.kotzilla.me/blog-about.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -250,13 +250,13 @@ window.ThemeData = {
             {
               "key": "real-estate",
               "title": "Island Home",
-              "url": "https://kova.kotzilla.me/real-estate.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "real-estate-detail",
               "title": "Property View",
-              "url": "https://kova.kotzilla.me/real-estate-detail-kp-01.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -275,13 +275,13 @@ window.ThemeData = {
             {
               "key": "orders",
               "title": "Orders",
-              "url": "https://kova.kotzilla.me/orders.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "products",
               "title": "Products Catalog",
-              "url": "https://kova.kotzilla.me/products.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -295,55 +295,55 @@ window.ThemeData = {
             {
               "key": "ra-dashboard",
               "title": "Overview",
-              "url": "https://kova.kotzilla.me/ra-dashboard.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-orders",
               "title": "Live Orders",
-              "url": "https://kova.kotzilla.me/ra-orders.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-kitchen",
               "title": "Kitchen Display",
-              "url": "https://kova.kotzilla.me/ra-kitchen.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-menu",
               "title": "Menu & Dishes",
-              "url": "https://kova.kotzilla.me/ra-menu.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-modifiers",
               "title": "Modifiers",
-              "url": "https://kova.kotzilla.me/ra-modifiers.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-bookings",
               "title": "Reservations",
-              "url": "https://kova.kotzilla.me/ra-bookings.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-hours",
               "title": "Opening Hours",
-              "url": "https://kova.kotzilla.me/ra-hours.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-holidays",
               "title": "Holidays",
-              "url": "https://kova.kotzilla.me/ra-holidays.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ra-promotions",
               "title": "Promotions",
-              "url": "https://kova.kotzilla.me/ra-promotions.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -357,25 +357,25 @@ window.ThemeData = {
             {
               "key": "projects",
               "title": "All Projects",
-              "url": "https://kova.kotzilla.me/projects.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "project-detail",
               "title": "Project Info",
-              "url": "https://kova.kotzilla.me/project-detail.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "project-timeline",
               "title": "Timeline",
-              "url": "https://kova.kotzilla.me/project-timeline.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "kanban",
               "title": "Kanban Board",
-              "url": "https://kova.kotzilla.me/kanban.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -389,19 +389,19 @@ window.ThemeData = {
             {
               "key": "invoices",
               "title": "Invoice List",
-              "url": "https://kova.kotzilla.me/invoices.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "invoice",
               "title": "Invoice Preview",
-              "url": "https://kova.kotzilla.me/invoice-inv-1047.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "invoice-builder",
               "title": "Invoice Builder",
-              "url": "https://kova.kotzilla.me/invoice-builder.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -415,13 +415,13 @@ window.ThemeData = {
             {
               "key": "crm-contacts",
               "title": "Contacts",
-              "url": "https://kova.kotzilla.me/crm-contacts.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "crm-deals",
               "title": "Deals Pipeline",
-              "url": "https://kova.kotzilla.me/crm-deals.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -435,13 +435,13 @@ window.ThemeData = {
             {
               "key": "inbox",
               "title": "Email Inbox",
-              "url": "https://kova.kotzilla.me/inbox.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "helpdesk",
               "title": "Helpdesk",
-              "url": "https://kova.kotzilla.me/helpdesk.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -450,7 +450,7 @@ window.ThemeData = {
         {
           "key": "posts",
           "title": "Posts",
-          "url": "https://kova.kotzilla.me/posts.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "file-text",
           "pro": true
         }
@@ -468,31 +468,31 @@ window.ThemeData = {
             {
               "key": "users",
               "title": "Users List",
-              "url": "https://kova.kotzilla.me/users.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "user-detail",
               "title": "User Details",
-              "url": "https://kova.kotzilla.me/user-detail.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "roles",
               "title": "Roles & RBAC",
-              "url": "https://kova.kotzilla.me/roles.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "role-detail",
               "title": "Role Details",
-              "url": "https://kova.kotzilla.me/role-detail.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "permissions",
               "title": "Permissions",
-              "url": "https://kova.kotzilla.me/permissions.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -501,7 +501,7 @@ window.ThemeData = {
         {
           "key": "ai-studio",
           "title": "AI Studio",
-          "url": "https://kova.kotzilla.me/ai-studio.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "sparkles",
           "badge": "New",
           "pro": true
@@ -509,7 +509,7 @@ window.ThemeData = {
         {
           "key": "chat",
           "title": "Chat",
-          "url": "https://kova.kotzilla.me/chat.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "messages",
           "badge": "3",
           "pro": true
@@ -517,14 +517,14 @@ window.ThemeData = {
         {
           "key": "calendar",
           "title": "Calendar",
-          "url": "https://kova.kotzilla.me/calendar.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "calendar",
           "pro": true
         },
         {
           "key": "file-manager",
           "title": "File Manager",
-          "url": "https://kova.kotzilla.me/file-manager.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "folder",
           "pro": true
         },
@@ -536,31 +536,31 @@ window.ThemeData = {
             {
               "key": "maps",
               "title": "Property Map",
-              "url": "https://kova.kotzilla.me/maps.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "route-map",
               "title": "Trek Route",
-              "url": "https://kova.kotzilla.me/route-map.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "event-map",
               "title": "Oktoberfest Zones",
-              "url": "https://kova.kotzilla.me/event-map.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "race-map",
               "title": "24h Nordschleife Live",
-              "url": "https://kova.kotzilla.me/race-map.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "trail-live",
               "title": "Trail Race Live",
-              "url": "https://kova.kotzilla.me/trail-live.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -579,7 +579,7 @@ window.ThemeData = {
             {
               "key": "ui-elements",
               "title": "UI Elements",
-              "url": "https://kova.kotzilla.me/ui-elements.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
@@ -590,67 +590,67 @@ window.ThemeData = {
             {
               "key": "colors",
               "title": "Colors",
-              "url": "https://kova.kotzilla.me/colors.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "headers",
               "title": "Headers",
-              "url": "https://kova.kotzilla.me/headers.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "hero-search",
               "title": "Hero Search",
-              "url": "https://kova.kotzilla.me/hero-search.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "cards",
               "title": "Cards",
-              "url": "https://kova.kotzilla.me/cards.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "containers",
               "title": "Containers",
-              "url": "https://kova.kotzilla.me/containers.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "symbols",
               "title": "Symbols",
-              "url": "https://kova.kotzilla.me/symbols.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "animations",
               "title": "Animations",
-              "url": "https://kova.kotzilla.me/animations.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "timeline",
               "title": "Timeline",
-              "url": "https://kova.kotzilla.me/timeline.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "tree-view",
               "title": "Tree View",
-              "url": "https://kova.kotzilla.me/tree-view.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "empty-states",
               "title": "Empty States",
-              "url": "https://kova.kotzilla.me/empty-states.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "ai-inputs",
               "title": "AI Chat Inputs",
-              "url": "https://kova.kotzilla.me/ai-inputs.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -669,13 +669,13 @@ window.ThemeData = {
             {
               "key": "forms-advanced",
               "title": "Advanced",
-              "url": "https://kova.kotzilla.me/forms-advanced.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "forms-wizard",
               "title": "Multi-Step Wizard",
-              "url": "https://kova.kotzilla.me/forms-wizard.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -689,25 +689,25 @@ window.ThemeData = {
             {
               "key": "media-sliders",
               "title": "Media & Sliders",
-              "url": "https://kova.kotzilla.me/media-sliders.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "parallax",
               "title": "Parallax Effects",
-              "url": "https://kova.kotzilla.me/parallax.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "cookie-consent",
               "title": "Cookie Consent",
-              "url": "https://kova.kotzilla.me/cookie-consent.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "intro-tour",
               "title": "Guided Tour (Driver.js)",
-              "url": "https://kova.kotzilla.me/intro-tour.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -728,14 +728,14 @@ window.ThemeData = {
         {
           "key": "charts",
           "title": "Charts",
-          "url": "https://kova.kotzilla.me/charts.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "chart-area-line",
           "pro": true
         },
         {
           "key": "email-templates",
           "title": "Email Templates",
-          "url": "https://kova.kotzilla.me/email-templates.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "mail-opened",
           "pro": true
         }
@@ -752,25 +752,25 @@ window.ThemeData = {
             {
               "key": "profile",
               "title": "Profile Overview",
-              "url": "https://kova.kotzilla.me/profile.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "settings",
               "title": "Settings & API Keys",
-              "url": "https://kova.kotzilla.me/settings.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "security",
               "title": "Security & Sessions",
-              "url": "https://kova.kotzilla.me/security.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "billing",
               "title": "Billing & Invoices",
-              "url": "https://kova.kotzilla.me/billing.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -804,19 +804,19 @@ window.ThemeData = {
             {
               "key": "auth-verify-email",
               "title": "Verify Email",
-              "url": "https://kova.kotzilla.me/auth-verify-email.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "auth-confirm-password",
               "title": "Confirm Password",
-              "url": "https://kova.kotzilla.me/auth-confirm-password.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "auth-two-factor",
               "title": "Two-Factor (2FA)",
-              "url": "https://kova.kotzilla.me/auth-two-factor.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -845,7 +845,7 @@ window.ThemeData = {
             {
               "key": "error-maintenance",
               "title": "Maintenance",
-              "url": "https://kova.kotzilla.me/error-maintenance.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -859,25 +859,25 @@ window.ThemeData = {
             {
               "key": "webhooks",
               "title": "Webhooks",
-              "url": "https://kova.kotzilla.me/webhooks.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "audit-log",
               "title": "Audit Log",
-              "url": "https://kova.kotzilla.me/audit-log.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "status",
               "title": "System Status",
-              "url": "https://kova.kotzilla.me/status.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             },
             {
               "key": "changelog",
               "title": "Changelog",
-              "url": "https://kova.kotzilla.me/changelog.html",
+              "url": "https://github.com/Kotzilla/theme#kova-pro",
               "pro": true
             }
           ],
@@ -886,7 +886,7 @@ window.ThemeData = {
         {
           "key": "docs",
           "title": "Documentation",
-          "url": "https://kova.kotzilla.me/docs.html",
+          "url": "https://github.com/Kotzilla/theme#kova-pro",
           "icon": "book",
           "pro": true
         }
@@ -923,7 +923,7 @@ window.ThemeData = {
       "age": 46,
       "salary": "$5,962",
       "joined": "2025-11-08",
-      "lastActive": "2026-11-21",
+      "lastActive": "2026-11-22",
       "orders": 91
     },
     {
@@ -970,7 +970,7 @@ window.ThemeData = {
       "tone": "success",
       "age": 27,
       "salary": "$3,659",
-      "joined": "2026-07-24",
+      "joined": "2026-07-25",
       "lastActive": "2026-11-30",
       "orders": 16
     },
@@ -986,7 +986,7 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 37,
       "salary": "$4,390",
-      "joined": "2026-03-15",
+      "joined": "2026-03-16",
       "lastActive": "2026-11-27",
       "orders": 119
     },
@@ -1035,7 +1035,7 @@ window.ThemeData = {
       "age": 41,
       "salary": "$9,258",
       "joined": "2025-02-22",
-      "lastActive": "2026-11-20",
+      "lastActive": "2026-11-21",
       "orders": 22
     },
     {
@@ -1050,8 +1050,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 54,
       "salary": "$8,781",
-      "joined": "2026-04-20",
-      "lastActive": "2026-12-01",
+      "joined": "2026-04-21",
+      "lastActive": "2026-12-02",
       "orders": 27
     },
     {
@@ -1067,7 +1067,7 @@ window.ThemeData = {
       "age": 57,
       "salary": "$5,665",
       "joined": "2025-01-19",
-      "lastActive": "2026-11-20",
+      "lastActive": "2026-11-21",
       "orders": 38
     },
     {
@@ -1082,7 +1082,7 @@ window.ThemeData = {
       "tone": "info",
       "age": 41,
       "salary": "$3,570",
-      "joined": "2025-02-04",
+      "joined": "2025-02-05",
       "lastActive": "2026-11-24",
       "orders": 75
     },
@@ -1099,7 +1099,7 @@ window.ThemeData = {
       "age": 48,
       "salary": "$2,328",
       "joined": "2025-04-18",
-      "lastActive": "2026-11-26",
+      "lastActive": "2026-11-27",
       "orders": 83
     },
     {
@@ -1115,7 +1115,7 @@ window.ThemeData = {
       "age": 23,
       "salary": "$9,552",
       "joined": "2025-06-30",
-      "lastActive": "2026-11-20",
+      "lastActive": "2026-11-21",
       "orders": 124
     },
     {
@@ -1130,7 +1130,7 @@ window.ThemeData = {
       "tone": "primary",
       "age": 33,
       "salary": "$6,002",
-      "joined": "2025-09-28",
+      "joined": "2025-09-29",
       "lastActive": "2026-11-24",
       "orders": 139
     },
@@ -1179,7 +1179,7 @@ window.ThemeData = {
       "age": 53,
       "salary": "$4,873",
       "joined": "2025-02-24",
-      "lastActive": "2026-11-18",
+      "lastActive": "2026-11-19",
       "orders": 129
     },
     {
@@ -1211,7 +1211,7 @@ window.ThemeData = {
       "age": 38,
       "salary": "$7,582",
       "joined": "2025-11-01",
-      "lastActive": "2026-11-29",
+      "lastActive": "2026-11-30",
       "orders": 52
     },
     {
@@ -1227,7 +1227,7 @@ window.ThemeData = {
       "age": 22,
       "salary": "$9,095",
       "joined": "2025-06-05",
-      "lastActive": "2026-11-29",
+      "lastActive": "2026-11-30",
       "orders": 85
     },
     {
@@ -1274,7 +1274,7 @@ window.ThemeData = {
       "tone": "warning",
       "age": 31,
       "salary": "$5,700",
-      "joined": "2026-04-18",
+      "joined": "2026-04-19",
       "lastActive": "2026-11-25",
       "orders": 0
     },
@@ -1291,7 +1291,7 @@ window.ThemeData = {
       "age": 24,
       "salary": "$9,781",
       "joined": "2026-08-26",
-      "lastActive": "2026-12-01",
+      "lastActive": "2026-12-02",
       "orders": 4
     },
     {
@@ -1322,7 +1322,7 @@ window.ThemeData = {
       "tone": "info",
       "age": 38,
       "salary": "$2,255",
-      "joined": "2025-01-16",
+      "joined": "2025-01-17",
       "lastActive": "2026-11-21",
       "orders": 128
     },
@@ -1354,7 +1354,7 @@ window.ThemeData = {
       "tone": "warning",
       "age": 54,
       "salary": "$6,891",
-      "joined": "2026-10-17",
+      "joined": "2026-10-18",
       "lastActive": "2026-11-25",
       "orders": 168
     },
@@ -1402,8 +1402,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 50,
       "salary": "$4,689",
-      "joined": "2025-08-31",
-      "lastActive": "2026-11-24",
+      "joined": "2025-09-01",
+      "lastActive": "2026-11-25",
       "orders": 70
     },
     {
@@ -1419,7 +1419,7 @@ window.ThemeData = {
       "age": 31,
       "salary": "$4,824",
       "joined": "2025-02-04",
-      "lastActive": "2026-11-29",
+      "lastActive": "2026-11-30",
       "orders": 107
     },
     {
@@ -1435,7 +1435,7 @@ window.ThemeData = {
       "age": 25,
       "salary": "$3,595",
       "joined": "2024-12-08",
-      "lastActive": "2026-11-18",
+      "lastActive": "2026-11-19",
       "orders": 111
     }
   ],
@@ -1519,7 +1519,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "success",
         "product": "Modern Cotton Shoes",
-        "date": "2026-11-06",
+        "date": "2026-11-07",
         "amount": "$985",
         "status": "Cancelled"
       },
@@ -1530,7 +1530,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Incredible Plastic Fish",
-        "date": "2026-11-24",
+        "date": "2026-11-25",
         "amount": "$563",
         "status": "Completed"
       },
@@ -1541,7 +1541,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Soft Steel Towels",
-        "date": "2026-11-17",
+        "date": "2026-11-18",
         "amount": "$1,180",
         "status": "Pending"
       },
@@ -1607,7 +1607,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Frozen Bamboo Shirt",
-        "date": "2026-11-04",
+        "date": "2026-11-05",
         "amount": "$341",
         "status": "Cancelled"
       },
@@ -1629,7 +1629,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Luxurious Gold Gloves",
-        "date": "2026-11-03",
+        "date": "2026-11-04",
         "amount": "$365",
         "status": "Processing"
       },
@@ -1640,7 +1640,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Refined Granite Keyboard",
-        "date": "2026-11-12",
+        "date": "2026-11-13",
         "amount": "$1,931",
         "status": "Cancelled"
       }
@@ -1662,7 +1662,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 66,
-        "due": "2026-12-07"
+        "due": "2026-12-08"
       },
       {
         "name": "Rustic Steel Towels",

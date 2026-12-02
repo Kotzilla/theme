@@ -550,6 +550,7 @@
         setTimeout(function () {
           card.classList.remove('animate-pulse');
           renderAll();
+          replayCardAnimations(card);
           toast('Up to date.', 'success');
         }, 700);
       }
@@ -1160,6 +1161,114 @@
     });
   }
 
+  /* Running number count-up animation for dashboard widgets ([data-animate-number]).
+     Parses prefixes/suffixes ($, +$, -$, %, k, ms, d, kW, kWh, min, etc.), preserves
+     decimal places & thousands separators, respects prefers-reduced-motion, and yields
+     immediately if another script updates the element's textContent. */
+  function animateNumber(el, force) {
+    if (!el || (!force && el.getAttribute('data-number-done') === '1')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.setAttribute('data-number-done', '1');
+      return;
+    }
+    var raw = (el.getAttribute('data-number-target') || el.textContent || '').trim();
+    var match = raw.match(/^([^0-9]*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+    if (!match) {
+      el.setAttribute('data-number-done', '1');
+      return;
+    }
+    var prefix = match[1];
+    var numStr = match[2];
+    var suffix = match[3];
+    var target = parseFloat(numStr.replace(/,/g, ''));
+    if (!isFinite(target) || target === 0) {
+      el.setAttribute('data-number-done', '1');
+      return;
+    }
+    el.setAttribute('data-number-target', raw);
+    el.setAttribute('data-number-done', '1');
+
+    if (el._countRaf) cancelAnimationFrame(el._countRaf);
+
+    var decIdx = numStr.indexOf('.');
+    var decimals = decIdx !== -1 ? numStr.length - decIdx - 1 : 0;
+    var hasCommas = numStr.indexOf(',') !== -1;
+    var duration = Number(el.getAttribute('data-animate-duration')) || 950;
+    var start = null;
+
+    function formatVal(v) {
+      var fixed = decimals > 0 ? v.toFixed(decimals) : String(Math.round(v));
+      if (hasCommas) {
+        var parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        fixed = parts.join('.');
+      }
+      return prefix + fixed + suffix;
+    }
+
+    var lastWritten = formatVal(0);
+    el.textContent = lastWritten;
+
+    function step(ts) {
+      if (el.textContent !== lastWritten) {
+        el._countRaf = null;
+        return;
+      }
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var next = p < 1 ? formatVal(target * eased) : raw;
+      el.textContent = next;
+      lastWritten = next;
+      if (p < 1) {
+        el._countRaf = requestAnimationFrame(step);
+      } else {
+        el._countRaf = null;
+      }
+    }
+
+    el._countRaf = requestAnimationFrame(step);
+  }
+
+  function replayCardAnimations(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-animate-number]').forEach(function (el) {
+      el.removeAttribute('data-number-target');
+      animateNumber(el, true);
+    });
+    root.querySelectorAll('.anim-progress-fill, .anim-bar-y, .anim-bar-x, .ring-elevated-arc, .ring-segmented').forEach(function (bar) {
+      bar.style.animation = 'none';
+      void bar.offsetWidth;
+      bar.style.animation = '';
+    });
+  }
+
+  function initNumberCounters() {
+    var els = document.querySelectorAll('[data-animate-number]');
+    // Rings start paused (theme.css [data-anim-view]) and play when scrolled into view, like the numbers.
+    var rings = document.querySelectorAll('[data-anim-view]');
+    function play(el) {
+      if (el.hasAttribute('data-anim-view')) el.setAttribute('data-anim-view', 'run');
+      else animateNumber(el, false);
+    }
+    if (!els.length && !rings.length) return;
+    var all = Array.prototype.slice.call(els).concat(Array.prototype.slice.call(rings));
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      rings.forEach(play);
+      if (!('IntersectionObserver' in window)) els.forEach(play);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          play(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    all.forEach(function (el) { io.observe(el); });
+  }
+
   function init() {
     if (!window.ThemeData) {
       console.warn('[theme] window.ThemeData is missing — did js/theme-data.js load?');
@@ -1168,6 +1277,7 @@
     initSlidingPillTabs();
     initScrollTopButton();
     initLazyImages();
+    initNumberCounters();
   }
 
   if (document.readyState === 'loading') {

@@ -3,12 +3,12 @@
 > Kova Lite is a free, MIT-licensed admin dashboard template built with Tailwind CSS 4 and KTUI (13 static HTML pages, zero jQuery). Open index.html directly in any browser — no build step, no Node.js required.
 
 ## Included Pages
-- [Dashboard](https://kova.kotzilla.me/lite/): Kova multipurpose admin dashboard template built with Tailwind CSS 4 — analytics charts, sales KPIs, e-commerce storefront, newspaper, restaurant, and 10 languages.
-- [Analytics](https://kova.kotzilla.me/lite/analytics.html): Real-time traffic, conversion funnel, audience geography, and revenue analytics dashboard in Kova.
-- [Basic Form Elements](https://kova.kotzilla.me/lite/forms-basic.html): Clean Tailwind CSS form controls including inputs, selects, checkboxes, radios, switches, and validation states.
-- [Buttons](https://kova.kotzilla.me/lite/buttons.html): All button styles in one place: variants, soft tones, sizes, icon buttons, loading and disabled states, button groups, segmented controls, split dropdowns, and 16 minimal CSS animated buttons.
-- [DataTable](https://kova.kotzilla.me/lite/datatables.html): Interactive data tables with live search, column sorting, pagination, bulk selection, and CSV export.
-- [Typography](https://kova.kotzilla.me/lite/typography.html): Typography scale, heading hierarchy, body styles, blockquotes, lists, and code block formatting.
+- [Dashboard](index.html): Kova multipurpose admin dashboard template built with Tailwind CSS 4 — analytics charts, sales KPIs, e-commerce storefront, newspaper, restaurant, and 10 languages.
+- [Analytics](analytics.html): Real-time traffic, conversion funnel, audience geography, and revenue analytics dashboard in Kova.
+- [Basic Form Elements](forms-basic.html): Clean Tailwind CSS form controls including inputs, selects, checkboxes, radios, switches, and validation states.
+- [Buttons](buttons.html): All button styles in one place: variants, soft tones, sizes, icon buttons, loading and disabled states, button groups, segmented controls, split dropdowns, and 16 minimal CSS animated buttons.
+- [DataTable](datatables.html): Interactive data tables with live search, column sorting, pagination, bulk selection, and CSV export.
+- [Typography](typography.html): Typography scale, heading hierarchy, body styles, blockquotes, lists, and code block formatting.
 
 ## Highlights
 - **MIT Licence (Free Forever)**: Use in personal and commercial projects with no sign-up.
@@ -19,7 +19,6 @@
 
 ## Upgrade to Kova Pro
 - Need 187 pages, 5 admin skins, 13 theme presets, 10 languages with RTL, and Laravel, Livewire, React, Vue, Next.js & Bootstrap 5 starter kits? One-time licences from $69 (Solo) to $499 (Enterprise).
-- [Kova Pro live demo](https://kova.kotzilla.me/)
 
 ## Full Context
-- [Extended AI reference (llms-full.txt)](https://kova.kotzilla.me/lite/llms-full.txt)
+- [Extended AI reference (llms-full.txt)](llms-full.txt)
