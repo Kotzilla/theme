@@ -1205,7 +1205,7 @@ window.ThemeData = {
       "tone": "info",
       "age": 38,
       "salary": "$7,582",
-      "joined": "2025-10-31",
+      "joined": "2025-11-01",
       "lastActive": "2026-11-29",
       "orders": 52
     },
