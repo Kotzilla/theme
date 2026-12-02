@@ -40,6 +40,18 @@ window.ThemeData = {
               "title": "Operations",
               "url": "https://kova.kotzilla.me/dashboard-ops.html",
               "pro": true
+            },
+            {
+              "key": "dashboard-solar",
+              "title": "Solar & EV",
+              "url": "https://kova.kotzilla.me/dashboard-solar.html",
+              "pro": true
+            },
+            {
+              "key": "trading",
+              "title": "BTC Trading",
+              "url": "https://kova.kotzilla.me/trading.html",
+              "pro": true
             }
           ],
           "pro": false
@@ -55,13 +67,6 @@ window.ThemeData = {
           "title": "Reports",
           "url": "https://kova.kotzilla.me/reports.html",
           "icon": "file-text",
-          "pro": true
-        },
-        {
-          "key": "trading",
-          "title": "BTC Trading",
-          "url": "https://kova.kotzilla.me/trading.html",
-          "icon": "currency-bitcoin",
           "pro": true
         }
       ]
@@ -901,8 +906,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 54,
       "salary": "$2,185",
-      "joined": "2025-10-22",
-      "lastActive": "2026-11-25",
+      "joined": "2025-10-23",
+      "lastActive": "2026-11-26",
       "orders": 65
     },
     {
@@ -917,7 +922,7 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 46,
       "salary": "$5,962",
-      "joined": "2025-11-07",
+      "joined": "2025-11-08",
       "lastActive": "2026-11-21",
       "orders": 91
     },
@@ -1238,7 +1243,7 @@ window.ThemeData = {
       "age": 27,
       "salary": "$6,178",
       "joined": "2026-02-11",
-      "lastActive": "2026-11-19",
+      "lastActive": "2026-11-20",
       "orders": 91
     },
     {
@@ -1302,7 +1307,7 @@ window.ThemeData = {
       "age": 33,
       "salary": "$3,805",
       "joined": "2025-09-22",
-      "lastActive": "2026-11-23",
+      "lastActive": "2026-11-24",
       "orders": 19
     },
     {
@@ -1580,7 +1585,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Elegant Cotton Gloves",
-        "date": "2026-11-10",
+        "date": "2026-11-11",
         "amount": "$1,198",
         "status": "Processing"
       },

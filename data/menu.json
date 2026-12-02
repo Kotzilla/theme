@@ -35,6 +35,18 @@
             "title": "Operations",
             "url": "https://kova.kotzilla.me/dashboard-ops.html",
             "pro": true
+          },
+          {
+            "key": "dashboard-solar",
+            "title": "Solar & EV",
+            "url": "https://kova.kotzilla.me/dashboard-solar.html",
+            "pro": true
+          },
+          {
+            "key": "trading",
+            "title": "BTC Trading",
+            "url": "https://kova.kotzilla.me/trading.html",
+            "pro": true
           }
         ],
         "pro": false
@@ -50,13 +62,6 @@
         "title": "Reports",
         "url": "https://kova.kotzilla.me/reports.html",
         "icon": "file-text",
-        "pro": true
-      },
-      {
-        "key": "trading",
-        "title": "BTC Trading",
-        "url": "https://kova.kotzilla.me/trading.html",
-        "icon": "currency-bitcoin",
         "pro": true
       }
     ]
