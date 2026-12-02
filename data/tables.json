@@ -40,7 +40,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Gorgeous Metal Table",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "amount": "$414",
       "status": "Completed"
     },
@@ -51,7 +51,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "primary",
       "product": "Tasty Aluminum Car",
-      "date": "2026-11-20",
+      "date": "2026-11-21",
       "amount": "$408",
       "status": "Completed"
     },
@@ -62,7 +62,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "warning",
       "product": "Handmade Metal Pizza",
-      "date": "2026-11-16",
+      "date": "2026-11-17",
       "amount": "$1,491",
       "status": "Cancelled"
     },
@@ -84,7 +84,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Oriental Cotton Bike",
-      "date": "2026-11-21",
+      "date": "2026-11-22",
       "amount": "$1,163",
       "status": "Completed"
     },
@@ -141,7 +141,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "progress": 61,
-      "due": "2027-01-15"
+      "due": "2027-01-16"
     },
     {
       "name": "Modern Granite Mouse",
@@ -168,7 +168,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "neutral",
       "progress": 30,
-      "due": "2026-12-05"
+      "due": "2026-12-06"
     },
     {
       "name": "Unbranded Aluminum Towels",
