@@ -18,7 +18,7 @@
 - **GitHub Repository**: https://github.com/Kotzilla/theme
 
 ## Upgrade to Kova Pro
-- Need 187 pages, 5 admin skins, 13 theme presets, 10 languages with RTL, and Laravel, Livewire, React, Vue, Next.js & Bootstrap 5 starter kits? One-time licences from $69 (Solo) to $499 (Enterprise).
+- Need 190 pages, 5 admin skins, 13 theme presets, 10 languages with RTL, and Laravel, Livewire, React, Vue, Next.js & Bootstrap 5 starter kits? One-time licences from $69 (Solo) to $499 (Enterprise).
 
 ## Full Context
 - [Extended AI reference (llms-full.txt)](llms-full.txt)

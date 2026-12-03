@@ -37,6 +37,24 @@
             "pro": true
           },
           {
+            "key": "dashboard-ai",
+            "title": "AI Agents Ops",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "dashboard-fintech",
+            "title": "FinTech & Banking",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
+            "key": "dashboard-logistics",
+            "title": "Logistics & Fleet",
+            "url": "https://github.com/Kotzilla/theme#kova-pro",
+            "pro": true
+          },
+          {
             "key": "dashboard-solar",
             "title": "Solar & EV",
             "url": "https://github.com/Kotzilla/theme#kova-pro",
