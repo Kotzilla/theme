@@ -18,7 +18,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "product": "Incredible Plastic Fish",
-      "date": "2026-11-26",
+      "date": "2026-11-27",
       "amount": "$563",
       "status": "Completed"
     },
@@ -29,7 +29,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "product": "Soft Steel Towels",
-      "date": "2026-11-19",
+      "date": "2026-11-20",
       "amount": "$1,180",
       "status": "Pending"
     },
@@ -106,7 +106,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Gorgeous Marble Keyboard",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "amount": "$915",
       "status": "Completed"
     },
@@ -117,7 +117,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Luxurious Gold Gloves",
-      "date": "2026-11-05",
+      "date": "2026-11-06",
       "amount": "$365",
       "status": "Processing"
     },
@@ -128,7 +128,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Refined Granite Keyboard",
-      "date": "2026-11-14",
+      "date": "2026-11-15",
       "amount": "$1,931",
       "status": "Cancelled"
     }
@@ -150,7 +150,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "progress": 66,
-      "due": "2026-12-09"
+      "due": "2026-12-10"
     },
     {
       "name": "Rustic Steel Towels",
@@ -177,7 +177,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "progress": 85,
-      "due": "2026-12-22"
+      "due": "2026-12-23"
     }
   ]
 }
