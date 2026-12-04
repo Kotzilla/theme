@@ -31,7 +31,7 @@
       "kind": "channel",
       "name": "design-system",
       "topic": "Tokens, KTUI skins, dark mode & component QA",
-      "lastMsg": "Oktoberfest team outing photos",
+      "lastMsg": "Beer festival team outing photos",
       "lastTime": "14:24",
       "unread": 2,
       "messages": [
@@ -61,7 +61,7 @@
           "initials": "DH",
           "tone": "neutral",
           "time": "14:24",
-          "text": "Photos from our Oktoberfest team outing — click any photo to open the Lightbox:",
+          "text": "Photos from our beer festival team outing — click any photo to open the Lightbox:",
           "images": [
             {
               "url": "assets/media/app/placeholder-image-512.jpeg",

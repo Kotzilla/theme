@@ -80,9 +80,9 @@
       }
     },
     {
-      id: 'preset-tokyo', title: 'Preset: Tokyo Night', sub: 'Theme Preset · Deep indigo dark palette',
-      keywords: 'preset tokyo night dark theme', icon: 'sparkles', badge: 'Preset',
-      run: function () { if (window.ThemeSettings) window.ThemeSettings.apply('theme-preset', 'tokyo-night'); }
+      id: 'preset-neon', title: 'Preset: Neon Night', sub: 'Theme Preset · Deep indigo dark palette',
+      keywords: 'preset neon night dark theme', icon: 'sparkles', badge: 'Preset',
+      run: function () { if (window.ThemeSettings) window.ThemeSettings.apply('theme-preset', 'neon-night'); }
     },
     {
       id: 'preset-slate', title: 'Preset: Corporate Slate', sub: 'Theme Preset · Clean light enterprise palette',
