@@ -61,6 +61,12 @@
             "pro": true
           },
           {
+            "key": "dashboard-health",
+            "title": "User Health",
+            "url": "https://kova.kotzilla.me/dashboard-health.html",
+            "pro": true
+          },
+          {
             "key": "trading",
             "title": "BTC Trading",
             "url": "https://kova.kotzilla.me/trading.html",

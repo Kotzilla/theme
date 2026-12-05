@@ -9,7 +9,7 @@ window.SiteConfig = {
   mode: 'light',
 
   // Full-palette skin:
-  // '' (Default) | 'corporate-slate' | 'bauhaus-light' | 'mint-teal' | 'dune-sand' | 'bubblegum' | 'noir-gold' | 'neon-night' | 'arctic-frost' | 'retro-ember' | 'void-black' | 'ingolstadt' | 'green-garden' | 'harbor-dark'
+  // '' (Default) | 'corporate-slate' | 'bauhaus-light' | 'studio-yellow' | 'grasshopper' | 'mint-teal' | 'dune-sand' | 'bubblegum' | 'noir-gold' | 'neon-night' | 'arctic-frost' | 'retro-ember' | 'void-black' | 'ingolstadt' | 'green-garden' | 'harbor-dark'
   preset: '',
 
   // Primary accent colour (applies when preset is ''):

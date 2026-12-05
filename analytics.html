@@ -27,19 +27,19 @@
 <meta name="twitter:image" content="https://kova.kotzilla.me/lite/assets/media/app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics — Free Admin Template | Kova Lite","description":"Analytics page in Kova Lite — free MIT Tailwind CSS 4 admin template in plain static HTML (no build step, light & dark mode).","url":"https://kova.kotzilla.me/lite/analytics.html"}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mx91p22z">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxainbr5">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/media/app/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mx91p22z">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mx91p22z">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mx91p22z">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxainbr5">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxainbr5">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxainbr5">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mx91p22z">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mx91p22z">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mx91p22z">
-  <script src="js/site-config.js?v=mx91p22z"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxainbr5">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxainbr5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mxainbr5">
+  <script src="js/site-config.js?v=mxainbr5"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -65,7 +65,7 @@
       }
     };
     // Cog options from theme/data/theme-options.js; theme-settings.js reads them too.
-    window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","mint-teal","dune-sand","bubblegum","noir-gold","neon-night","arctic-frost","retro-ember","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"admin-skin":["minimal"],"sidebar-style":["bordered","card","floating","rail","inset"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"backdrop":["dim","clear"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
+    window.ThemeOptions = { allowed: {"mode":["dark","system"],"theme-preset":["corporate-slate","bauhaus-light","studio-yellow","grasshopper","mint-teal","dune-sand","bubblegum","noir-gold","neon-night","arctic-frost","retro-ember","void-black","ingolstadt","green-garden","harbor-dark"],"theme-color":["indigo","blue","sky","teal","green","gold","orange","red","rose","brown","mono"],"sidebar":["dark"],"dir":["rtl"],"lang":["th","hi","ko","ja","zh","zh-TW","de","fr","ar"],"admin-skin":["minimal"],"sidebar-style":["bordered","card","floating","rail","inset"],"menu-active":["rounded","soft","line"],"header-layout":["horizontal","two-row"],"header-style":["card","transparent","static","dark","compact"],"content-width":["fluid"],"card-skin":["bordered"],"backdrop":["dim","clear"],"radius":["sharp","soft"],"density":["compact","comfortable"]}, lightPresets: [] };
     // Runs before paint so there is no light-mode flash.
     // Precedence: URL query params (?preset=neon-night&color=teal&dir=rtl...) > cookies/localStorage > js/site-config.js.
     (function () {
@@ -281,6 +281,10 @@
         <a href="https://kova.kotzilla.me/dashboard-solar.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
           <span class="grow" data-menu-title data-i18n="menu.dashboard-solar">Solar &amp; EV</span>
+<span class="menu-pro badge-primary text-[10px] shrink-0">Pro</span>        </a>
+        <a href="https://kova.kotzilla.me/dashboard-health.html" data-menu-child class="menu-link menu-sublink " >
+          <span class="menu-bullet" aria-hidden="true"></span>
+          <span class="grow" data-menu-title data-i18n="menu.dashboard-health">User Health</span>
 <span class="menu-pro badge-primary text-[10px] shrink-0">Pro</span>        </a>
         <a href="https://kova.kotzilla.me/trading.html" data-menu-child class="menu-link menu-sublink " >
           <span class="menu-bullet" aria-hidden="true"></span>
@@ -1100,7 +1104,7 @@
                       </span>
                       <span class="min-w-0">
                         <span class="block truncate text-sm font-medium text-foreground" data-megamenu-title>Presets &amp; Motion Primitives</span>
-                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>13 presets, Light KTToast, lazy skeletons &amp; smooth scroll</span>
+                        <span class="block truncate text-xs text-muted-foreground" data-megamenu-desc>15 presets, Light KTToast, lazy skeletons &amp; smooth scroll</span>
                       </span>
                     </a>
                   </li>
@@ -1736,6 +1740,7 @@
           <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-fintech.html"><i class="ti ti-home text-sm"></i><span>FinTech &amp; Banking</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-logistics.html"><i class="ti ti-home text-sm"></i><span>Logistics &amp; Fleet</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-solar.html"><i class="ti ti-home text-sm"></i><span>Solar &amp; EV</span></a></li>
+          <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/dashboard-health.html"><i class="ti ti-home text-sm"></i><span>User Health</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/trading.html"><i class="ti ti-home text-sm"></i><span>BTC Trading</span></a></li>
           <li><a class="kt-dropdown-menu-link text-primary font-semibold" href="analytics.html"><i class="ti ti-chart-pie"></i><span>Analytics</span></a></li>
           <li><a class="kt-dropdown-menu-link " href="https://kova.kotzilla.me/reports.html"><i class="ti ti-file-text"></i><span>Reports</span></a></li>
@@ -2218,42 +2223,42 @@
 </div>
 
       <div class="mt-6"><ul class="flex flex-col gap-3.5" data-bars="entities.bars" data-bars-axis="x" data-bars-min="25">
-  <li data-bar class="grid grid-cols-[6.5rem_1fr] items-center gap-3">
+  <li data-bar class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
     <span data-bar-label class="truncate text-sm" title="Northwind Ltd">Northwind Ltd</span>
     <div class="h-8 rounded-[10px] bg-primary/5">
       <div data-bar-fill data-animate-number class="flex h-full items-center justify-end rounded-[10px] pe-3 text-sm font-semibold text-heading transition-all duration-300 anim-bar-x"
         style="width: 100%; --i: 0; background: color-mix(in oklab, var(--primary) 32%, transparent)">18k</div>
     </div>
   </li>
-  <li data-bar class="grid grid-cols-[6.5rem_1fr] items-center gap-3">
+  <li data-bar class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
     <span data-bar-label class="truncate text-sm" title="Bluebird Co">Bluebird Co</span>
     <div class="h-8 rounded-[10px] bg-primary/5">
       <div data-bar-fill data-animate-number class="flex h-full items-center justify-end rounded-[10px] pe-3 text-sm font-semibold text-heading transition-all duration-300 anim-bar-x"
         style="width: 100%; --i: 1; background: color-mix(in oklab, var(--primary) 32%, transparent)">18k</div>
     </div>
   </li>
-  <li data-bar class="grid grid-cols-[6.5rem_1fr] items-center gap-3">
+  <li data-bar class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
     <span data-bar-label class="truncate text-sm" title="Copperline">Copperline</span>
     <div class="h-8 rounded-[10px] bg-primary/5">
       <div data-bar-fill data-animate-number class="flex h-full items-center justify-end rounded-[10px] pe-3 text-sm font-semibold text-heading transition-all duration-300 anim-bar-x"
         style="width: 89%; --i: 2; background: color-mix(in oklab, var(--primary) 29%, transparent)">16k</div>
     </div>
   </li>
-  <li data-bar class="grid grid-cols-[6.5rem_1fr] items-center gap-3">
+  <li data-bar class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
     <span data-bar-label class="truncate text-sm" title="Lakeside Group">Lakeside Group</span>
     <div class="h-8 rounded-[10px] bg-primary/5">
       <div data-bar-fill data-animate-number class="flex h-full items-center justify-end rounded-[10px] pe-3 text-sm font-semibold text-heading transition-all duration-300 anim-bar-x"
         style="width: 89%; --i: 3; background: color-mix(in oklab, var(--primary) 29%, transparent)">16k</div>
     </div>
   </li>
-  <li data-bar class="grid grid-cols-[6.5rem_1fr] items-center gap-3">
+  <li data-bar class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
     <span data-bar-label class="truncate text-sm" title="Westfield Inc">Westfield Inc</span>
     <div class="h-8 rounded-[10px] bg-primary/5">
       <div data-bar-fill data-animate-number class="flex h-full items-center justify-end rounded-[10px] pe-3 text-sm font-semibold text-heading transition-all duration-300 anim-bar-x"
         style="width: 83%; --i: 4; background: color-mix(in oklab, var(--primary) 28%, transparent)">15k</div>
     </div>
   </li>
-  <li data-bar class="grid grid-cols-[6.5rem_1fr] items-center gap-3">
+  <li data-bar class="grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-3">
     <span data-bar-label class="truncate text-sm" title="Park Plaza">Park Plaza</span>
     <div class="h-8 rounded-[10px] bg-primary/5">
       <div data-bar-fill data-animate-number class="flex h-full items-center justify-end rounded-[10px] pe-3 text-sm font-semibold text-heading transition-all duration-300 anim-bar-x"
@@ -2367,7 +2372,7 @@
   </main>
 <footer class="w-full max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 text-sm text-muted-foreground">
   <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-    <span>© Kova Theme v1.0.0</span>
+    <span>© Kova Theme v1.1.0</span>
       <a href="https://kova.kotzilla.me/" class="text-muted-foreground hover:text-primary transition-colors">Kova Pro Admin Template</a>
   </div>
   <span>Made with <span class="text-destructive" aria-hidden="true">♥</span> by Kotzilla</span>
@@ -2759,7 +2764,7 @@
 
     <a href="https://kova.kotzilla.me" class="mt-6 flex items-center gap-3 rounded-[10px] border border-dashed border-primary/40 p-4 text-sm hover:bg-primary/5">
       <span class="icon-box-primary size-9 shrink-0"><i class="ti ti-sparkles"></i></span>
-      <span><b class="text-heading">More in Pro</b><span class="block text-xs text-muted-foreground">Transparent, Glass, Warm Paper &amp; Enterprise skins, 13 presets, sidebar and header layouts, RTL and 10 languages.</span></span>
+      <span><b class="text-heading">More in Pro</b><span class="block text-xs text-muted-foreground">Transparent, Glass, Warm Paper &amp; Enterprise skins, 15 presets, sidebar and header layouts, RTL and 10 languages.</span></span>
     </a>
     <div class="mt-6 rounded-[10px] bg-secondary p-4">
       <div class="flex items-center gap-2 text-2sm font-medium text-foreground">
@@ -2872,18 +2877,18 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-  <script src="js/theme-data.js?v=mx91p22z"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mx91p22z"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mx91p22z"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mx91p22z"></script>
-  <script src="assets/js/layouts/header.js?v=mx91p22z"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mx91p22z"></script>
-  <script src="js/demo.js?v=mx91p22z"></script>
-  <script src="js/i18n.js?v=mx91p22z"></script>
-  <script src="js/theme-settings.js?v=mx91p22z"></script>
-  <script src="js/search.js?v=mx91p22z"></script>
-  <script src="js/notifications.js?v=mx91p22z"></script>
-  <script src="js/chat-dock.js?v=mx91p22z"></script>
-  <script src="js/ai-assistant.js?v=mx91p22z"></script>
-<script src="js/analytics.js?v=mx91p22z"></script></body>
+  <script src="js/theme-data.js?v=mxainbr5"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxainbr5"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mxainbr5"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mxainbr5"></script>
+  <script src="assets/js/layouts/header.js?v=mxainbr5"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mxainbr5"></script>
+  <script src="js/demo.js?v=mxainbr5"></script>
+  <script src="js/i18n.js?v=mxainbr5"></script>
+  <script src="js/theme-settings.js?v=mxainbr5"></script>
+  <script src="js/search.js?v=mxainbr5"></script>
+  <script src="js/notifications.js?v=mxainbr5"></script>
+  <script src="js/chat-dock.js?v=mxainbr5"></script>
+  <script src="js/ai-assistant.js?v=mxainbr5"></script>
+<script src="js/analytics.js?v=mxainbr5"></script></body>
 </html>

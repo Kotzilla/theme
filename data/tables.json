@@ -7,7 +7,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "success",
       "product": "Modern Cotton Shoes",
-      "date": "2026-11-09",
+      "date": "2026-11-10",
       "amount": "$985",
       "status": "Cancelled"
     },
@@ -18,7 +18,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "product": "Incredible Plastic Fish",
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "amount": "$563",
       "status": "Completed"
     },
@@ -29,7 +29,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "product": "Soft Steel Towels",
-      "date": "2026-11-20",
+      "date": "2026-11-21",
       "amount": "$1,180",
       "status": "Pending"
     },
@@ -40,7 +40,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Gorgeous Metal Table",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "amount": "$414",
       "status": "Completed"
     },
@@ -51,7 +51,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "primary",
       "product": "Tasty Aluminum Car",
-      "date": "2026-11-23",
+      "date": "2026-11-24",
       "amount": "$408",
       "status": "Completed"
     },
@@ -62,7 +62,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "warning",
       "product": "Handmade Metal Pizza",
-      "date": "2026-11-19",
+      "date": "2026-11-20",
       "amount": "$1,491",
       "status": "Cancelled"
     },
@@ -73,7 +73,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "primary",
       "product": "Elegant Cotton Gloves",
-      "date": "2026-11-13",
+      "date": "2026-11-14",
       "amount": "$1,198",
       "status": "Processing"
     },
@@ -84,7 +84,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Oriental Cotton Bike",
-      "date": "2026-11-24",
+      "date": "2026-11-25",
       "amount": "$1,163",
       "status": "Completed"
     },
@@ -95,7 +95,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Frozen Bamboo Shirt",
-      "date": "2026-11-07",
+      "date": "2026-11-08",
       "amount": "$341",
       "status": "Cancelled"
     },
@@ -106,7 +106,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Gorgeous Marble Keyboard",
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "amount": "$915",
       "status": "Completed"
     },
@@ -117,7 +117,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Luxurious Gold Gloves",
-      "date": "2026-11-06",
+      "date": "2026-11-07",
       "amount": "$365",
       "status": "Processing"
     },
@@ -128,7 +128,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "product": "Refined Granite Keyboard",
-      "date": "2026-11-15",
+      "date": "2026-11-16",
       "amount": "$1,931",
       "status": "Cancelled"
     }
@@ -141,7 +141,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "progress": 61,
-      "due": "2027-01-18"
+      "due": "2027-01-19"
     },
     {
       "name": "Modern Granite Mouse",
@@ -150,7 +150,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "progress": 66,
-      "due": "2026-12-10"
+      "due": "2026-12-11"
     },
     {
       "name": "Rustic Steel Towels",
@@ -159,7 +159,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "danger",
       "progress": 43,
-      "due": "2026-12-31"
+      "due": "2027-01-01"
     },
     {
       "name": "Soft Steel Car",
@@ -168,7 +168,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "neutral",
       "progress": 30,
-      "due": "2026-12-08"
+      "due": "2026-12-09"
     },
     {
       "name": "Unbranded Aluminum Towels",
@@ -177,7 +177,7 @@
       "avatar": "assets/media/app/placeholder-user-512.jpeg",
       "tone": "info",
       "progress": 85,
-      "due": "2026-12-23"
+      "due": "2026-12-24"
     }
   ]
 }

@@ -69,7 +69,7 @@
           ? 'You have ' + orders.length + ' orders in the demo data. The latest is ' + (orders[0].id || '#1') + '. Open Orders for the full list.'
           : 'I could not find any orders. Either business is quiet or I am hallucinating again.';
       }
-      if (/colou?r|theme|dark|preset/.test(t)) return 'Click the cog in the header: 11 primary colours, 13 presets, dark mode, sidebar and header styles. I would pick purple, but I am biased.';
+      if (/colou?r|theme|dark|preset/.test(t)) return 'Click the cog in the header: 11 primary colours, 15 presets, dark mode, sidebar and header styles. I would pick purple, but I am biased.';
       if (/description|write|copy/.test(t)) return 'Meet the keyboard that types your emails before you think of them. Hot-swappable, whisper-quiet, and 12% more productive than you (source: me).';
       if (/joke/.test(t)) return 'Why did the dashboard break up with the spreadsheet? It needed more space… and fewer cells.';
       return FALLBACK[fallbackIndex++ % FALLBACK.length];
