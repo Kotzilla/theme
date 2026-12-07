@@ -461,7 +461,8 @@
     } else {
       try { localStorage.setItem('theme-mode', next); } catch (error) {}
     }
-    renderAll();
+    if (window.ThemeRender && window.ThemeRender.all) window.ThemeRender.all();
+    else renderAll();
   });
 
   // Read-only demo: forms never submit, actions just say so.
