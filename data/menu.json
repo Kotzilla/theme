@@ -15,61 +15,67 @@
           {
             "key": "dashboard-ecommerce",
             "title": "E-Commerce",
-            "url": "https://kova.kotzilla.me/dashboard-ecommerce.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-ecommerce.html",
             "pro": true
           },
           {
             "key": "dashboard-saas",
             "title": "SaaS & MRR",
-            "url": "https://kova.kotzilla.me/dashboard-saas.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-saas.html",
             "pro": true
           },
           {
             "key": "dashboard-crm",
             "title": "CRM & Sales",
-            "url": "https://kova.kotzilla.me/dashboard-crm.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-crm.html",
             "pro": true
           },
           {
             "key": "dashboard-ops",
             "title": "Operations",
-            "url": "https://kova.kotzilla.me/dashboard-ops.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-ops.html",
             "pro": true
           },
           {
             "key": "dashboard-ai",
             "title": "AI Agents Ops",
-            "url": "https://kova.kotzilla.me/dashboard-ai.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-ai.html",
             "pro": true
           },
           {
             "key": "dashboard-fintech",
             "title": "FinTech & Banking",
-            "url": "https://kova.kotzilla.me/dashboard-fintech.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-fintech.html",
             "pro": true
           },
           {
             "key": "dashboard-logistics",
             "title": "Logistics & Fleet",
-            "url": "https://kova.kotzilla.me/dashboard-logistics.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-logistics.html",
             "pro": true
           },
           {
             "key": "dashboard-solar",
             "title": "Solar & EV",
-            "url": "https://kova.kotzilla.me/dashboard-solar.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-solar.html",
             "pro": true
           },
           {
             "key": "dashboard-health",
             "title": "User Health",
-            "url": "https://kova.kotzilla.me/dashboard-health.html",
+            "url": "https://kova.kotzilla.me/pro/dashboard-health.html",
+            "pro": true
+          },
+          {
+            "key": "dashboard-hr",
+            "title": "HR & People",
+            "url": "https://kova.kotzilla.me/pro/dashboard-hr.html",
             "pro": true
           },
           {
             "key": "trading",
             "title": "BTC Trading",
-            "url": "https://kova.kotzilla.me/trading.html",
+            "url": "https://kova.kotzilla.me/pro/trading.html",
             "pro": true
           }
         ],
@@ -84,7 +90,7 @@
       {
         "key": "reports",
         "title": "Reports",
-        "url": "https://kova.kotzilla.me/reports.html",
+        "url": "https://kova.kotzilla.me/pro/reports.html",
         "icon": "file-text",
         "pro": true
       }
@@ -96,28 +102,28 @@
       {
         "key": "demos",
         "title": "All Demos",
-        "url": "https://kova.kotzilla.me/demos.html",
+        "url": "https://kova.kotzilla.me/pro/demos.html",
         "icon": "apps",
         "pro": true
       },
       {
         "key": "landing",
         "title": "SaaS Landing",
-        "url": "https://kova.kotzilla.me/landing.html",
+        "url": "https://kova.kotzilla.me/pro/landing.html",
         "icon": "rocket",
         "pro": true
       },
       {
         "key": "pricing",
         "title": "Pricing",
-        "url": "https://kova.kotzilla.me/pricing.html",
+        "url": "https://kova.kotzilla.me/pro/pricing.html",
         "icon": "discount-check",
         "pro": true
       },
       {
         "key": "portfolio",
         "title": "Dev Portfolio",
-        "url": "https://kova.kotzilla.me/portfolio.html",
+        "url": "https://kova.kotzilla.me/pro/portfolio.html",
         "icon": "user-code",
         "pro": true
       },
@@ -129,37 +135,37 @@
           {
             "key": "shop",
             "title": "Shop Home",
-            "url": "https://kova.kotzilla.me/shop.html",
+            "url": "https://kova.kotzilla.me/pro/shop.html",
             "pro": true
           },
           {
             "key": "shop-product",
             "title": "Product Page",
-            "url": "https://kova.kotzilla.me/shop-product-prd-101.html",
+            "url": "https://kova.kotzilla.me/pro/shop-product-prd-101.html",
             "pro": true
           },
           {
             "key": "shop-cart",
             "title": "Cart",
-            "url": "https://kova.kotzilla.me/shop-cart.html",
+            "url": "https://kova.kotzilla.me/pro/shop-cart.html",
             "pro": true
           },
           {
             "key": "shop-checkout",
             "title": "Checkout",
-            "url": "https://kova.kotzilla.me/shop-checkout.html",
+            "url": "https://kova.kotzilla.me/pro/shop-checkout.html",
             "pro": true
           },
           {
             "key": "shop-builder",
             "title": "Build a Board",
-            "url": "https://kova.kotzilla.me/shop-builder.html",
+            "url": "https://kova.kotzilla.me/pro/shop-builder.html",
             "pro": true
           },
           {
             "key": "shop-account",
             "title": "Customer Account",
-            "url": "https://kova.kotzilla.me/shop-account.html",
+            "url": "https://kova.kotzilla.me/pro/shop-account.html",
             "pro": true
           }
         ],
@@ -173,19 +179,19 @@
           {
             "key": "news",
             "title": "Front Page",
-            "url": "https://kova.kotzilla.me/news.html",
+            "url": "https://kova.kotzilla.me/pro/news.html",
             "pro": true
           },
           {
             "key": "news-article",
             "title": "Article",
-            "url": "https://kova.kotzilla.me/news-article-art-01.html",
+            "url": "https://kova.kotzilla.me/pro/news-article-art-01.html",
             "pro": true
           },
           {
             "key": "news-category",
             "title": "Section",
-            "url": "https://kova.kotzilla.me/news-category-tech.html",
+            "url": "https://kova.kotzilla.me/pro/news-category-tech.html",
             "pro": true
           }
         ],
@@ -199,31 +205,31 @@
           {
             "key": "resto",
             "title": "Home",
-            "url": "https://kova.kotzilla.me/resto.html",
+            "url": "https://kova.kotzilla.me/pro/resto.html",
             "pro": true
           },
           {
             "key": "resto-menu",
             "title": "Menu & Ordering",
-            "url": "https://kova.kotzilla.me/resto-menu.html",
+            "url": "https://kova.kotzilla.me/pro/resto-menu.html",
             "pro": true
           },
           {
             "key": "resto-checkout",
             "title": "Checkout",
-            "url": "https://kova.kotzilla.me/resto-checkout.html",
+            "url": "https://kova.kotzilla.me/pro/resto-checkout.html",
             "pro": true
           },
           {
             "key": "resto-order",
             "title": "Order Status",
-            "url": "https://kova.kotzilla.me/resto-order.html",
+            "url": "https://kova.kotzilla.me/pro/resto-order.html",
             "pro": true
           },
           {
             "key": "resto-reserve",
             "title": "Book a Table",
-            "url": "https://kova.kotzilla.me/resto-reserve.html",
+            "url": "https://kova.kotzilla.me/pro/resto-reserve.html",
             "pro": true
           }
         ],
@@ -237,25 +243,25 @@
           {
             "key": "blog",
             "title": "Blog Home",
-            "url": "https://kova.kotzilla.me/blog.html",
+            "url": "https://kova.kotzilla.me/pro/blog.html",
             "pro": true
           },
           {
             "key": "blog-post",
             "title": "Essay",
-            "url": "https://kova.kotzilla.me/blog-post-small-web-that-lasts.html",
+            "url": "https://kova.kotzilla.me/pro/blog-post-small-web-that-lasts.html",
             "pro": true
           },
           {
             "key": "blog-archive",
             "title": "Archive",
-            "url": "https://kova.kotzilla.me/blog-archive.html",
+            "url": "https://kova.kotzilla.me/pro/blog-archive.html",
             "pro": true
           },
           {
             "key": "blog-about",
             "title": "About & Now",
-            "url": "https://kova.kotzilla.me/blog-about.html",
+            "url": "https://kova.kotzilla.me/pro/blog-about.html",
             "pro": true
           }
         ],
@@ -269,13 +275,13 @@
           {
             "key": "real-estate",
             "title": "Island Home",
-            "url": "https://kova.kotzilla.me/real-estate.html",
+            "url": "https://kova.kotzilla.me/pro/real-estate.html",
             "pro": true
           },
           {
             "key": "real-estate-detail",
             "title": "Property View",
-            "url": "https://kova.kotzilla.me/real-estate-detail-kp-01.html",
+            "url": "https://kova.kotzilla.me/pro/real-estate-detail-kp-01.html",
             "pro": true
           }
         ],
@@ -294,13 +300,13 @@
           {
             "key": "orders",
             "title": "Orders",
-            "url": "https://kova.kotzilla.me/orders.html",
+            "url": "https://kova.kotzilla.me/pro/orders.html",
             "pro": true
           },
           {
             "key": "products",
             "title": "Products Catalog",
-            "url": "https://kova.kotzilla.me/products.html",
+            "url": "https://kova.kotzilla.me/pro/products.html",
             "pro": true
           }
         ],
@@ -314,55 +320,55 @@
           {
             "key": "ra-dashboard",
             "title": "Overview",
-            "url": "https://kova.kotzilla.me/ra-dashboard.html",
+            "url": "https://kova.kotzilla.me/pro/ra-dashboard.html",
             "pro": true
           },
           {
             "key": "ra-orders",
             "title": "Live Orders",
-            "url": "https://kova.kotzilla.me/ra-orders.html",
+            "url": "https://kova.kotzilla.me/pro/ra-orders.html",
             "pro": true
           },
           {
             "key": "ra-kitchen",
             "title": "Kitchen Display",
-            "url": "https://kova.kotzilla.me/ra-kitchen.html",
+            "url": "https://kova.kotzilla.me/pro/ra-kitchen.html",
             "pro": true
           },
           {
             "key": "ra-menu",
             "title": "Menu & Dishes",
-            "url": "https://kova.kotzilla.me/ra-menu.html",
+            "url": "https://kova.kotzilla.me/pro/ra-menu.html",
             "pro": true
           },
           {
             "key": "ra-modifiers",
             "title": "Modifiers",
-            "url": "https://kova.kotzilla.me/ra-modifiers.html",
+            "url": "https://kova.kotzilla.me/pro/ra-modifiers.html",
             "pro": true
           },
           {
             "key": "ra-bookings",
             "title": "Reservations",
-            "url": "https://kova.kotzilla.me/ra-bookings.html",
+            "url": "https://kova.kotzilla.me/pro/ra-bookings.html",
             "pro": true
           },
           {
             "key": "ra-hours",
             "title": "Opening Hours",
-            "url": "https://kova.kotzilla.me/ra-hours.html",
+            "url": "https://kova.kotzilla.me/pro/ra-hours.html",
             "pro": true
           },
           {
             "key": "ra-holidays",
             "title": "Holidays",
-            "url": "https://kova.kotzilla.me/ra-holidays.html",
+            "url": "https://kova.kotzilla.me/pro/ra-holidays.html",
             "pro": true
           },
           {
             "key": "ra-promotions",
             "title": "Promotions",
-            "url": "https://kova.kotzilla.me/ra-promotions.html",
+            "url": "https://kova.kotzilla.me/pro/ra-promotions.html",
             "pro": true
           }
         ],
@@ -376,25 +382,25 @@
           {
             "key": "projects",
             "title": "All Projects",
-            "url": "https://kova.kotzilla.me/projects.html",
+            "url": "https://kova.kotzilla.me/pro/projects.html",
             "pro": true
           },
           {
             "key": "project-detail",
             "title": "Project Info",
-            "url": "https://kova.kotzilla.me/project-detail.html",
+            "url": "https://kova.kotzilla.me/pro/project-detail.html",
             "pro": true
           },
           {
             "key": "project-timeline",
             "title": "Timeline",
-            "url": "https://kova.kotzilla.me/project-timeline.html",
+            "url": "https://kova.kotzilla.me/pro/project-timeline.html",
             "pro": true
           },
           {
             "key": "kanban",
             "title": "Kanban Board",
-            "url": "https://kova.kotzilla.me/kanban.html",
+            "url": "https://kova.kotzilla.me/pro/kanban.html",
             "pro": true
           }
         ],
@@ -408,19 +414,19 @@
           {
             "key": "invoices",
             "title": "Invoice List",
-            "url": "https://kova.kotzilla.me/invoices.html",
+            "url": "https://kova.kotzilla.me/pro/invoices.html",
             "pro": true
           },
           {
             "key": "invoice",
             "title": "Invoice Preview",
-            "url": "https://kova.kotzilla.me/invoice-inv-1047.html",
+            "url": "https://kova.kotzilla.me/pro/invoice-inv-1047.html",
             "pro": true
           },
           {
             "key": "invoice-builder",
             "title": "Invoice Builder",
-            "url": "https://kova.kotzilla.me/invoice-builder.html",
+            "url": "https://kova.kotzilla.me/pro/invoice-builder.html",
             "pro": true
           }
         ],
@@ -434,13 +440,13 @@
           {
             "key": "crm-contacts",
             "title": "Contacts",
-            "url": "https://kova.kotzilla.me/crm-contacts.html",
+            "url": "https://kova.kotzilla.me/pro/crm-contacts.html",
             "pro": true
           },
           {
             "key": "crm-deals",
             "title": "Deals Pipeline",
-            "url": "https://kova.kotzilla.me/crm-deals.html",
+            "url": "https://kova.kotzilla.me/pro/crm-deals.html",
             "pro": true
           }
         ],
@@ -454,13 +460,13 @@
           {
             "key": "inbox",
             "title": "Email Inbox",
-            "url": "https://kova.kotzilla.me/inbox.html",
+            "url": "https://kova.kotzilla.me/pro/inbox.html",
             "pro": true
           },
           {
             "key": "helpdesk",
             "title": "Helpdesk",
-            "url": "https://kova.kotzilla.me/helpdesk.html",
+            "url": "https://kova.kotzilla.me/pro/helpdesk.html",
             "pro": true
           }
         ],
@@ -469,7 +475,7 @@
       {
         "key": "posts",
         "title": "Posts",
-        "url": "https://kova.kotzilla.me/posts.html",
+        "url": "https://kova.kotzilla.me/pro/posts.html",
         "icon": "file-text",
         "pro": true
       }
@@ -487,31 +493,31 @@
           {
             "key": "users",
             "title": "Users List",
-            "url": "https://kova.kotzilla.me/users.html",
+            "url": "https://kova.kotzilla.me/pro/users.html",
             "pro": true
           },
           {
             "key": "user-detail",
             "title": "User Details",
-            "url": "https://kova.kotzilla.me/user-detail.html",
+            "url": "https://kova.kotzilla.me/pro/user-detail.html",
             "pro": true
           },
           {
             "key": "roles",
             "title": "Roles & RBAC",
-            "url": "https://kova.kotzilla.me/roles.html",
+            "url": "https://kova.kotzilla.me/pro/roles.html",
             "pro": true
           },
           {
             "key": "role-detail",
             "title": "Role Details",
-            "url": "https://kova.kotzilla.me/role-detail.html",
+            "url": "https://kova.kotzilla.me/pro/role-detail.html",
             "pro": true
           },
           {
             "key": "permissions",
             "title": "Permissions",
-            "url": "https://kova.kotzilla.me/permissions.html",
+            "url": "https://kova.kotzilla.me/pro/permissions.html",
             "pro": true
           }
         ],
@@ -520,7 +526,7 @@
       {
         "key": "ai-studio",
         "title": "AI Studio",
-        "url": "https://kova.kotzilla.me/ai-studio.html",
+        "url": "https://kova.kotzilla.me/pro/ai-studio.html",
         "icon": "sparkles",
         "badge": "New",
         "pro": true
@@ -528,7 +534,7 @@
       {
         "key": "chat",
         "title": "Chat",
-        "url": "https://kova.kotzilla.me/chat.html",
+        "url": "https://kova.kotzilla.me/pro/chat.html",
         "icon": "messages",
         "badge": "3",
         "pro": true
@@ -536,14 +542,14 @@
       {
         "key": "calendar",
         "title": "Calendar",
-        "url": "https://kova.kotzilla.me/calendar.html",
+        "url": "https://kova.kotzilla.me/pro/calendar.html",
         "icon": "calendar",
         "pro": true
       },
       {
         "key": "file-manager",
         "title": "File Manager",
-        "url": "https://kova.kotzilla.me/file-manager.html",
+        "url": "https://kova.kotzilla.me/pro/file-manager.html",
         "icon": "folder",
         "pro": true
       },
@@ -555,31 +561,31 @@
           {
             "key": "maps",
             "title": "Property Map",
-            "url": "https://kova.kotzilla.me/maps.html",
+            "url": "https://kova.kotzilla.me/pro/maps.html",
             "pro": true
           },
           {
             "key": "route-map",
             "title": "Trek Route",
-            "url": "https://kova.kotzilla.me/route-map.html",
+            "url": "https://kova.kotzilla.me/pro/route-map.html",
             "pro": true
           },
           {
             "key": "event-map",
             "title": "Beer Festival Zones",
-            "url": "https://kova.kotzilla.me/event-map.html",
+            "url": "https://kova.kotzilla.me/pro/event-map.html",
             "pro": true
           },
           {
             "key": "race-map",
             "title": "24h Eifel Endurance Live",
-            "url": "https://kova.kotzilla.me/race-map.html",
+            "url": "https://kova.kotzilla.me/pro/race-map.html",
             "pro": true
           },
           {
             "key": "trail-live",
             "title": "Trail Race Live",
-            "url": "https://kova.kotzilla.me/trail-live.html",
+            "url": "https://kova.kotzilla.me/pro/trail-live.html",
             "pro": true
           }
         ],
@@ -598,7 +604,7 @@
           {
             "key": "ui-elements",
             "title": "UI Elements",
-            "url": "https://kova.kotzilla.me/ui-elements.html",
+            "url": "https://kova.kotzilla.me/pro/ui-elements.html",
             "pro": true
           },
           {
@@ -609,67 +615,67 @@
           {
             "key": "colors",
             "title": "Colors",
-            "url": "https://kova.kotzilla.me/colors.html",
+            "url": "https://kova.kotzilla.me/pro/colors.html",
             "pro": true
           },
           {
             "key": "headers",
             "title": "Headers",
-            "url": "https://kova.kotzilla.me/headers.html",
+            "url": "https://kova.kotzilla.me/pro/headers.html",
             "pro": true
           },
           {
             "key": "hero-search",
             "title": "Hero Search",
-            "url": "https://kova.kotzilla.me/hero-search.html",
+            "url": "https://kova.kotzilla.me/pro/hero-search.html",
             "pro": true
           },
           {
             "key": "cards",
             "title": "Cards",
-            "url": "https://kova.kotzilla.me/cards.html",
+            "url": "https://kova.kotzilla.me/pro/cards.html",
             "pro": true
           },
           {
             "key": "containers",
             "title": "Containers",
-            "url": "https://kova.kotzilla.me/containers.html",
+            "url": "https://kova.kotzilla.me/pro/containers.html",
             "pro": true
           },
           {
             "key": "symbols",
             "title": "Symbols",
-            "url": "https://kova.kotzilla.me/symbols.html",
+            "url": "https://kova.kotzilla.me/pro/symbols.html",
             "pro": true
           },
           {
             "key": "animations",
             "title": "Animations",
-            "url": "https://kova.kotzilla.me/animations.html",
+            "url": "https://kova.kotzilla.me/pro/animations.html",
             "pro": true
           },
           {
             "key": "timeline",
             "title": "Timeline",
-            "url": "https://kova.kotzilla.me/timeline.html",
+            "url": "https://kova.kotzilla.me/pro/timeline.html",
             "pro": true
           },
           {
             "key": "tree-view",
             "title": "Tree View",
-            "url": "https://kova.kotzilla.me/tree-view.html",
+            "url": "https://kova.kotzilla.me/pro/tree-view.html",
             "pro": true
           },
           {
             "key": "empty-states",
             "title": "Empty States",
-            "url": "https://kova.kotzilla.me/empty-states.html",
+            "url": "https://kova.kotzilla.me/pro/empty-states.html",
             "pro": true
           },
           {
             "key": "ai-inputs",
             "title": "AI Chat Inputs",
-            "url": "https://kova.kotzilla.me/ai-inputs.html",
+            "url": "https://kova.kotzilla.me/pro/ai-inputs.html",
             "pro": true
           }
         ],
@@ -688,13 +694,13 @@
           {
             "key": "forms-advanced",
             "title": "Advanced",
-            "url": "https://kova.kotzilla.me/forms-advanced.html",
+            "url": "https://kova.kotzilla.me/pro/forms-advanced.html",
             "pro": true
           },
           {
             "key": "forms-wizard",
             "title": "Multi-Step Wizard",
-            "url": "https://kova.kotzilla.me/forms-wizard.html",
+            "url": "https://kova.kotzilla.me/pro/forms-wizard.html",
             "pro": true
           }
         ],
@@ -708,25 +714,25 @@
           {
             "key": "media-sliders",
             "title": "Media & Sliders",
-            "url": "https://kova.kotzilla.me/media-sliders.html",
+            "url": "https://kova.kotzilla.me/pro/media-sliders.html",
             "pro": true
           },
           {
             "key": "parallax",
             "title": "Parallax Effects",
-            "url": "https://kova.kotzilla.me/parallax.html",
+            "url": "https://kova.kotzilla.me/pro/parallax.html",
             "pro": true
           },
           {
             "key": "cookie-consent",
             "title": "Cookie Consent",
-            "url": "https://kova.kotzilla.me/cookie-consent.html",
+            "url": "https://kova.kotzilla.me/pro/cookie-consent.html",
             "pro": true
           },
           {
             "key": "intro-tour",
             "title": "Guided Tour (Driver.js)",
-            "url": "https://kova.kotzilla.me/intro-tour.html",
+            "url": "https://kova.kotzilla.me/pro/intro-tour.html",
             "pro": true
           }
         ],
@@ -747,14 +753,14 @@
       {
         "key": "charts",
         "title": "Charts",
-        "url": "https://kova.kotzilla.me/charts.html",
+        "url": "https://kova.kotzilla.me/pro/charts.html",
         "icon": "chart-area-line",
         "pro": true
       },
       {
         "key": "email-templates",
         "title": "Email Templates",
-        "url": "https://kova.kotzilla.me/email-templates.html",
+        "url": "https://kova.kotzilla.me/pro/email-templates.html",
         "icon": "mail-opened",
         "pro": true
       }
@@ -771,25 +777,25 @@
           {
             "key": "profile",
             "title": "Profile Overview",
-            "url": "https://kova.kotzilla.me/profile.html",
+            "url": "https://kova.kotzilla.me/pro/profile.html",
             "pro": true
           },
           {
             "key": "settings",
             "title": "Settings & API Keys",
-            "url": "https://kova.kotzilla.me/settings.html",
+            "url": "https://kova.kotzilla.me/pro/settings.html",
             "pro": true
           },
           {
             "key": "security",
             "title": "Security & Sessions",
-            "url": "https://kova.kotzilla.me/security.html",
+            "url": "https://kova.kotzilla.me/pro/security.html",
             "pro": true
           },
           {
             "key": "billing",
             "title": "Billing & Invoices",
-            "url": "https://kova.kotzilla.me/billing.html",
+            "url": "https://kova.kotzilla.me/pro/billing.html",
             "pro": true
           }
         ],
@@ -823,19 +829,19 @@
           {
             "key": "auth-verify-email",
             "title": "Verify Email",
-            "url": "https://kova.kotzilla.me/auth-verify-email.html",
+            "url": "https://kova.kotzilla.me/pro/auth-verify-email.html",
             "pro": true
           },
           {
             "key": "auth-confirm-password",
             "title": "Confirm Password",
-            "url": "https://kova.kotzilla.me/auth-confirm-password.html",
+            "url": "https://kova.kotzilla.me/pro/auth-confirm-password.html",
             "pro": true
           },
           {
             "key": "auth-two-factor",
             "title": "Two-Factor (2FA)",
-            "url": "https://kova.kotzilla.me/auth-two-factor.html",
+            "url": "https://kova.kotzilla.me/pro/auth-two-factor.html",
             "pro": true
           }
         ],
@@ -864,7 +870,7 @@
           {
             "key": "error-maintenance",
             "title": "Maintenance",
-            "url": "https://kova.kotzilla.me/error-maintenance.html",
+            "url": "https://kova.kotzilla.me/pro/error-maintenance.html",
             "pro": true
           }
         ],
@@ -878,25 +884,25 @@
           {
             "key": "webhooks",
             "title": "Webhooks",
-            "url": "https://kova.kotzilla.me/webhooks.html",
+            "url": "https://kova.kotzilla.me/pro/webhooks.html",
             "pro": true
           },
           {
             "key": "audit-log",
             "title": "Audit Log",
-            "url": "https://kova.kotzilla.me/audit-log.html",
+            "url": "https://kova.kotzilla.me/pro/audit-log.html",
             "pro": true
           },
           {
             "key": "status",
             "title": "System Status",
-            "url": "https://kova.kotzilla.me/status.html",
+            "url": "https://kova.kotzilla.me/pro/status.html",
             "pro": true
           },
           {
             "key": "changelog",
             "title": "Changelog",
-            "url": "https://kova.kotzilla.me/changelog.html",
+            "url": "https://kova.kotzilla.me/pro/changelog.html",
             "pro": true
           }
         ],
@@ -905,7 +911,7 @@
       {
         "key": "docs",
         "title": "Documentation",
-        "url": "https://kova.kotzilla.me/docs.html",
+        "url": "https://kova.kotzilla.me/pro/docs.html",
         "icon": "book",
         "pro": true
       }

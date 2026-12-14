@@ -72,12 +72,83 @@
     return render('chart-weekly', options, cfg);
   }
 
+  var alphaPx = null;
+  function colorAlpha(color, alpha) {
+    try {
+      if (!alphaPx) alphaPx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      alphaPx.clearRect(0, 0, 1, 1);
+      alphaPx.fillStyle = color;
+      alphaPx.fillRect(0, 0, 1, 1);
+      var px = alphaPx.getImageData(0, 0, 1, 1).data;
+      return 'rgba(' + px[0] + ',' + px[1] + ',' + px[2] + ',' + alpha + ')';
+    } catch (e) {
+      return color;
+    }
+  }
+
   function profitChart(cfg) {
-    var options = baseChart('line', 90);
-    options.colors = [token('primary', '#8C57FF')];
-    options.stroke = { width: 3, curve: 'smooth' };
-    options.markers = { size: 0, discrete: [{ seriesIndex: 0, dataPointIndex: 5, size: 5, fillColor: token('card', '#fff'), strokeColor: token('primary', '#8C57FF') }] };
-    return render('chart-profit', options, cfg);
+    var target = byId('chart-profit');
+    if (!target || !cfg || !window.Chart) return null;
+    var series = (cfg.series && cfg.series[0]) || {};
+    var values = series.data || [];
+    var labels = cfg.categories || values.map(function (_, i) { return String(i + 1); });
+    var primary = token('primary', '#8C57FF');
+    var card = token('card', isDark() ? '#18181B' : '#FFFFFF');
+    var heading = token('heading', isDark() ? '#F3F4F6' : '#18181B');
+    var border = token('border', isDark() ? '#2E2E34' : '#E6E5E8');
+    var minVal = values.length ? Math.min.apply(null, values) : 0;
+    var lastIdx = values.length - 1;
+
+    return new window.Chart(target, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: series.name || 'Order Velocity',
+          data: values,
+          borderColor: primary,
+          borderWidth: 2.5,
+          tension: 0.42,
+          fill: 'start',
+          backgroundColor: function (ctx) {
+            var area = ctx.chart.chartArea;
+            if (!area) return colorAlpha(primary, 0.16);
+            var g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+            g.addColorStop(0, colorAlpha(primary, 0.28));
+            g.addColorStop(1, colorAlpha(primary, 0));
+            return g;
+          },
+          pointRadius: values.map(function (_, i) { return i === lastIdx ? 4.5 : 0; }),
+          pointHoverRadius: 5,
+          pointBackgroundColor: card,
+          pointBorderColor: primary,
+          pointBorderWidth: 2.5,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: 'index', intersect: false },
+        layout: { padding: { top: 6, right: 6, bottom: 2, left: 2 } },
+        scales: {
+          x: { display: false },
+          y: { display: false, min: Math.floor(minVal * 0.65), grace: '10%' },
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: card,
+            titleColor: heading,
+            bodyColor: heading,
+            borderColor: border,
+            borderWidth: 1,
+            displayColors: false,
+            padding: 8,
+          },
+        },
+      },
+    });
   }
 
   function sessionsChart(cfg) {
