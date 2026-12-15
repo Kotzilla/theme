@@ -797,6 +797,18 @@
             "title": "Billing & Invoices",
             "url": "https://kova.kotzilla.me/pro/billing.html",
             "pro": true
+          },
+          {
+            "key": "team",
+            "title": "Team & Members",
+            "url": "https://kova.kotzilla.me/pro/team.html",
+            "pro": true
+          },
+          {
+            "key": "notifications-settings",
+            "title": "Notifications",
+            "url": "https://kova.kotzilla.me/pro/notifications-settings.html",
+            "pro": true
           }
         ],
         "pro": true

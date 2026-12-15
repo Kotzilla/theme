@@ -802,6 +802,18 @@ window.ThemeData = {
               "title": "Billing & Invoices",
               "url": "https://kova.kotzilla.me/pro/billing.html",
               "pro": true
+            },
+            {
+              "key": "team",
+              "title": "Team & Members",
+              "url": "https://kova.kotzilla.me/pro/team.html",
+              "pro": true
+            },
+            {
+              "key": "notifications-settings",
+              "title": "Notifications",
+              "url": "https://kova.kotzilla.me/pro/notifications-settings.html",
+              "pro": true
             }
           ],
           "pro": true
@@ -937,7 +949,7 @@ window.ThemeData = {
       "age": 54,
       "salary": "$2,185",
       "joined": "2025-11-05",
-      "lastActive": "2026-12-08",
+      "lastActive": "2026-12-09",
       "orders": 65
     },
     {
@@ -1273,7 +1285,7 @@ window.ThemeData = {
       "age": 27,
       "salary": "$6,178",
       "joined": "2026-02-24",
-      "lastActive": "2026-12-02",
+      "lastActive": "2026-12-03",
       "orders": 91
     },
     {
@@ -1337,7 +1349,7 @@ window.ThemeData = {
       "age": 33,
       "salary": "$3,805",
       "joined": "2025-10-05",
-      "lastActive": "2026-12-06",
+      "lastActive": "2026-12-07",
       "orders": 19
     },
     {
@@ -1615,7 +1627,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Elegant Cotton Gloves",
-        "date": "2026-11-23",
+        "date": "2026-11-24",
         "amount": "$1,198",
         "status": "Processing"
       },
