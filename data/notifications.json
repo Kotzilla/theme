@@ -1,74 +1,149 @@
 [
   {
     "id": "n1",
-    "kind": "mention",
-    "author": "Merritt O'Kon",
-    "target": "Fantastic Wooden Gloves",
-    "excerpt": "Adimpleo coniuratio tutamen doloribus cuppedia dolorum.",
-    "time": "48 minutes ago",
+    "category": "all",
+    "author": "Ali",
+    "fullName": "Ali Nolan",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "AN",
+    "action": "followed you",
+    "timestamp": "Friday 3:04 PM",
+    "time": "2 hours ago",
     "read": false
   },
   {
     "id": "n2",
-    "kind": "reply",
-    "author": "Ali Nolan",
-    "target": "Refined Cotton Shirt",
-    "excerpt": "Velum speciosus brevis aureus valeo aliqua esse decens.",
-    "time": "5 hours ago",
+    "category": "invites",
+    "author": "Damion",
+    "fullName": "Damion Hahn",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "DH",
+    "action": "invited you to",
+    "chip": {
+      "label": "Blog design",
+      "icon": "layout-board",
+      "color": "emerald"
+    },
+    "timestamp": "Friday 2:22 PM",
+    "time": "3 hours ago",
+    "actions": true,
     "read": false
   },
   {
     "id": "n3",
-    "kind": "order",
-    "author": "Marie Murazik",
-    "target": "#26178",
-    "excerpt": "",
-    "time": "8 hours ago",
-    "read": false
+    "category": "files",
+    "author": "Zoey",
+    "fullName": "Zoey Olson",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "ZO",
+    "action": "shared files in",
+    "chip": {
+      "label": "Marketing site",
+      "icon": "sparkles",
+      "color": "pink"
+    },
+    "timestamp": "Friday 1:40 PM",
+    "time": "4 hours ago",
+    "files": [
+      {
+        "name": "Marketing site v4.0.fig",
+        "size": "14 MB",
+        "ext": "FIG"
+      },
+      {
+        "name": "Prototype recording 01.mp4",
+        "size": "14 MB",
+        "ext": "MP4"
+      }
+    ],
+    "read": true
   },
   {
     "id": "n4",
-    "kind": "stock",
-    "author": "Madge Pollich",
-    "target": "7",
-    "excerpt": "",
-    "time": "9 hours ago",
+    "category": "all",
+    "author": "Domenic",
+    "fullName": "Domenic Cummerata",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "DC",
+    "action": "liked your update",
+    "timestamp": "Friday 12:16 PM",
+    "time": "4 hours ago",
     "read": true
   },
   {
     "id": "n5",
-    "kind": "mention",
-    "author": "Glenna Walsh",
-    "target": "Modern Gold Soap",
-    "excerpt": "Aer admiratio bardus defessus spiritus cuius cogo.",
-    "time": "10 hours ago",
-    "read": true
+    "category": "jobs",
+    "author": "Myrl",
+    "fullName": "Myrl Wiza",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "MW",
+    "action": "applied for",
+    "chip": {
+      "label": "Senior Designer",
+      "icon": "briefcase",
+      "color": "amber"
+    },
+    "timestamp": "Thursday 5:45 PM",
+    "time": "1 day ago",
+    "read": false
   },
   {
     "id": "n6",
-    "kind": "reply",
-    "author": "Zoey Olson",
-    "target": "Bespoke Rubber Pants",
-    "excerpt": "Demitto adstringo optio cimentarius vereor pax aer tricesimus deripio coruscus crinis.",
-    "time": "13 hours ago",
+    "category": "invites",
+    "author": "Todd",
+    "fullName": "Todd Purdy",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "TP",
+    "action": "invited you to",
+    "chip": {
+      "label": "Design System",
+      "icon": "sparkles",
+      "color": "violet"
+    },
+    "timestamp": "Thursday 2:10 PM",
+    "time": "1 day ago",
+    "actions": true,
     "read": true
   },
   {
     "id": "n7",
-    "kind": "order",
-    "author": "Kevon Nienow",
-    "target": "#83539",
-    "excerpt": "",
-    "time": "15 hours ago",
+    "category": "files",
+    "author": "Jillian",
+    "fullName": "Jillian Kub",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "JK",
+    "action": "shared a file in",
+    "chip": {
+      "label": "Q4 Roadmap",
+      "icon": "book-2",
+      "color": "sky"
+    },
+    "timestamp": "Wednesday 4:30 PM",
+    "time": "2 days ago",
+    "files": [
+      {
+        "name": "Q4-product-roadmap.pdf",
+        "size": "3.2 MB",
+        "ext": "PDF"
+      }
+    ],
     "read": true
   },
   {
     "id": "n8",
-    "kind": "stock",
-    "author": "Damion Hahn",
-    "target": "4",
-    "excerpt": "",
-    "time": "20 hours ago",
+    "category": "jobs",
+    "author": "Kevon",
+    "fullName": "Kevon Nienow",
+    "avatar": "assets/media/app/placeholder-user-512.jpeg",
+    "initials": "KN",
+    "action": "moved candidate to interview in",
+    "chip": {
+      "label": "Frontend Engineer",
+      "icon": "briefcase",
+      "color": "emerald"
+    },
+    "timestamp": "Tuesday 11:20 AM",
+    "time": "3 days ago",
     "read": true
   }
 ]

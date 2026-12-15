@@ -282,9 +282,42 @@
     if (window.ThemeRender && window.ThemeRender.all) window.ThemeRender.all();
   }
 
+  function applyShell(btn) {
+    if (!btn) return;
+    var raw = btn.getAttribute('data-shell-config');
+    if (!raw) return;
+    var cfg;
+    try { cfg = JSON.parse(raw); } catch (e) { return; }
+    Object.keys(cfg).forEach(function (name) {
+      if (!SETTINGS[name]) return;
+      var val = normalise(name, cfg[name] || '');
+      paint(name, val);
+      save(name, val);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-layout-shell]'), function (el) {
+      var on = el === btn;
+      el.setAttribute('data-active', on ? 'true' : 'false');
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (window.ThemeRender && window.ThemeRender.all) window.ThemeRender.all();
+    var label = btn.getAttribute('data-shell-label') || 'Layout shell';
+    showToast('Applied ' + label, 'ti-layout-dashboard');
+  }
+
+  document.addEventListener('click', function (event) {
+    var shellBtn = event.target.closest('[data-layout-shell]');
+    if (shellBtn) {
+      applyShell(shellBtn);
+    }
+  });
+
   window.ThemeSettings = {
     apply: function (name, value) {
       if (SETTINGS[name]) apply(name, normalise(name, value || ''));
+    },
+    applyShell: function (id) {
+      var btn = document.querySelector('[data-layout-shell="' + id + '"]');
+      if (btn) applyShell(btn);
     },
     reset: resetAll,
     shareUrl: copyShareUrl,

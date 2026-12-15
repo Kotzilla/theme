@@ -1220,16 +1220,60 @@
   }
 
   function initLazyImages() {
-    document.querySelectorAll('.img-lazy-wrap > img').forEach(function (img) {
-      var wrap = img.parentElement;
-      if (!wrap) return;
-      var done = function () { wrap.classList.add('is-loaded'); };
-      if (img.complete && img.naturalWidth > 0) {
-        done();
+    var decodeThen = function (img, cb) {
+      if (typeof img.decode === 'function') {
+        img.decode().then(cb, cb);
       } else {
-        img.addEventListener('load', done, { once: true });
+        cb();
+      }
+    };
+
+    // 1. Explicit .img-lazy-wrap containers (skeleton pulse + shimmer overlay)
+    document.querySelectorAll('.img-lazy-wrap').forEach(function (wrap) {
+      var img = wrap.querySelector(':scope > img');
+      if (!img) return;
+      var done = function () { wrap.classList.add('is-loaded'); };
+      var reveal = function () { decodeThen(img, done); };
+      if (img.complete && img.naturalWidth > 0) {
+        reveal();
+      } else {
+        img.addEventListener('load', reveal, { once: true });
         img.addEventListener('error', done, { once: true });
       }
+    });
+
+    // 2. All other raster <img> elements across the project: pulse skeleton until decoded
+    document.querySelectorAll('img').forEach(function (img) {
+      if (img.closest('.img-lazy-wrap') || img.hasAttribute('data-no-lazy')) return;
+      // Skip SVGs, inline data URIs, tiny country flags, and storefront hover-swap 2nd images
+      var src = img.getAttribute('src') || '';
+      if (!src || /\.svg(\?|$)/i.test(src) || /^data:/i.test(src) || src.indexOf('/flag/') !== -1) return;
+      if (img.matches('.store-tile-media > img:nth-child(2)')) return;
+
+      if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+
+      // Already decoded & painted
+      if (img.complete && img.naturalWidth > 0) return;
+
+      img.classList.add('img-lazy-pending');
+      var finish = function () {
+        img.classList.remove('img-lazy-pending');
+        img.classList.add('img-lazy-ready');
+      };
+      var reveal = function () { decodeThen(img, finish); };
+      img.addEventListener('load', reveal, { once: true });
+      img.addEventListener('error', finish, { once: true });
+    });
+
+    // Optional demo replay button so visitors can preview the skeleton pulse on cached photos
+    document.querySelectorAll('[data-lazy-replay]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var list = document.querySelectorAll('.img-lazy-wrap');
+        list.forEach(function (w) { w.classList.remove('is-loaded'); });
+        window.setTimeout(function () {
+          list.forEach(function (w) { w.classList.add('is-loaded'); });
+        }, 900);
+      });
     });
   }
 
@@ -1341,6 +1385,116 @@
     all.forEach(function (el) { io.observe(el); });
   }
 
+  /* Global accessibility enhancements:
+     1. Roving ArrowLeft/ArrowRight/Home/End keyboard navigation on all [role="tablist"] groups
+     2. Focus trapping (Tab/Shift+Tab) + focus restoration for open KTUI drawers & modals
+     3. Keyboard open/focus for nested hover sub-dropdowns (.kt-menu-item[data-kt-dropdown-trigger="hover"]) */
+  function initA11y() {
+    var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    var lastTrigger = null;
+
+    function getVisibleFocusables(container) {
+      return Array.prototype.slice.call(container.querySelectorAll(FOCUSABLE)).filter(function (el) {
+        return el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden';
+      });
+    }
+
+    function activeDialog() {
+      var dialogs = Array.prototype.slice.call(document.querySelectorAll('.kt-drawer.open, .kt-modal.open'));
+      return dialogs.length ? dialogs[dialogs.length - 1] : null;
+    }
+
+    // Track trigger element when opening drawers/modals
+    document.addEventListener('click', function (event) {
+      var trigger = event.target.closest('[data-kt-drawer-toggle], [data-kt-modal-toggle]');
+      if (trigger) {
+        lastTrigger = trigger;
+        return;
+      }
+      var dismiss = event.target.closest('[data-kt-drawer-dismiss], [data-kt-modal-dismiss]');
+      if (dismiss && lastTrigger && document.contains(lastTrigger)) {
+        var target = lastTrigger;
+        setTimeout(function () {
+          if (!activeDialog() && target.offsetParent !== null) target.focus();
+        }, 60);
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      // 1. Roving keyboard navigation for ARIA tablists
+      var tab = event.target && event.target.closest ? event.target.closest('[role="tab"]') : null;
+      if (tab) {
+        var tablist = tab.closest('[role="tablist"]');
+        if (tablist) {
+          var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]')).filter(function (t) {
+            return !t.disabled && t.offsetParent !== null;
+          });
+          var idx = tabs.indexOf(tab);
+          if (idx !== -1 && tabs.length > 1) {
+            var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+            var nextIdx = -1;
+            if (event.key === 'ArrowRight') nextIdx = (idx + (rtl ? -1 : 1) + tabs.length) % tabs.length;
+            else if (event.key === 'ArrowLeft') nextIdx = (idx + (rtl ? 1 : -1) + tabs.length) % tabs.length;
+            else if (event.key === 'Home') nextIdx = 0;
+            else if (event.key === 'End') nextIdx = tabs.length - 1;
+            if (nextIdx !== -1) {
+              event.preventDefault();
+              tabs[nextIdx].focus();
+              tabs[nextIdx].click();
+              return;
+            }
+          }
+        }
+      }
+
+      // 2. Keyboard support for nested hover sub-dropdowns (e.g. My Account in header user menu)
+      var subToggle = event.target && event.target.closest ? event.target.closest('.kt-menu-item[data-kt-dropdown-trigger="hover"] > [data-kt-dropdown-toggle]') : null;
+      if (subToggle && (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+        var subItem = subToggle.closest('.kt-menu-item');
+        if (subItem && window.KTDropdown && typeof window.KTDropdown.getInstance === 'function') {
+          var dd = window.KTDropdown.getInstance(subItem);
+          if (dd && typeof dd.show === 'function') {
+            event.preventDefault();
+            dd.show();
+            var menu = subItem.querySelector('[data-kt-dropdown-menu]');
+            if (menu) {
+              var first = getVisibleFocusables(menu)[0];
+              if (first) setTimeout(function () { first.focus(); }, 30);
+            }
+            return;
+          }
+        }
+      }
+
+      // 3. Focus trapping inside open KTUI drawers & modals
+      if (event.key === 'Tab') {
+        var dlg = activeDialog();
+        if (!dlg) return;
+        var items = getVisibleFocusables(dlg);
+        if (!items.length) return;
+        var firstEl = items[0];
+        var lastEl = items[items.length - 1];
+        if (event.shiftKey) {
+          if (document.activeElement === firstEl || !dlg.contains(document.activeElement)) {
+            event.preventDefault();
+            lastEl.focus();
+          }
+        } else if (document.activeElement === lastEl || !dlg.contains(document.activeElement)) {
+          event.preventDefault();
+          firstEl.focus();
+        }
+      }
+
+      // Restore focus after Escape closes a dialog
+      if (event.key === 'Escape' && lastTrigger && document.contains(lastTrigger)) {
+        var restoreTo = lastTrigger;
+        setTimeout(function () {
+          if (!activeDialog() && restoreTo.offsetParent !== null) restoreTo.focus();
+        }, 60);
+      }
+    });
+  }
+
   function init() {
     if (!window.ThemeData) {
       console.warn('[theme] window.ThemeData is missing — did js/theme-data.js load?');
@@ -1350,6 +1504,7 @@
     initScrollTopButton();
     initLazyImages();
     initNumberCounters();
+    initA11y();
   }
 
   if (document.readyState === 'loading') {

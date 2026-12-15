@@ -27,19 +27,19 @@
 <meta name="twitter:image" content="https://kova.kotzilla.me/lite/assets/media/app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Basic Form Elements — Free Admin Template | Kova Lite","description":"Basic Form Elements page in Kova Lite — free MIT Tailwind CSS 4 admin template in plain static HTML (no build step, light & dark mode).","url":"https://kova.kotzilla.me/lite/forms-basic.html"}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxmvyuwo">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxo38ed8">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/media/app/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxmvyuwo">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxmvyuwo">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxmvyuwo">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxo38ed8">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxo38ed8">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxo38ed8">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxmvyuwo">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxmvyuwo">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mxmvyuwo">
-  <script src="js/site-config.js?v=mxmvyuwo"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxo38ed8">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxo38ed8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mxo38ed8">
+  <script src="js/site-config.js?v=mxo38ed8"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -933,7 +933,7 @@
 
 <div class="app-shell flex min-h-screen flex-col lg:ps-[260px]">
 
-<header data-header class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-3 pb-3.5 bg-background/90 backdrop-blur transition-shadow">
+<header data-header class="sticky top-0 z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3.5 bg-background transition-shadow">
   <div class="header-bar flex items-center gap-2 h-14">
     <button type="button" data-sidebar-toggle class="lg:hidden kt-btn kt-btn-icon kt-btn-ghost size-10 rounded-full" aria-label="Open menu">
       <i class="ti ti-menu-2 text-2xl"></i>
@@ -1710,6 +1710,20 @@
         <div class="my-1.5 h-px bg-border"></div>
         <ul class="kt-dropdown-menu-sub">
           <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/pro/users.html"><i class="ti ti-user"></i><span data-i18n="nav.profile">Team &amp; Profile</span></a></li>
+          <li class="relative kt-menu-item" data-kt-dropdown="true" data-kt-dropdown-item="true" data-kt-dropdown-trigger="hover" data-kt-dropdown-placement="left-start" data-kt-dropdown-placement-rtl="right-start" data-kt-dropdown-offset="0, 8">
+            <button type="button" class="kt-dropdown-menu-link w-full justify-between" data-kt-dropdown-toggle="true" aria-haspopup="true">
+              <span class="flex items-center gap-2"><i class="ti ti-user-cog"></i><span>My Account</span></span>
+              <i class="ti ti-chevron-right text-xs text-muted-foreground rtl:rotate-180"></i>
+            </button>
+            <div class="kt-dropdown-menu w-52 p-1.5" data-kt-dropdown-menu="true">
+              <ul class="kt-dropdown-menu-sub">
+                <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/pro/profile.html"><i class="ti ti-id"></i><span>Profile</span></a></li>
+                <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/pro/settings.html"><i class="ti ti-adjustments"></i><span>Account Settings</span></a></li>
+                <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/pro/security.html"><i class="ti ti-shield-lock"></i><span>Security</span></a></li>
+                <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/pro/billing.html"><i class="ti ti-credit-card"></i><span>Billing &amp; Plans</span></a></li>
+              </ul>
+            </div>
+          </li>
           <li><button type="button" class="kt-dropdown-menu-link" data-kt-dropdown-dismiss="true" data-kt-drawer-toggle="#theme_customizer"><i class="ti ti-settings"></i><span data-i18n="nav.appearance">Appearance Settings</span></button></li>
           <li><a class="kt-dropdown-menu-link" href="typography.html"><i class="ti ti-book"></i><span data-i18n="menu.docs">Documentation</span></a></li>
           <li><a class="kt-dropdown-menu-link" href="https://kova.kotzilla.me/pro/shop.html"><i class="ti ti-building-store"></i><span data-i18n="nav.viewStore">View Storefront</span></a></li>
@@ -2659,120 +2673,312 @@
   </div>
 </div>
 
-<div class="hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[450px] rounded-[15px] bg-card shadow-2xl z-50"
+<div class="hidden kt-drawer kt-drawer-end top-5 bottom-5 end-5 w-[440px] max-w-[calc(100vw-2.5rem)] rounded-2xl border border-border/70 bg-card shadow-2xl z-50 flex-col overflow-hidden"
   data-kt-drawer="true" id="notifications_drawer" role="dialog" aria-label="Notifications">
-  <div class="flex items-center justify-between gap-2.5 border-b border-border px-5 py-3 text-sm font-semibold text-foreground">
-    <span class="flex min-w-0 items-center gap-2">
-      <i class="ti ti-bell-ringing text-base text-primary"></i>
-      <span class="truncate" data-i18n="nav.notifications">Notifications</span>
-    </span>
-    <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-dim shrink-0" data-kt-drawer-dismiss="true" aria-label="Close">
-      <i class="ti ti-x"></i>
-    </button>
-  </div>
 
-  <div class="grow overflow-y-auto kt-scrollable divide-y divide-border" data-kt-scrollable="true">
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors bg-primary/5 hover:bg-primary/10" data-notification="n1" data-unread>
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-message text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Merritt O&#39;Kon</span> mentioned you on <span class="font-semibold">Fantastic Wooden Gloves</span>
-        </span>
-<span class="mt-0.5 block truncate text-xs text-muted-foreground">Adimpleo coniuratio tutamen doloribus cuppedia dolorum.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">48 minutes ago</span>
-      </div>
-      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost kt-btn-xs shrink-0 text-muted-foreground hover:text-primary" title="Mark as read" data-mark-read>
-        <i class="ti ti-check text-sm"></i>
+  
+  <div class="flex items-center justify-between gap-2.5 px-5 pt-5 pb-3.5">
+    <h2 class="truncate text-base font-semibold tracking-tight text-heading" data-i18n="nav.notifications">Notifications</h2>
+    <div class="flex items-center gap-1 shrink-0">
+      <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" title="Mark all as read" aria-label="Mark all as read" data-mark-all-read>
+        <i class="ti ti-checks text-lg"></i>
       </button>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors bg-primary/5 hover:bg-primary/10" data-notification="n2" data-unread>
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-messages text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Ali Nolan</span> replied to your comment on <span class="font-semibold">Refined Cotton Shirt</span>
-        </span>
-<span class="mt-0.5 block truncate text-xs text-muted-foreground">Velum speciosus brevis aureus valeo aliqua esse decens.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">5 hours ago</span>
-      </div>
-      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost kt-btn-xs shrink-0 text-muted-foreground hover:text-primary" title="Mark as read" data-mark-read>
-        <i class="ti ti-check text-sm"></i>
+      <a href="https://kova.kotzilla.me/pro/settings.html" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" title="Notification settings" aria-label="Notification settings">
+        <i class="ti ti-settings text-lg"></i>
+      </a>
+      <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" data-kt-drawer-dismiss="true" aria-label="Close">
+        <i class="ti ti-x text-lg"></i>
       </button>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors bg-primary/5 hover:bg-primary/10" data-notification="n3" data-unread>
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-truck text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Marie Murazik</span> placed order <span class="font-semibold">#26178</span>
-        </span>
-        <span class="mt-1 block text-2xs text-secondary-foreground">8 hours ago</span>
-      </div>
-      <button type="button" class="kt-btn kt-btn-icon kt-btn-ghost kt-btn-xs shrink-0 text-muted-foreground hover:text-primary" title="Mark as read" data-mark-read>
-        <i class="ti ti-check text-sm"></i>
-      </button>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n4" >
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-package text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Madge Pollich</span>: <span class="font-semibold">7</span> stock lines need attention        </span>
-        <span class="mt-1 block text-2xs text-secondary-foreground">9 hours ago</span>
-      </div>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n5" >
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-message text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Glenna Walsh</span> mentioned you on <span class="font-semibold">Modern Gold Soap</span>
-        </span>
-<span class="mt-0.5 block truncate text-xs text-muted-foreground">Aer admiratio bardus defessus spiritus cuius cogo.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">10 hours ago</span>
-      </div>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n6" >
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-messages text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Zoey Olson</span> replied to your comment on <span class="font-semibold">Bespoke Rubber Pants</span>
-        </span>
-<span class="mt-0.5 block truncate text-xs text-muted-foreground">Demitto adstringo optio cimentarius vereor pax aer tricesimus deripio coruscus crinis.</span>        <span class="mt-1 block text-2xs text-secondary-foreground">13 hours ago</span>
-      </div>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n7" >
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-truck text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Kevon Nienow</span> placed order <span class="font-semibold">#83539</span>
-        </span>
-        <span class="mt-1 block text-2xs text-secondary-foreground">15 hours ago</span>
-      </div>
-    </div>
-    <div class="flex items-start gap-3 px-5 py-3.5 transition-colors hover:bg-accent/40" data-notification="n8" >
-      <div class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-        <i class="ti ti-package text-base"></i>
-      </div>
-      <div class="min-w-0 grow">
-        <span class="block text-sm leading-snug text-foreground">
-<span class="font-semibold">Damion Hahn</span>: <span class="font-semibold">4</span> stock lines need attention        </span>
-        <span class="mt-1 block text-2xs text-secondary-foreground">20 hours ago</span>
-      </div>
     </div>
   </div>
 
-  <div class="border-t border-border px-5 py-3" data-mark-all-wrap>
-    <button type="button" class="kt-btn kt-btn-sm kt-btn-ghost w-full justify-center gap-1.5" data-mark-all-read>
-      <i class="ti ti-checks text-sm"></i><span>Mark all read</span>
-    </button>
+  
+  <div class="px-5 pb-4">
+    <div class="relative flex w-full items-center rounded-xl border border-border/80 bg-muted/40 p-1" role="tablist" aria-label="Filter notifications" data-notif-tablist>
+      <span aria-hidden="true" data-notif-pill class="pointer-events-none absolute top-1 bottom-1 left-0 rounded-lg bg-card shadow-2xs ring-1 ring-border/70 transition-[transform,width] duration-200 ease-out motion-reduce:transition-none"></span>
+      <button type="button" role="tab" aria-selected="true" data-notif-tab="all"
+        class="relative z-10 inline-flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold text-heading transition-colors duration-150">
+        <span>View all</span>
+        <span class="inline-flex min-w-5 items-center justify-center rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">8</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-notif-tab="files"
+        class="relative z-10 inline-flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-heading">
+        <span>Files</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-notif-tab="jobs"
+        class="relative z-10 inline-flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-heading">
+        <span>Jobs</span>
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-notif-tab="invites"
+        class="relative z-10 inline-flex flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors duration-150 hover:text-heading">
+        <span>Invites</span>
+        <span class="inline-flex min-w-5 items-center justify-center rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground">2</span>
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="grow overflow-y-auto kt-scrollable px-5 pb-5" data-kt-scrollable="true">
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n1" data-notif-category="all" data-unread>
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Ali Nolan" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Ali</span>
+              followed you            </p>
+            <button type="button" class="mt-1.5 -m-1 shrink-0 p-1 group" title="Mark as read" aria-label="Mark as read" data-mark-read>
+              <span class="block size-2 rounded-full bg-emerald-500 transition-transform group-hover:scale-125"></span>
+            </button>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Friday 3:04 PM</span>
+            <span class="shrink-0">2 hours ago</span>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n2" data-notif-category="invites" data-unread>
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Damion Hahn" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Damion</span>
+              invited you to              <span class="ms-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-medium text-heading shadow-2xs align-middle">
+                <i class="ti ti-layout-board text-sm text-emerald-500"></i>
+                <span>Blog design</span>
+              </span>            </p>
+            <button type="button" class="mt-1.5 -m-1 shrink-0 p-1 group" title="Mark as read" aria-label="Mark as read" data-mark-read>
+              <span class="block size-2 rounded-full bg-emerald-500 transition-transform group-hover:scale-125"></span>
+            </button>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Friday 2:22 PM</span>
+            <span class="shrink-0">3 hours ago</span>
+          </div>
+
+          <div class="mt-3 flex items-center gap-2" data-invite-actions>
+            <button type="button" class="inline-flex h-8 items-center justify-center rounded-lg border border-border bg-card px-3.5 text-xs font-medium text-heading shadow-2xs transition-colors hover:bg-muted" data-invite-btn="decline">Decline</button>
+            <button type="button" class="inline-flex h-8 items-center justify-center rounded-lg bg-foreground px-3.5 text-xs font-medium text-background shadow-2xs transition-opacity hover:opacity-90" data-invite-btn="accept">Accept</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n3" data-notif-category="files" >
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Zoey Olson" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Zoey</span>
+              shared files in              <span class="ms-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-medium text-heading shadow-2xs align-middle">
+                <i class="ti ti-sparkles text-sm text-pink-500"></i>
+                <span>Marketing site</span>
+              </span>            </p>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Friday 1:40 PM</span>
+            <span class="shrink-0">4 hours ago</span>
+          </div>
+
+
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 transition-colors hover:bg-muted/40">
+              <span class="relative flex h-9 w-8 shrink-0 items-center justify-center">
+                <svg class="h-9 w-8 text-border" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+                  <path d="M4 4a3 3 0 0 1 3-3h13l9 9v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4Z" class="fill-card stroke-current" stroke-width="1.5"/>
+                  <path d="M20 1v7a2 2 0 0 0 2 2h7" class="stroke-current" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="absolute bottom-1.5 -start-1 rounded px-1 py-0.5 text-[9px] font-bold uppercase tracking-tight leading-none text-white bg-violet-600">FIG</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <span class="block truncate text-xs font-medium text-heading">Marketing site v4.0.fig</span>
+                <span class="block text-[11px] text-muted-foreground">14 MB</span>
+              </div>
+              <button type="button" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost shrink-0 text-muted-foreground hover:text-heading" title="Download Marketing site v4.0.fig" aria-label="Download Marketing site v4.0.fig" data-demo-action="Downloading Marketing site v4.0.fig">
+                <i class="ti ti-download text-base"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 transition-colors hover:bg-muted/40">
+              <span class="relative flex h-9 w-8 shrink-0 items-center justify-center">
+                <svg class="h-9 w-8 text-border" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+                  <path d="M4 4a3 3 0 0 1 3-3h13l9 9v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4Z" class="fill-card stroke-current" stroke-width="1.5"/>
+                  <path d="M20 1v7a2 2 0 0 0 2 2h7" class="stroke-current" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="absolute bottom-1.5 -start-1 rounded px-1 py-0.5 text-[9px] font-bold uppercase tracking-tight leading-none text-white bg-blue-600">MP4</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <span class="block truncate text-xs font-medium text-heading">Prototype recording 01.mp4</span>
+                <span class="block text-[11px] text-muted-foreground">14 MB</span>
+              </div>
+              <button type="button" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost shrink-0 text-muted-foreground hover:text-heading" title="Download Prototype recording 01.mp4" aria-label="Download Prototype recording 01.mp4" data-demo-action="Downloading Prototype recording 01.mp4">
+                <i class="ti ti-download text-base"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n4" data-notif-category="all" >
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Domenic Cummerata" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Domenic</span>
+              liked your update            </p>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Friday 12:16 PM</span>
+            <span class="shrink-0">4 hours ago</span>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n5" data-notif-category="jobs" data-unread>
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Myrl Wiza" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Myrl</span>
+              applied for              <span class="ms-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-medium text-heading shadow-2xs align-middle">
+                <i class="ti ti-briefcase text-sm text-amber-500"></i>
+                <span>Senior Designer</span>
+              </span>            </p>
+            <button type="button" class="mt-1.5 -m-1 shrink-0 p-1 group" title="Mark as read" aria-label="Mark as read" data-mark-read>
+              <span class="block size-2 rounded-full bg-emerald-500 transition-transform group-hover:scale-125"></span>
+            </button>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Thursday 5:45 PM</span>
+            <span class="shrink-0">1 day ago</span>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n6" data-notif-category="invites" >
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Todd Purdy" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Todd</span>
+              invited you to              <span class="ms-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-medium text-heading shadow-2xs align-middle">
+                <i class="ti ti-sparkles text-sm text-violet-500"></i>
+                <span>Design System</span>
+              </span>            </p>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Thursday 2:10 PM</span>
+            <span class="shrink-0">1 day ago</span>
+          </div>
+
+          <div class="mt-3 flex items-center gap-2" data-invite-actions>
+            <button type="button" class="inline-flex h-8 items-center justify-center rounded-lg border border-border bg-card px-3.5 text-xs font-medium text-heading shadow-2xs transition-colors hover:bg-muted" data-invite-btn="decline">Decline</button>
+            <button type="button" class="inline-flex h-8 items-center justify-center rounded-lg bg-foreground px-3.5 text-xs font-medium text-background shadow-2xs transition-opacity hover:opacity-90" data-invite-btn="accept">Accept</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n7" data-notif-category="files" >
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Jillian Kub" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Jillian</span>
+              shared a file in              <span class="ms-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-medium text-heading shadow-2xs align-middle">
+                <i class="ti ti-book-2 text-sm text-sky-500"></i>
+                <span>Q4 Roadmap</span>
+              </span>            </p>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Wednesday 4:30 PM</span>
+            <span class="shrink-0">2 days ago</span>
+          </div>
+
+
+          <div class="mt-3 space-y-2">
+            <div class="flex items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-2.5 transition-colors hover:bg-muted/40">
+              <span class="relative flex h-9 w-8 shrink-0 items-center justify-center">
+                <svg class="h-9 w-8 text-border" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+                  <path d="M4 4a3 3 0 0 1 3-3h13l9 9v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V4Z" class="fill-card stroke-current" stroke-width="1.5"/>
+                  <path d="M20 1v7a2 2 0 0 0 2 2h7" class="stroke-current" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="absolute bottom-1.5 -start-1 rounded px-1 py-0.5 text-[9px] font-bold uppercase tracking-tight leading-none text-white bg-rose-600">PDF</span>
+              </span>
+              <div class="min-w-0 flex-1">
+                <span class="block truncate text-xs font-medium text-heading">Q4-product-roadmap.pdf</span>
+                <span class="block text-[11px] text-muted-foreground">3.2 MB</span>
+              </div>
+              <button type="button" class="kt-btn kt-btn-xs kt-btn-icon kt-btn-ghost shrink-0 text-muted-foreground hover:text-heading" title="Download Q4-product-roadmap.pdf" aria-label="Download Q4-product-roadmap.pdf" data-demo-action="Downloading Q4-product-roadmap.pdf">
+                <i class="ti ti-download text-base"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-dotted border-border py-4 transition-colors"
+      data-notification="n8" data-notif-category="jobs" >
+      <div class="flex items-start gap-3.5">
+        <img src="assets/media/app/placeholder-user-512.jpeg" alt="Kevon Nienow" class="size-10 shrink-0 rounded-xl border border-border/60 bg-muted object-cover">
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm leading-snug text-foreground">
+              <span class="font-semibold text-heading">Kevon</span>
+              moved candidate to interview in              <span class="ms-1 inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-0.5 text-xs font-medium text-heading shadow-2xs align-middle">
+                <i class="ti ti-briefcase text-sm text-emerald-500"></i>
+                <span>Frontend Engineer</span>
+              </span>            </p>
+          </div>
+
+          <div class="mt-1 flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span>Tuesday 11:20 AM</span>
+            <span class="shrink-0">3 days ago</span>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="hidden flex-col items-center justify-center border-t border-dotted border-border px-4 py-14 text-center" data-notif-empty>
+      <div class="mb-3 flex size-11 items-center justify-center rounded-xl bg-muted text-muted-foreground"><i class="ti ti-bell text-xl"></i></div>
+      <span class="text-sm font-medium text-heading">No notifications here.</span>
+    </div>
   </div>
 </div>
 
@@ -2799,48 +3005,60 @@
   <div class="grow overflow-y-auto kt-scrollable p-5" data-kt-scrollable="true">
     <ol class="relative border-s border-border ms-3 flex flex-col gap-5" data-activity-list>
       <li class="ms-5" data-activity-item="deploy">
-        <span class="absolute -start-3.5 icon-box-primary size-7 rounded-full text-sm ring-4 ring-card">
-          <i class="ti ti-rocket"></i>
+        <span class="absolute -start-3.5 flex size-7 items-center justify-center rounded-full bg-card ring-4 ring-card">
+          <span class="icon-box-primary size-7 rounded-full text-sm">
+            <i class="ti ti-rocket"></i>
+          </span>
         </span>
         <div class="text-sm font-semibold text-heading leading-snug">Deployed production build v2.4.1</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">2 mins ago · CI Pipeline</div>
         <p class="text-xs text-muted-foreground mt-1">Zero-downtime rollout to APAC &amp; EU edge nodes.</p>
       </li>
       <li class="ms-5" data-activity-item="security">
-        <span class="absolute -start-3.5 icon-box-success size-7 rounded-full text-sm ring-4 ring-card">
-          <i class="ti ti-shield-check"></i>
+        <span class="absolute -start-3.5 flex size-7 items-center justify-center rounded-full bg-card ring-4 ring-card">
+          <span class="icon-box-success size-7 rounded-full text-sm">
+            <i class="ti ti-shield-check"></i>
+          </span>
         </span>
         <div class="text-sm font-semibold text-heading leading-snug">API key rotated for R2 bucket</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">18 mins ago · Anthony Groß</div>
         <p class="text-xs text-muted-foreground mt-1">Scoped read/write token regenerated for kova-prod-assets.</p>
       </li>
       <li class="ms-5" data-activity-item="billing">
-        <span class="absolute -start-3.5 icon-box-info size-7 rounded-full text-sm ring-4 ring-card">
-          <i class="ti ti-receipt"></i>
+        <span class="absolute -start-3.5 flex size-7 items-center justify-center rounded-full bg-card ring-4 ring-card">
+          <span class="icon-box-info size-7 rounded-full text-sm">
+            <i class="ti ti-receipt"></i>
+          </span>
         </span>
         <div class="text-sm font-semibold text-heading leading-snug">Invoice #INV-2026-1101 paid</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">1 hour ago · Stripe Webhook</div>
         <p class="text-xs text-muted-foreground mt-1">$1,480.00 settled via Visa ending in 4242.</p>
       </li>
       <li class="ms-5" data-activity-item="security">
-        <span class="absolute -start-3.5 icon-box-warning size-7 rounded-full text-sm ring-4 ring-card">
-          <i class="ti ti-lock"></i>
+        <span class="absolute -start-3.5 flex size-7 items-center justify-center rounded-full bg-card ring-4 ring-card">
+          <span class="icon-box-warning size-7 rounded-full text-sm">
+            <i class="ti ti-lock"></i>
+          </span>
         </span>
         <div class="text-sm font-semibold text-heading leading-snug">2FA enforced for Workspace Editors</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">3 hours ago · Ali Nolan</div>
         <p class="text-xs text-muted-foreground mt-1">12 editor accounts notified to verify authenticator app.</p>
       </li>
       <li class="ms-5" data-activity-item="deploy">
-        <span class="absolute -start-3.5 icon-box-neutral size-7 rounded-full text-sm ring-4 ring-card">
-          <i class="ti ti-database"></i>
+        <span class="absolute -start-3.5 flex size-7 items-center justify-center rounded-full bg-card ring-4 ring-card">
+          <span class="icon-box-neutral size-7 rounded-full text-sm">
+            <i class="ti ti-database"></i>
+          </span>
         </span>
         <div class="text-sm font-semibold text-heading leading-snug">Automated backup snapshot saved</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">5 hours ago · Cron Worker</div>
         <p class="text-xs text-muted-foreground mt-1">db-snapshot-2026-11.sql.gz (412.6 MB) archived to R2.</p>
       </li>
       <li class="ms-5" data-activity-item="billing">
-        <span class="absolute -start-3.5 icon-box-success size-7 rounded-full text-sm ring-4 ring-card">
-          <i class="ti ti-credit-card"></i>
+        <span class="absolute -start-3.5 flex size-7 items-center justify-center rounded-full bg-card ring-4 ring-card">
+          <span class="icon-box-success size-7 rounded-full text-sm">
+            <i class="ti ti-credit-card"></i>
+          </span>
         </span>
         <div class="text-sm font-semibold text-heading leading-snug">Pro Workspace plan renewed</div>
         <div class="text-[11px] text-muted-foreground mt-0.5">Yesterday · Billing System</div>
@@ -3137,18 +3355,18 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-<script src="js/theme-data.js?v=mxmvyuwo"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxmvyuwo"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mxmvyuwo"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mxmvyuwo"></script>
-  <script src="assets/js/layouts/header.js?v=mxmvyuwo"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mxmvyuwo"></script>
-  <script src="js/demo.js?v=mxmvyuwo"></script>
-  <script src="js/i18n.js?v=mxmvyuwo"></script>
-  <script src="js/theme-settings.js?v=mxmvyuwo"></script>
-  <script src="js/search.js?v=mxmvyuwo"></script>
-  <script src="js/notifications.js?v=mxmvyuwo"></script>
-  <script src="js/chat-dock.js?v=mxmvyuwo"></script>
-  <script src="js/ai-assistant.js?v=mxmvyuwo"></script>
+<script src="js/theme-data.js?v=mxo38ed8"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxo38ed8"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mxo38ed8"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mxo38ed8"></script>
+  <script src="assets/js/layouts/header.js?v=mxo38ed8"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mxo38ed8"></script>
+  <script src="js/demo.js?v=mxo38ed8"></script>
+  <script src="js/i18n.js?v=mxo38ed8"></script>
+  <script src="js/theme-settings.js?v=mxo38ed8"></script>
+  <script src="js/search.js?v=mxo38ed8"></script>
+  <script src="js/notifications.js?v=mxo38ed8"></script>
+  <script src="js/chat-dock.js?v=mxo38ed8"></script>
+  <script src="js/ai-assistant.js?v=mxo38ed8"></script>
 </body>
 </html>
