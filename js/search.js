@@ -300,10 +300,6 @@
     if (!absolute) hits[cursor].scrollIntoView({ block: 'nearest' });
   }
 
-  input.setAttribute('role', 'combobox');
-  input.setAttribute('aria-controls', 'search_results');
-  input.setAttribute('aria-expanded', 'true');
-
   input.addEventListener('input', function () {
     clearTimeout(timer);
     active = 'all';

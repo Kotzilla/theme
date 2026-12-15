@@ -27,19 +27,19 @@
 <meta name="twitter:image" content="https://kova.kotzilla.me/lite/assets/media/app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"DataTable — Free Admin Template | Kova Lite","description":"DataTable page in Kova Lite — free MIT Tailwind CSS 4 admin template in plain static HTML (no build step, light & dark mode).","url":"https://kova.kotzilla.me/lite/datatables.html"}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxo5vsgj">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxogz0f4">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/media/app/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxo5vsgj">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxo5vsgj">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxo5vsgj">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxogz0f4">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxogz0f4">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxogz0f4">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxo5vsgj">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxo5vsgj">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mxo5vsgj">
-  <script src="js/site-config.js?v=mxo5vsgj"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxogz0f4">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxogz0f4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mxogz0f4">
+  <script src="js/site-config.js?v=mxogz0f4"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -2249,6 +2249,11 @@
         <h3 class="kt-card-title"><i class="ti ti-list-check"></i>Striped Table</h3>
         <p class="subtitle">Zebra rows using <code class="text-primary">odd:bg-muted/35</code>.</p>
       </div>
+      <button type="button" data-code-toggle="#code-striped-table" aria-expanded="false" aria-controls="code-striped-table"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span data-i18n="ui.code">Code</span>
+</button>
+
 
       <!-- Active Filter Chips -->
       <div class="hidden w-full flex-wrap items-center gap-1.5 pt-1 text-xs" data-dt-chips></div>
@@ -2291,6 +2296,57 @@
         </tbody>
       </table>
     </div>
+
+<div id="code-striped-table" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">striped-table.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span data-i18n="ui.copy">Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"kt-card-content p-0 overflow-x-auto"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">table</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"kt-table w-full text-sm"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">thead</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-xs uppercase"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-left"</span><span class="tok-punct">&gt;</span>Plan<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span>Seats<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span>MRR<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span>Status<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;/</span><span class="tok-tag">thead</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">tbody</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"odd:bg-muted/35"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"font-medium text-foreground"</span><span class="tok-punct">&gt;</span>Starter<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono"</span><span class="tok-punct">&gt;</span>142<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono font-semibold text-foreground"</span><span class="tok-punct">&gt;</span>$2,840<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"badge-success"</span><span class="tok-punct">&gt;</span>Active<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"odd:bg-muted/35"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"font-medium text-foreground"</span><span class="tok-punct">&gt;</span>Pro Workspace<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono"</span><span class="tok-punct">&gt;</span>418<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono font-semibold text-foreground"</span><span class="tok-punct">&gt;</span>$20,482<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"badge-success"</span><span class="tok-punct">&gt;</span>Active<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"odd:bg-muted/35"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"font-medium text-foreground"</span><span class="tok-punct">&gt;</span>Enterprise<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono"</span><span class="tok-punct">&gt;</span>64<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono font-semibold text-foreground"</span><span class="tok-punct">&gt;</span>$38,400<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"badge-primary"</span><span class="tok-punct">&gt;</span>Active<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"odd:bg-muted/35"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"font-medium text-foreground"</span><span class="tok-punct">&gt;</span>Legacy Team<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono"</span><span class="tok-punct">&gt;</span>12<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right font-mono font-semibold text-foreground"</span><span class="tok-punct">&gt;</span>$960<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"text-right"</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;</span><span class="tok-tag">span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"badge-warning"</span><span class="tok-punct">&gt;</span>Sunset<span class="tok-punct">&lt;/</span><span class="tok-tag">span</span><span class="tok-punct">&gt;</span><span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;/</span><span class="tok-tag">tbody</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;/</span><span class="tok-tag">table</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">div</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
   </div>
 
   <!-- Static Table Variants: Bordered Compact -->
@@ -2300,6 +2356,11 @@
         <h3 class="kt-card-title"><i class="ti ti-border-all"></i>Bordered Compact Table</h3>
         <p class="subtitle">Dense financial or audit breakdown with cell dividers.</p>
       </div>
+      <button type="button" data-code-toggle="#code-bordered-compact-table" aria-expanded="false" aria-controls="code-bordered-compact-table"
+  class="kt-btn kt-btn-xs kt-btn-ghost text-xs text-muted-foreground hover:text-primary shrink-0">
+  <i class="ti ti-code text-sm"></i><span data-i18n="ui.code">Code</span>
+</button>
+
 
       <!-- Active Filter Chips -->
       <div class="hidden w-full flex-wrap items-center gap-1.5 pt-1 text-xs" data-dt-chips></div>
@@ -2342,6 +2403,57 @@
         </tbody>
       </table>
     </div>
+
+<div id="code-bordered-compact-table" class="hidden px-5 pb-5">
+  <div class="code-block">
+    <div class="code-block-head">
+      <span class="code-block-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="code-block-lang">HTML</span>
+      <span class="code-block-name">bordered-compact-table.html</span>
+      <button type="button" data-code-copy class="code-block-copy" aria-label="Copy code">
+        <i class="ti ti-copy text-xs"></i><span data-i18n="ui.copy">Copy</span>
+      </button>
+    </div>
+    <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"kt-card-content pt-0 overflow-x-auto"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">table</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"kt-table w-full text-xs border border-border rounded-lg overflow-hidden"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">thead</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bg-muted/50 uppercase"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-left"</span><span class="tok-punct">&gt;</span>Metric<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right"</span><span class="tok-punct">&gt;</span>Q3 2026<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right"</span><span class="tok-punct">&gt;</span>Q4 2026<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">th</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-border text-right"</span><span class="tok-punct">&gt;</span>Delta<span class="tok-punct">&lt;/</span><span class="tok-tag">th</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;/</span><span class="tok-tag">thead</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;</span><span class="tok-tag">tbody</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border font-medium text-foreground py-2"</span><span class="tok-punct">&gt;</span>Gross Revenue<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono py-2"</span><span class="tok-punct">&gt;</span>$142,800<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono font-semibold text-foreground py-2"</span><span class="tok-punct">&gt;</span>$168,450<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-border text-right font-mono font-medium py-2 text-success"</span><span class="tok-punct">&gt;</span>+18.0%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border font-medium text-foreground py-2"</span><span class="tok-punct">&gt;</span>Net Margin<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono py-2"</span><span class="tok-punct">&gt;</span>64.2%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono font-semibold text-foreground py-2"</span><span class="tok-punct">&gt;</span>68.5%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-border text-right font-mono font-medium py-2 text-success"</span><span class="tok-punct">&gt;</span>+4.3%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border font-medium text-foreground py-2"</span><span class="tok-punct">&gt;</span>Churn Rate<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono py-2"</span><span class="tok-punct">&gt;</span>2.4%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono font-semibold text-foreground py-2"</span><span class="tok-punct">&gt;</span>1.8%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-border text-right font-mono font-medium py-2 text-success"</span><span class="tok-punct">&gt;</span>-0.6%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border font-medium text-foreground py-2"</span><span class="tok-punct">&gt;</span>Support Tickets<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono py-2"</span><span class="tok-punct">&gt;</span>312<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-r border-border text-right font-mono font-semibold text-foreground py-2"</span><span class="tok-punct">&gt;</span>348<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+        <span class="tok-punct">&lt;</span><span class="tok-tag">td</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"border-b border-border text-right font-mono font-medium py-2 text-destructive"</span><span class="tok-punct">&gt;</span>+11.5%<span class="tok-punct">&lt;/</span><span class="tok-tag">td</span><span class="tok-punct">&gt;</span>
+      <span class="tok-punct">&lt;/</span><span class="tok-tag">tr</span><span class="tok-punct">&gt;</span>
+    <span class="tok-punct">&lt;/</span><span class="tok-tag">tbody</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;/</span><span class="tok-tag">table</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">div</span><span class="tok-punct">&gt;</span></code></pre>
+  </div>
+</div>
   </div>
 
 </div>
@@ -2416,7 +2528,8 @@
     <div class="kt-modal-header flex items-center gap-2 px-5 py-4">
       <i class="ti ti-search shrink-0 text-xl text-muted-foreground"></i>
       <input class="kt-input kt-input-ghost grow" type="text" id="search_keyword" autocomplete="off" data-kt-modal-input-focus
-        data-i18n-placeholder="nav.searchModal" placeholder="Search pages, records, or run an action…" aria-label="Search the whole template">
+        data-i18n-placeholder="nav.searchModal" placeholder="Search pages, records, or run an action…" aria-label="Search the whole template"
+        role="combobox" aria-controls="search_results" aria-expanded="true">
       <button type="button" class="hidden shrink-0 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-heading cursor-pointer" data-search-clear aria-label="Clear search">
         Clear
       </button>
@@ -2440,7 +2553,7 @@
       <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" title="Mark all as read" aria-label="Mark all as read" data-mark-all-read>
         <i class="ti ti-checks text-lg"></i>
       </button>
-      <a href="https://kova.kotzilla.me/pro/settings.html" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" title="Notification settings" aria-label="Notification settings">
+      <a href="https://kova.kotzilla.me/pro/notifications-settings.html" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" title="Notification settings" aria-label="Notification settings">
         <i class="ti ti-settings text-lg"></i>
       </a>
       <button type="button" class="kt-btn kt-btn-sm kt-btn-icon kt-btn-ghost text-muted-foreground hover:text-heading" data-kt-drawer-dismiss="true" aria-label="Close">
@@ -3112,19 +3225,19 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-<script src="js/theme-data.js?v=mxo5vsgj"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxo5vsgj"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mxo5vsgj"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mxo5vsgj"></script>
-  <script src="assets/js/layouts/header.js?v=mxo5vsgj"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mxo5vsgj"></script>
-  <script src="js/demo.js?v=mxo5vsgj"></script>
-  <script src="js/i18n.js?v=mxo5vsgj"></script>
-  <script src="js/theme-settings.js?v=mxo5vsgj"></script>
-  <script src="js/search.js?v=mxo5vsgj"></script>
-  <script src="js/notifications.js?v=mxo5vsgj"></script>
-  <script src="js/chat-dock.js?v=mxo5vsgj"></script>
-  <script src="js/ai-assistant.js?v=mxo5vsgj"></script>
-<script src="assets/js/datatables/table.js?v=mxo5vsgj"></script>
+<script src="js/theme-data.js?v=mxogz0f4"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxogz0f4"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mxogz0f4"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mxogz0f4"></script>
+  <script src="assets/js/layouts/header.js?v=mxogz0f4"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mxogz0f4"></script>
+  <script src="js/demo.js?v=mxogz0f4"></script>
+  <script src="js/i18n.js?v=mxogz0f4"></script>
+  <script src="js/theme-settings.js?v=mxogz0f4"></script>
+  <script src="js/search.js?v=mxogz0f4"></script>
+  <script src="js/notifications.js?v=mxogz0f4"></script>
+  <script src="js/chat-dock.js?v=mxogz0f4"></script>
+  <script src="js/ai-assistant.js?v=mxogz0f4"></script>
+<script src="assets/js/datatables/table.js?v=mxogz0f4"></script>
 </body>
 </html>
