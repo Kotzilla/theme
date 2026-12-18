@@ -27,19 +27,19 @@
 <meta name="twitter:image" content="https://kova.kotzilla.me/lite/assets/media/app/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Analytics — Free Admin Template | Kova Lite","description":"Analytics page in Kova Lite — free MIT Tailwind CSS 4 admin template in plain static HTML (no build step, light & dark mode).","url":"https://kova.kotzilla.me/lite/analytics.html"}</script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxogz0f4">
+  <link rel="icon" type="image/svg+xml" href="assets/media/app/favicon.svg?v=mxsc6lkz">
   <link rel="icon" type="image/png" sizes="96x96" href="assets/media/app/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/media/app/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/media/app/apple-touch-icon.png">
   
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxogz0f4">
-  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxogz0f4">
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxogz0f4">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans.css?v=mxsc6lkz">
+  <link rel="stylesheet" href="assets/vendors/plus-jakarta-sans/plus-jakarta-sans-italic.css?v=mxsc6lkz">
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons.min.css?v=mxsc6lkz">
   
-  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxogz0f4">
-  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxogz0f4">
-  <link rel="stylesheet" href="assets/css/styles.css?v=mxogz0f4">
-  <script src="js/site-config.js?v=mxogz0f4"></script>
+  <link rel="stylesheet" href="assets/vendors/tabler-icons/tabler-icons-filled.min.css?v=mxsc6lkz">
+  <link rel="stylesheet" href="assets/vendors/apexcharts/apexcharts.css?v=mxsc6lkz">
+  <link rel="stylesheet" href="assets/css/styles.css?v=mxsc6lkz">
+  <script src="js/site-config.js?v=mxsc6lkz"></script>
   <script>
     // Cookie-first persistence (1 year, SameSite=Lax) with localStorage fallback for offline file:// viewing.
     window.ThemeStorage = {
@@ -2133,7 +2133,7 @@
     </div>
   </div>
 
-  <!-- Spend by category: smooth area line (ApexCharts, theme/static/demo.js) -->
+  <!-- Spend by category: smooth area line (Chart.js, theme/static/demo.js) -->
   <div class="kt-card col-span-12 xl:col-span-6">
     <div class="kt-card-content p-6">
       <div class="flex items-start justify-between gap-3">
@@ -2149,7 +2149,7 @@
 <option value="All categories" selected>All categories</option><option value="Software" >Software</option><option value="Services" >Services</option><option value="Hardware" >Hardware</option><option value="Travel" >Travel</option>          </select>
         </div>
       </div>
-      <div id="chart-category" class="mt-4 min-h-[290px]"></div>
+      <div class="relative mt-4 h-[290px]"><canvas id="chart-category" aria-label="Spend by category over time" role="img"></canvas></div>
     </div>
   </div>
 
@@ -2301,7 +2301,7 @@
     </div>
   </div>
 
-  <!-- Performance: Hexagon Radar Chart (ApexCharts) -->
+  <!-- Performance: Hexagon Radar Chart (Chart.js) -->
   <div class="kt-card col-span-12 md:col-span-6 xl:col-span-4 flex flex-col">
     <div class="kt-card-header">
       <div>
@@ -2321,11 +2321,11 @@
 
     </div>
     <div class="kt-card-content p-6 pt-2 grow flex items-center justify-center">
-      <div id="chart-performance-radar" class="w-full min-h-[320px]"></div>
+      <div class="relative w-full h-[320px]"><canvas id="chart-performance-radar" aria-label="Sales and visits by month" role="img"></canvas></div>
     </div>
   </div>
 
-  <!-- Sales Performance: Monochrome Primary Donut Ring (ApexCharts) -->
+  <!-- Sales Performance: Monochrome Primary Donut Ring (Chart.js) -->
   <div class="kt-card col-span-12 md:col-span-6 xl:col-span-4">
     <div class="kt-card-content p-6">
       <div class="flex items-start justify-between gap-2">
@@ -2338,7 +2338,13 @@
 </div>
         <span class="badge-primary shrink-0" data-i18n="an.channels4">4 Channels</span>
       </div>
-      <div id="chart-sales-donut" class="mt-2 min-h-[220px]"></div>
+      <div class="relative mt-2 h-[240px]">
+        <canvas id="chart-sales-donut" aria-label="Sales share by channel" role="img"></canvas>
+        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span class="text-xs text-muted-foreground">Total Sales</span>
+          <span class="text-xl font-bold text-heading tabular-nums" data-bind="salesDonut.value">$435,765.89</span>
+        </div>
+      </div>
       <ul class="mt-2 grid grid-cols-2 gap-2">
         <li class="flex items-center justify-between gap-1.5 rounded-lg border border-border px-2.5 py-1.5 text-xs">
           <span class="flex items-center gap-1.5 min-w-0">
@@ -2372,7 +2378,7 @@
     </div>
   </div>
 
-  <!-- Target Completion: Radial Gauge (ApexCharts) -->
+  <!-- Target Completion: Radial Gauge (Chart.js) -->
   <div class="kt-card col-span-12 xl:col-span-4">
     <div class="kt-card-content p-6 flex flex-col justify-between h-full">
       <div class="flex items-start justify-between gap-2">
@@ -2385,7 +2391,13 @@
 </div>
         <span class="badge-success shrink-0" data-i18n="an.onTrack">On Track</span>
       </div>
-      <div id="chart-target-gauge" class="my-2 min-h-[210px]"></div>
+      <div class="relative my-2 h-[210px]">
+        <canvas id="chart-target-gauge" aria-label="Target completion" role="img"></canvas>
+        <div class="pointer-events-none absolute inset-x-0 top-[48%] flex flex-col items-center text-center">
+          <span class="text-[30px] font-bold leading-none text-heading tabular-nums" data-bind="targetGauge.value">79%</span>
+          <span class="mt-1.5 text-xs text-muted-foreground">Goal Achieved</span>
+        </div>
+      </div>
       <div class="grid grid-cols-2 gap-3 rounded-xl bg-muted/40 p-3 text-center text-xs">
         <div>
           <span class="block text-muted-foreground" data-i18n="an.targetGoal">Target Goal</span>
@@ -3113,18 +3125,19 @@
 </div>
 
   <!-- Demo data is a plain script (not fetch) so every page works from file:// -->
-<script src="js/theme-data.js?v=mxogz0f4"></script>
-  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxogz0f4"></script>
-  <script src="assets/vendors/ktui/ktui.min.js?v=mxogz0f4"></script>
-  <script src="assets/js/layouts/sidebar.js?v=mxogz0f4"></script>
-  <script src="assets/js/layouts/header.js?v=mxogz0f4"></script>
-  <script src="assets/js/plugins/lightbox.js?v=mxogz0f4"></script>
-  <script src="js/demo.js?v=mxogz0f4"></script>
-  <script src="js/i18n.js?v=mxogz0f4"></script>
-  <script src="js/theme-settings.js?v=mxogz0f4"></script>
-  <script src="js/search.js?v=mxogz0f4"></script>
-  <script src="js/notifications.js?v=mxogz0f4"></script>
-  <script src="js/chat-dock.js?v=mxogz0f4"></script>
-  <script src="js/ai-assistant.js?v=mxogz0f4"></script>
-<script src="js/analytics.js?v=mxogz0f4"></script></body>
+<script src="js/theme-data.js?v=mxsc6lkz"></script>
+  <script src="assets/vendors/apexcharts/apexcharts.min.js?v=mxsc6lkz"></script>
+  <script src="assets/vendors/ktui/ktui.min.js?v=mxsc6lkz"></script>
+  <script src="assets/js/layouts/sidebar.js?v=mxsc6lkz"></script>
+  <script src="assets/js/layouts/header.js?v=mxsc6lkz"></script>
+  <script src="assets/js/plugins/lightbox.js?v=mxsc6lkz"></script>
+  <script src="js/demo.js?v=mxsc6lkz"></script>
+  <script src="js/i18n.js?v=mxsc6lkz"></script>
+  <script src="js/theme-settings.js?v=mxsc6lkz"></script>
+  <script src="js/search.js?v=mxsc6lkz"></script>
+  <script src="js/notifications.js?v=mxsc6lkz"></script>
+  <script src="js/chat-dock.js?v=mxsc6lkz"></script>
+  <script src="js/ai-assistant.js?v=mxsc6lkz"></script>
+<script src="assets/vendors/chart.js/chart.umd.min.js?v=mxsc6lkz"></script>
+<script src="js/analytics.js?v=mxsc6lkz"></script></body>
 </html>

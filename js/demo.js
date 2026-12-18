@@ -158,36 +158,89 @@
     return render('chart-sessions', options, cfg);
   }
 
+  // Shared Chart.js look: theme font, card-coloured tooltip.
+  function chartJsReady() {
+    if (!window.Chart) return false;
+    window.Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    return true;
+  }
+
+  function chartTooltip(extra) {
+    var heading = token('heading', '#2E263D');
+    return Object.assign({
+      backgroundColor: token('card', '#FFFFFF'),
+      titleColor: heading,
+      bodyColor: heading,
+      borderColor: token('border', '#E6E5E8'),
+      borderWidth: 1,
+      padding: 8,
+    }, extra || {});
+  }
+
   // Smooth area line with hollow markers on a light square grid (analytics page).
   function categoryChart(cfg) {
-    var options = baseChart('area', 290);
+    var target = byId('chart-category');
+    if (!target || !cfg || !chartJsReady()) return null;
     var primary = token('primary', '#8C57FF');
-    options.colors = [primary];
-    options.stroke = { width: 3, curve: 'smooth' };
-    options.fill = { type: 'gradient', gradient: { shadeIntensity: 0, opacityFrom: 0.22, opacityTo: 0, stops: [0, 95] } };
-    var points = cfg ? cfg.series[0].data.length : 0;
-    var dense = points > 16; // weekly/daily: no point markers, fewer x labels
-    var discrete = [];
-    for (var i = 1; !dense && i < points - 1; i += 2) {
-      discrete.push({ seriesIndex: 0, dataPointIndex: i, size: 5, fillColor: token('card', '#fff'), strokeColor: primary });
-    }
-    options.markers = {
-      size: 0,
-      discrete: discrete,
-      hover: { size: 6 },
-    };
-    options.grid = {
-      borderColor: token('border', '#E6E5E8'),
-      xaxis: { lines: { show: true } },
-      yaxis: { lines: { show: true } },
-      padding: { top: 0, left: 8, right: 8 },
-    };
-    options.stroke.width = dense ? 2 : 3;
-    options.xaxis.labels = { show: true, rotate: 0, hideOverlappingLabels: true, style: { fontSize: '12px' } };
-    if (dense) options.xaxis.tickAmount = 8;
-    options.yaxis = { show: true, tickAmount: 5, labels: { formatter: function (v) { return v >= 1000 ? Math.round(v / 1000) + 'K' : Math.round(v); } } };
-    options.tooltip.y = { formatter: function (v) { return '$' + Number(v).toLocaleString('en-US'); } };
-    return render('chart-category', options, cfg);
+    var card = token('card', '#FFFFFF');
+    var border = token('border', '#E6E5E8');
+    var muted = token('muted-foreground', '#6D6777');
+    var values = cfg.series[0].data;
+    var dense = values.length > 16; // weekly/daily: no point markers, fewer x labels
+    var compact = function (v) { return v >= 1000 ? Math.round(v / 1000) + 'K' : Math.round(v); };
+    return new window.Chart(target, {
+      type: 'line',
+      data: {
+        labels: cfg.categories || [],
+        datasets: [{
+          label: cfg.series[0].name,
+          data: values,
+          borderColor: primary,
+          borderWidth: dense ? 2 : 3,
+          tension: 0.4,
+          fill: 'start',
+          backgroundColor: function (ctx) {
+            var area = ctx.chart.chartArea;
+            if (!area) return colorAlpha(primary, 0.12);
+            var g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+            g.addColorStop(0, colorAlpha(primary, 0.22));
+            g.addColorStop(0.95, colorAlpha(primary, 0));
+            return g;
+          },
+          // Hollow markers on every other inner point, as before.
+          pointRadius: values.map(function (_, i) { return !dense && i % 2 === 1 && i < values.length - 1 ? 5 : 0; }),
+          pointHoverRadius: 6,
+          pointBackgroundColor: card,
+          pointBorderColor: primary,
+          pointBorderWidth: 2,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: 'index', intersect: false },
+        layout: { padding: { left: 0, right: 8 } },
+        scales: {
+          x: {
+            grid: { color: border },
+            border: { display: false },
+            ticks: { color: muted, font: { size: 12 }, maxRotation: 0, autoSkip: true, maxTicksLimit: dense ? 8 : 12 },
+          },
+          y: {
+            grid: { color: border },
+            border: { display: false },
+            ticks: { color: muted, font: { size: 12 }, maxTicksLimit: 6, callback: compact },
+          },
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: chartTooltip({
+            callbacks: { label: function (c) { return ' ' + c.dataset.label + ': $' + Number(c.parsed.y).toLocaleString('en-US'); } },
+          }),
+        },
+      },
+    });
   }
 
   // Segmented buttons ([data-segmented] > [data-segment]): one active at a time. Demo only, data stays.
@@ -227,161 +280,123 @@
   // Hexagon radar chart (pages/analytics.njk): borderless layered polygons with bottom legend
   function performanceRadarChart(cfg) {
     var target = byId('chart-performance-radar');
-    if (!target || !cfg || !window.ApexCharts) return null;
+    if (!target || !cfg || !chartJsReady()) return null;
     var primary = token('primary', '#8C57FF');
-    var primaryLight = shadeHex(primary, 0.45);
+    var colors = [primary, shadeHex(primary, 0.45)];
+    var opacity = [0.95, 0.72];
     var border = token('border', '#E6E5E8');
     var muted = token('muted-foreground', '#6D6777');
-    var chart = new window.ApexCharts(target, {
-      chart: {
-        type: 'radar',
-        height: 320,
-        fontFamily: 'inherit',
-        background: 'transparent',
-        toolbar: { show: false },
-        animations: { enabled: false },
+    return new window.Chart(target, {
+      type: 'radar',
+      data: {
+        labels: cfg.categories,
+        datasets: cfg.series.map(function (s, i) {
+          return {
+            label: s.name,
+            data: s.data,
+            backgroundColor: colorAlpha(colors[i % 2], opacity[i % 2]),
+            borderWidth: 0,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointBackgroundColor: colors[i % 2],
+          };
+        }),
       },
-      series: cfg.series,
-      colors: [primary, primaryLight],
-      stroke: { show: false, width: 0 },
-      fill: { opacity: [0.95, 0.72] },
-      markers: { size: 0, hover: { size: 5 } },
-      legend: {
-        show: true,
-        position: 'bottom',
-        horizontalAlign: 'center',
-        fontSize: '13px',
-        fontWeight: 500,
-        labels: { colors: muted },
-        markers: { size: 5, shape: 'circle', offsetX: -3 },
-        itemMargin: { horizontal: 14, vertical: 6 },
-      },
-      grid: { show: false, padding: { top: -16, bottom: -4 } },
-      yaxis: { show: false, min: 0, max: 100, tickAmount: 4 },
-      xaxis: {
-        categories: cfg.categories,
-        labels: {
-          show: true,
-          style: { colors: [muted, muted, muted, muted, muted, muted], fontSize: '13px', fontWeight: 500 },
-        },
-      },
-      plotOptions: {
-        radar: {
-          size: 112,
-          polygons: {
-            strokeColors: border,
-            connectorColors: border,
-            fill: { colors: ['transparent'] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            ticks: { display: false, stepSize: 25 },
+            grid: { color: border },
+            angleLines: { color: border },
+            pointLabels: { color: muted, font: { size: 13, weight: 500 } },
           },
         },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { color: muted, font: { size: 13, weight: 500 }, usePointStyle: true, pointStyle: 'circle', boxWidth: 8, boxHeight: 8, padding: 18 },
+          },
+          tooltip: chartTooltip(),
+        },
       },
-      tooltip: { theme: isDark() ? 'dark' : 'light' },
     });
-    chart.render();
-    return chart;
   }
 
-  // Sales performance donut ring (pages/analytics.njk): monochrome shades of --primary
+  // Sales performance donut ring (pages/analytics.njk): monochrome shades of --primary.
+  // The centre total is HTML in the page (data-bind="salesDonut.value").
   function salesDonutChart(cfg) {
     var target = byId('chart-sales-donut');
-    if (!target || !cfg || !window.ApexCharts) return null;
+    if (!target || !cfg || !chartJsReady()) return null;
     var primary = token('primary', '#8C57FF');
-    var shades = [
-      shadeHex(primary, -0.26), // dark primary
-      primary,                  // base primary
-      shadeHex(primary, 0.32),  // light primary
-      shadeHex(primary, 0.62),  // pale primary
-    ];
-    var chart = new window.ApexCharts(target, {
-      chart: {
-        type: 'donut',
-        height: 260,
-        fontFamily: 'inherit',
-        background: 'transparent',
-        animations: { enabled: false },
+    return new window.Chart(target, {
+      type: 'doughnut',
+      data: {
+        labels: cfg.labels,
+        datasets: [{
+          data: cfg.series,
+          backgroundColor: [shadeHex(primary, -0.26), primary, shadeHex(primary, 0.32), shadeHex(primary, 0.62)],
+          borderColor: token('card', '#FFFFFF'),
+          borderWidth: 3,
+          hoverOffset: 4,
+        }],
       },
-      series: cfg.series,
-      labels: cfg.labels,
-      colors: shades,
-      stroke: { width: 3, colors: [token('card', '#FFFFFF')] },
-      dataLabels: { enabled: false },
-      legend: { show: false },
-      plotOptions: {
-        pie: {
-          donut: {
-            size: '72%',
-            labels: {
-              show: true,
-              name: { show: true, fontSize: '12px', color: token('muted-foreground', '#6D6777') },
-              value: {
-                show: true,
-                fontSize: '20px',
-                fontWeight: 700,
-                color: token('heading', '#2E263D'),
-                formatter: function (v) { return v + '%'; },
-              },
-              total: {
-                show: true,
-                label: 'Total Sales',
-                fontSize: '12px',
-                color: token('muted-foreground', '#6D6777'),
-                formatter: function () { return cfg.value; },
-              },
-            },
-          },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        cutout: '72%',
+        layout: { padding: 6 },
+        plugins: {
+          legend: { display: false },
+          tooltip: chartTooltip({ callbacks: { label: function (c) { return ' ' + c.label + ': ' + c.parsed + '% share'; } } }),
         },
       },
-      tooltip: {
-        theme: isDark() ? 'dark' : 'light',
-        y: { formatter: function (v) { return v + '% share'; } },
-      },
     });
-    chart.render();
-    return chart;
   }
 
-  // Target completion semi-circle radial gauge (pages/analytics.njk)
+  // Target completion semi-circle gauge (pages/analytics.njk). Value + label are HTML in the page.
   function targetGaugeChart(cfg) {
     var target = byId('chart-target-gauge');
-    if (!target || !cfg || !window.ApexCharts) return null;
+    if (!target || !cfg || !chartJsReady()) return null;
     var primary = token('primary', '#8C57FF');
-    var chart = new window.ApexCharts(target, {
-      chart: {
-        type: 'radialBar',
-        height: 250,
-        fontFamily: 'inherit',
-        background: 'transparent',
-        animations: { enabled: false },
-        sparkline: { enabled: true },
-      },
-      series: [cfg.percent],
-      labels: ['Goal Achieved'],
-      colors: [primary],
-      fill: {
-        type: 'gradient',
-        gradient: {
-          shade: 'light',
-          type: 'horizontal',
-          gradientToColors: [shadeHex(primary, 0.35)],
-          stops: [0, 100],
-        },
-      },
-      stroke: { lineCap: 'round' },
-      plotOptions: {
-        radialBar: {
-          startAngle: -100,
-          endAngle: 100,
-          hollow: { size: '66%' },
-          track: { background: token('muted', '#F1F0F2'), strokeWidth: '100%' },
-          dataLabels: {
-            name: { offsetY: 22, fontSize: '12px', color: token('muted-foreground', '#6D6777') },
-            value: { offsetY: -14, fontSize: '30px', fontWeight: 700, color: token('heading', '#2E263D') },
+    var pct = Math.max(0, Math.min(100, cfg.percent));
+    var track = token('muted', '#F1F0F2');
+    return new window.Chart(target, {
+      type: 'doughnut',
+      data: {
+        labels: ['Goal Achieved', 'Remaining'],
+        datasets: [{
+          data: [pct, 100 - pct],
+          backgroundColor: function (ctx) {
+            if (ctx.dataIndex === 1) return track;
+            var area = ctx.chart.chartArea;
+            if (!area) return primary;
+            var g = ctx.chart.ctx.createLinearGradient(area.left, 0, area.right, 0);
+            g.addColorStop(0, primary);
+            g.addColorStop(1, shadeHex(primary, 0.35));
+            return g;
           },
-        },
+          borderWidth: 0,
+          borderRadius: 20,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        rotation: -100,
+        circumference: 200,
+        cutout: '78%',
+        events: [],
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
       },
     });
-    chart.render();
-    return chart;
   }
 
   // Dashboard primary combo chart: Revenue ($k) smooth area + Orders column bars.
