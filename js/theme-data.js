@@ -948,8 +948,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 54,
       "salary": "$2,185",
-      "joined": "2025-11-07",
-      "lastActive": "2026-12-11",
+      "joined": "2025-11-10",
+      "lastActive": "2026-12-14",
       "orders": 65
     },
     {
@@ -964,8 +964,8 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 46,
       "salary": "$5,962",
-      "joined": "2025-11-23",
-      "lastActive": "2026-12-07",
+      "joined": "2025-11-26",
+      "lastActive": "2026-12-09",
       "orders": 91
     },
     {
@@ -980,8 +980,8 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 24,
       "salary": "$3,159",
-      "joined": "2026-11-30",
-      "lastActive": "2026-12-04",
+      "joined": "2026-12-02",
+      "lastActive": "2026-12-06",
       "orders": 82
     },
     {
@@ -996,8 +996,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 55,
       "salary": "$3,145",
-      "joined": "2025-08-24",
-      "lastActive": "2026-12-11",
+      "joined": "2025-08-26",
+      "lastActive": "2026-12-13",
       "orders": 66
     },
     {
@@ -1012,8 +1012,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 27,
       "salary": "$3,659",
-      "joined": "2026-08-09",
-      "lastActive": "2026-12-16",
+      "joined": "2026-08-12",
+      "lastActive": "2026-12-18",
       "orders": 16
     },
     {
@@ -1028,8 +1028,8 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 37,
       "salary": "$4,390",
-      "joined": "2026-03-31",
-      "lastActive": "2026-12-13",
+      "joined": "2026-04-03",
+      "lastActive": "2026-12-15",
       "orders": 119
     },
     {
@@ -1044,8 +1044,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 43,
       "salary": "$2,351",
-      "joined": "2026-11-09",
-      "lastActive": "2026-12-16",
+      "joined": "2026-11-11",
+      "lastActive": "2026-12-18",
       "orders": 153
     },
     {
@@ -1060,8 +1060,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 31,
       "salary": "$7,241",
-      "joined": "2025-07-22",
-      "lastActive": "2026-12-07",
+      "joined": "2025-07-24",
+      "lastActive": "2026-12-09",
       "orders": 29
     },
     {
@@ -1076,8 +1076,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 41,
       "salary": "$9,258",
-      "joined": "2025-03-10",
-      "lastActive": "2026-12-06",
+      "joined": "2025-03-12",
+      "lastActive": "2026-12-08",
       "orders": 22
     },
     {
@@ -1092,8 +1092,8 @@ window.ThemeData = {
       "tone": "success",
       "age": 54,
       "salary": "$8,781",
-      "joined": "2026-05-06",
-      "lastActive": "2026-12-17",
+      "joined": "2026-05-09",
+      "lastActive": "2026-12-19",
       "orders": 27
     },
     {
@@ -1108,8 +1108,8 @@ window.ThemeData = {
       "tone": "primary",
       "age": 57,
       "salary": "$5,665",
-      "joined": "2025-02-04",
-      "lastActive": "2026-12-06",
+      "joined": "2025-02-06",
+      "lastActive": "2026-12-09",
       "orders": 38
     },
     {
@@ -1124,8 +1124,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 41,
       "salary": "$3,570",
-      "joined": "2025-02-20",
-      "lastActive": "2026-12-10",
+      "joined": "2025-02-22",
+      "lastActive": "2026-12-12",
       "orders": 75
     },
     {
@@ -1140,8 +1140,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 48,
       "salary": "$2,328",
-      "joined": "2025-05-04",
-      "lastActive": "2026-12-12",
+      "joined": "2025-05-06",
+      "lastActive": "2026-12-14",
       "orders": 83
     },
     {
@@ -1156,8 +1156,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 23,
       "salary": "$9,552",
-      "joined": "2025-07-16",
-      "lastActive": "2026-12-06",
+      "joined": "2025-07-18",
+      "lastActive": "2026-12-09",
       "orders": 124
     },
     {
@@ -1172,8 +1172,8 @@ window.ThemeData = {
       "tone": "primary",
       "age": 33,
       "salary": "$6,002",
-      "joined": "2025-10-14",
-      "lastActive": "2026-12-10",
+      "joined": "2025-10-16",
+      "lastActive": "2026-12-12",
       "orders": 139
     },
     {
@@ -1188,8 +1188,8 @@ window.ThemeData = {
       "tone": "warning",
       "age": 57,
       "salary": "$2,567",
-      "joined": "2025-09-17",
-      "lastActive": "2026-12-08",
+      "joined": "2025-09-19",
+      "lastActive": "2026-12-10",
       "orders": 112
     },
     {
@@ -1204,8 +1204,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 54,
       "salary": "$7,904",
-      "joined": "2025-01-13",
-      "lastActive": "2026-12-16",
+      "joined": "2025-01-15",
+      "lastActive": "2026-12-18",
       "orders": 129
     },
     {
@@ -1220,8 +1220,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 53,
       "salary": "$4,873",
-      "joined": "2025-03-12",
-      "lastActive": "2026-12-04",
+      "joined": "2025-03-14",
+      "lastActive": "2026-12-07",
       "orders": 129
     },
     {
@@ -1236,8 +1236,8 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 30,
       "salary": "$2,465",
-      "joined": "2024-12-20",
-      "lastActive": "2026-12-13",
+      "joined": "2024-12-22",
+      "lastActive": "2026-12-15",
       "orders": 126
     },
     {
@@ -1252,8 +1252,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 38,
       "salary": "$7,582",
-      "joined": "2025-11-17",
-      "lastActive": "2026-12-15",
+      "joined": "2025-11-19",
+      "lastActive": "2026-12-17",
       "orders": 52
     },
     {
@@ -1268,8 +1268,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 22,
       "salary": "$9,095",
-      "joined": "2025-06-21",
-      "lastActive": "2026-12-15",
+      "joined": "2025-06-23",
+      "lastActive": "2026-12-17",
       "orders": 85
     },
     {
@@ -1284,8 +1284,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 27,
       "salary": "$6,178",
-      "joined": "2026-02-27",
-      "lastActive": "2026-12-05",
+      "joined": "2026-03-01",
+      "lastActive": "2026-12-08",
       "orders": 91
     },
     {
@@ -1300,8 +1300,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 52,
       "salary": "$6,650",
-      "joined": "2024-12-28",
-      "lastActive": "2026-12-15",
+      "joined": "2024-12-30",
+      "lastActive": "2026-12-17",
       "orders": 107
     },
     {
@@ -1316,8 +1316,8 @@ window.ThemeData = {
       "tone": "warning",
       "age": 31,
       "salary": "$5,700",
-      "joined": "2026-05-04",
-      "lastActive": "2026-12-11",
+      "joined": "2026-05-06",
+      "lastActive": "2026-12-13",
       "orders": 0
     },
     {
@@ -1332,8 +1332,8 @@ window.ThemeData = {
       "tone": "primary",
       "age": 24,
       "salary": "$9,781",
-      "joined": "2026-09-11",
-      "lastActive": "2026-12-17",
+      "joined": "2026-09-13",
+      "lastActive": "2026-12-19",
       "orders": 4
     },
     {
@@ -1348,8 +1348,8 @@ window.ThemeData = {
       "tone": "primary",
       "age": 33,
       "salary": "$3,805",
-      "joined": "2025-10-08",
-      "lastActive": "2026-12-09",
+      "joined": "2025-10-10",
+      "lastActive": "2026-12-12",
       "orders": 19
     },
     {
@@ -1364,8 +1364,8 @@ window.ThemeData = {
       "tone": "info",
       "age": 38,
       "salary": "$2,255",
-      "joined": "2025-02-01",
-      "lastActive": "2026-12-07",
+      "joined": "2025-02-03",
+      "lastActive": "2026-12-09",
       "orders": 128
     },
     {
@@ -1380,8 +1380,8 @@ window.ThemeData = {
       "tone": "neutral",
       "age": 51,
       "salary": "$7,193",
-      "joined": "2026-05-20",
-      "lastActive": "2026-12-14",
+      "joined": "2026-05-22",
+      "lastActive": "2026-12-16",
       "orders": 165
     },
     {
@@ -1396,8 +1396,8 @@ window.ThemeData = {
       "tone": "warning",
       "age": 54,
       "salary": "$6,891",
-      "joined": "2026-11-02",
-      "lastActive": "2026-12-11",
+      "joined": "2026-11-04",
+      "lastActive": "2026-12-13",
       "orders": 168
     },
     {
@@ -1412,8 +1412,8 @@ window.ThemeData = {
       "tone": "warning",
       "age": 42,
       "salary": "$7,684",
-      "joined": "2026-08-04",
-      "lastActive": "2026-12-13",
+      "joined": "2026-08-06",
+      "lastActive": "2026-12-15",
       "orders": 153
     },
     {
@@ -1428,8 +1428,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 52,
       "salary": "$9,602",
-      "joined": "2025-06-03",
-      "lastActive": "2026-12-11",
+      "joined": "2025-06-05",
+      "lastActive": "2026-12-13",
       "orders": 123
     },
     {
@@ -1444,8 +1444,8 @@ window.ThemeData = {
       "tone": "danger",
       "age": 50,
       "salary": "$4,689",
-      "joined": "2025-09-16",
-      "lastActive": "2026-12-10",
+      "joined": "2025-09-19",
+      "lastActive": "2026-12-13",
       "orders": 70
     },
     {
@@ -1460,8 +1460,8 @@ window.ThemeData = {
       "tone": "warning",
       "age": 31,
       "salary": "$4,824",
-      "joined": "2025-02-20",
-      "lastActive": "2026-12-15",
+      "joined": "2025-02-22",
+      "lastActive": "2026-12-18",
       "orders": 107
     },
     {
@@ -1476,8 +1476,8 @@ window.ThemeData = {
       "tone": "primary",
       "age": 25,
       "salary": "$3,595",
-      "joined": "2024-12-23",
-      "lastActive": "2026-12-04",
+      "joined": "2024-12-26",
+      "lastActive": "2026-12-06",
       "orders": 111
     }
   ],
@@ -1561,7 +1561,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "success",
         "product": "Modern Cotton Shoes",
-        "date": "2026-11-22",
+        "date": "2026-11-25",
         "amount": "$985",
         "status": "Cancelled"
       },
@@ -1572,7 +1572,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Incredible Plastic Fish",
-        "date": "2026-12-10",
+        "date": "2026-12-12",
         "amount": "$563",
         "status": "Completed"
       },
@@ -1583,7 +1583,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "product": "Soft Steel Towels",
-        "date": "2026-12-03",
+        "date": "2026-12-06",
         "amount": "$1,180",
         "status": "Pending"
       },
@@ -1594,7 +1594,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Gorgeous Metal Table",
-        "date": "2026-12-17",
+        "date": "2026-12-19",
         "amount": "$414",
         "status": "Completed"
       },
@@ -1605,7 +1605,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Tasty Aluminum Car",
-        "date": "2026-12-07",
+        "date": "2026-12-09",
         "amount": "$408",
         "status": "Completed"
       },
@@ -1616,7 +1616,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "warning",
         "product": "Handmade Metal Pizza",
-        "date": "2026-12-03",
+        "date": "2026-12-05",
         "amount": "$1,491",
         "status": "Cancelled"
       },
@@ -1627,7 +1627,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "primary",
         "product": "Elegant Cotton Gloves",
-        "date": "2026-11-26",
+        "date": "2026-11-29",
         "amount": "$1,198",
         "status": "Processing"
       },
@@ -1638,7 +1638,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Oriental Cotton Bike",
-        "date": "2026-12-08",
+        "date": "2026-12-10",
         "amount": "$1,163",
         "status": "Completed"
       },
@@ -1649,7 +1649,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Frozen Bamboo Shirt",
-        "date": "2026-11-20",
+        "date": "2026-11-23",
         "amount": "$341",
         "status": "Cancelled"
       },
@@ -1660,7 +1660,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Gorgeous Marble Keyboard",
-        "date": "2026-12-12",
+        "date": "2026-12-14",
         "amount": "$915",
         "status": "Completed"
       },
@@ -1671,7 +1671,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Luxurious Gold Gloves",
-        "date": "2026-11-19",
+        "date": "2026-11-22",
         "amount": "$365",
         "status": "Processing"
       },
@@ -1682,7 +1682,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "product": "Refined Granite Keyboard",
-        "date": "2026-11-28",
+        "date": "2026-11-30",
         "amount": "$1,931",
         "status": "Cancelled"
       }
@@ -1695,7 +1695,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 61,
-        "due": "2027-02-01"
+        "due": "2027-02-03"
       },
       {
         "name": "Modern Granite Mouse",
@@ -1704,7 +1704,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 66,
-        "due": "2026-12-23"
+        "due": "2026-12-26"
       },
       {
         "name": "Rustic Steel Towels",
@@ -1713,7 +1713,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "danger",
         "progress": 43,
-        "due": "2027-01-13"
+        "due": "2027-01-16"
       },
       {
         "name": "Soft Steel Car",
@@ -1722,7 +1722,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "neutral",
         "progress": 30,
-        "due": "2026-12-22"
+        "due": "2026-12-24"
       },
       {
         "name": "Unbranded Aluminum Towels",
@@ -1731,7 +1731,7 @@ window.ThemeData = {
         "avatar": "assets/media/app/placeholder-user-512.jpeg",
         "tone": "info",
         "progress": 85,
-        "due": "2027-01-05"
+        "due": "2027-01-07"
       }
     ]
   },
@@ -4778,6 +4778,7 @@ window.ThemeData = {
     "parallaxHero": "assets/media/app/placeholder-image-512.jpeg",
     "parallaxSplit": "assets/media/app/placeholder-image-512.jpeg",
     "realEstateHero": "assets/media/app/placeholder-image-512.jpeg",
+    "cropperDemo": "assets/media/app/placeholder-image-512.jpeg",
     "products": {
       "graphite65": "assets/media/app/placeholder-image-512.jpeg",
       "retro75": "assets/media/app/placeholder-image-512.jpeg",
